@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EconQuest – Projdi Brnem na ECON MUNI</title>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --muni:#0000DC;--magenta:#E50064;--gold:#F0AB00;
+  --orange:#F97316;--purple:#8B5CF6;--cyan:#06B6D4;
+  --font-display:'Satoshi',sans-serif;
+  --font-body:'General Sans',sans-serif;
+  --panel-bg:rgba(255,255,255,0.88);
+  --panel-bg-dark:rgba(10,10,30,0.75);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,60,0.12);
+  --shadow-lg:0 8px 40px rgba(0,0,60,0.18);
+  --transition:0.3s cubic-bezier(0.16,1,0.3,1);
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:var(--font-body);color:#1a1a2e;background:#0a0a1a}
+button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
+img{max-width:100%;display:block}
+input,select{font-family:var(--font-body)}
+
+/* ============ SCREEN SYSTEM ============ */
+.screen{position:fixed;inset:0;display:none;flex-direction:column;z-index:1;opacity:0;transition:opacity 0.4s ease}
+.screen.active{display:flex;opacity:1}
+.screen.fade-in{animation:fadeIn 0.5s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ LANDING ============ */
+#landing{
+  background:url('./images/econquest-hero.jpg') center/cover no-repeat;
+  align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+#landing::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,60,0.55) 0%,rgba(0,0,40,0.7) 100%)}
+#landing>*{position:relative;z-index:2}
+.landing-logo{font-family:var(--font-display);font-weight:900;font-size:clamp(3rem,10vw,5.5rem);letter-spacing:-0.02em;line-height:1;
+  text-shadow:0 4px 30px rgba(0,0,220,0.4)}
+.landing-sub{font-size:clamp(1rem,3vw,1.35rem);margin:12px 0 36px;opacity:0.9;font-weight:500}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 40px;border-radius:60px;font-size:1.1rem;font-weight:700;
+  background:var(--magenta);color:#fff;
+  box-shadow:0 4px 20px rgba(229,0,100,0.4);
+  transition:all var(--transition);
+}
+.btn-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 30px rgba(229,0,100,0.5)}
+.landing-links{display:flex;gap:24px;margin-top:24px}
+.landing-links a{color:rgba(255,255,255,0.85);text-decoration:none;font-weight:500;font-size:0.95rem;
+  border-bottom:1px solid rgba(255,255,255,0.3);padding-bottom:2px;transition:color 0.2s}
+.landing-links a:hover{color:#fff}
+
+/* ============ REGISTRATION ============ */
+#registration{background:linear-gradient(135deg,#f0f4ff 0%,#e8ecff 100%);overflow-y:auto;padding:24px;align-items:center}
+.reg-card{
+  background:#fff;border-radius:var(--radius-lg);padding:32px 28px;max-width:480px;width:100%;
+  box-shadow:var(--shadow-lg);
+}
+.reg-title{font-family:var(--font-display);font-weight:700;font-size:1.6rem;text-align:center;margin-bottom:8px;color:var(--muni)}
+.reg-subtitle{text-align:center;font-size:0.9rem;color:#666;margin-bottom:24px}
+.player-count{display:flex;gap:8px;justify-content:center;margin-bottom:24px}
+.player-count button{
+  width:48px;height:48px;border-radius:50%;font-size:1.2rem;font-weight:700;
+  background:#f0f0f8;color:#555;border:2px solid transparent;transition:all var(--transition);
+}
+.player-count button.selected{background:var(--muni);color:#fff;border-color:var(--muni);box-shadow:0 2px 12px rgba(0,0,220,0.3)}
+.player-count-label{text-align:center;font-size:0.8rem;color:#888;margin-bottom:16px;margin-top:-16px}
+.player-forms{display:flex;flex-direction:column;gap:16px}
+.player-form{background:#f8f9ff;border-radius:var(--radius);padding:16px;border:1px solid #e8eaf0}
+.player-form h3{font-size:0.85rem;font-weight:600;color:var(--muni);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.form-row{display:flex;gap:8px;margin-bottom:8px}
+.form-row input,.form-row select{
+  flex:1;padding:10px 12px;border:1.5px solid #dde;border-radius:var(--radius-sm);font-size:0.9rem;
+  background:#fff;transition:border-color 0.2s;
+}
+.form-row input:focus,.form-row select:focus{border-color:var(--muni);outline:none}
+.avatar-picker{display:flex;gap:6px;flex-wrap:wrap}
+.avatar-picker button{
+  width:36px;height:36px;border-radius:50%;font-size:1.1rem;background:#f0f0f5;
+  border:2px solid transparent;transition:all 0.15s;
+}
+.avatar-picker button.selected{border-color:var(--muni);background:#e8ecff;transform:scale(1.15)}
+.btn-play{
+  display:block;width:100%;padding:14px;border-radius:60px;font-size:1.1rem;font-weight:700;
+  background:var(--muni);color:#fff;margin-top:16px;
+  box-shadow:0 4px 16px rgba(0,0,220,0.3);transition:all var(--transition);
+}
+.btn-play:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,220,0.4)}
+.reg-note{text-align:center;font-size:0.75rem;color:#999;margin-top:12px}
+
+/* ============ GAME BOARD ============ */
+#gameboard{background:#1a1a2e;flex-direction:column}
+.hud{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,60,0.08);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;
+  font-size:0.82rem;min-height:52px;
+}
+.hud-left{display:flex;align-items:center;gap:8px}
+.hud-avatar{width:32px;height:32px;border-radius:50%;background:var(--muni);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.hud-player-info{line-height:1.3}
+.hud-name{font-weight:700;font-size:0.85rem;color:#1a1a2e}
+.hud-school{font-size:0.72rem;color:#888}
+.hud-right{display:flex;align-items:center;gap:14px}
+.hud-stat{display:flex;align-items:center;gap:4px;font-weight:600;font-size:0.85rem}
+.hud-stat .icon{font-size:1rem}
+.hud-players{
+  display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%);
+}
+.hud-player-tab{
+  padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:600;
+  background:rgba(0,0,60,0.06);color:#888;transition:all 0.2s;cursor:default;
+  display:flex;align-items:center;gap:4px;
+}
+.hud-player-tab.active-tab{background:var(--muni);color:#fff}
+
+/* Board area with illustrated background */
+.board-area{
+  flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  margin-top:52px;margin-bottom:80px;position:relative;
+}
+.board-map{
+  position:relative;width:100%;
+  /* aspect ratio matching the 1536x2732 image */
+}
+.board-map img.board-bg{
+  width:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none;
+}
+
+/* SVG path overlay for connecting lines */
+.board-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.board-svg .path-line{
+  fill:none;stroke:rgba(255,255,255,0.6);stroke-width:2;
+  stroke-dasharray:8 5;
+  filter:drop-shadow(0 1px 3px rgba(0,0,40,0.4));
+}
+
+/* Tile markers */
+.tile-marker{
+  position:absolute;z-index:5;transform:translate(-50%,-50%);cursor:pointer;
+  transition:all 0.3s ease;pointer-events:auto;
+}
+.tile-circle{
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,0.92);border:3px solid #ccc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.55rem;font-weight:700;color:#555;
+  box-shadow:0 2px 8px rgba(0,0,40,0.3);
+  transition:all 0.3s ease;
+  position:relative;
+}
+.tile-marker.type-event .tile-circle{border-color:var(--orange)}
+.tile-marker.type-quiz .tile-circle{border-color:var(--purple)}
+.tile-marker.type-invest .tile-circle{border-color:var(--muni)}
+.tile-marker.type-chance .tile-circle{border-color:var(--magenta)}
+.tile-marker.type-rest .tile-circle{border-color:var(--cyan)}
+.tile-marker.type-checkpoint .tile-circle{
+  width:34px;height:34px;border-color:var(--gold);border-width:3px;
+  background:#fffbe6;font-size:0.65rem;font-weight:800;color:#b8860b;
+  box-shadow:0 2px 12px rgba(240,171,0,0.4);
+}
+.tile-marker.type-start .tile-circle{
+  width:40px;height:40px;border-color:#22c55e;border-width:3px;
+  background:#f0fff4;font-size:0.7rem;font-weight:800;color:#16a34a;
+  box-shadow:0 3px 14px rgba(34,197,94,0.35);
+}
+.tile-marker.type-finish .tile-circle{
+  width:44px;height:44px;border-color:var(--gold);border-width:4px;
+  background:linear-gradient(135deg,#fffbe6,#fff5cc);font-size:0.75rem;font-weight:900;color:#b8860b;
+  box-shadow:0 3px 18px rgba(240,171,0,0.5);
+  animation:finishGlow 2s ease-in-out infinite;
+}
+@keyframes finishGlow{0%,100%{box-shadow:0 3px 18px rgba(240,171,0,0.5)}50%{box-shadow:0 3px 28px rgba(240,171,0,0.8)}}
+.tile-marker.visited .tile-circle{opacity:0.5}
+.tile-marker.current .tile-circle{
+  animation:currentPulse 1.5s ease-in-out infinite;
+}
+@keyframes currentPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,0,220,0.5)}
+  50%{box-shadow:0 0 0 12px rgba(0,0,220,0)}
+}
+
+/* Checkpoint labels */
+.checkpoint-label{
+  position:absolute;z-index:6;transform:translate(-50%,0);
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);
+  padding:3px 10px;border-radius:10px;font-size:0.65rem;font-weight:600;
+  color:#333;white-space:nowrap;
+  box-shadow:0 1px 6px rgba(0,0,40,0.2);pointer-events:none;
+  border:1px solid rgba(240,171,0,0.3);
+}
+
+/* Player tokens */
+.player-token{
+  position:absolute;z-index:10;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:800;color:#fff;
+  border:2.5px solid #fff;
+  box-shadow:0 2px 10px rgba(0,0,40,0.4);
+  transition:left 0.6s cubic-bezier(0.34,1.56,0.64,1),top 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ============ 3D DICE ============ */
+.dice-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(0,0,60,0.08);
+  padding:10px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.dice-turn-info{font-size:0.8rem;font-weight:600;color:#555}
+.dice-turn-info span{color:var(--muni);font-weight:700}
+.btn-dice{
+  padding:12px 36px;border-radius:60px;font-size:1rem;font-weight:700;
+  background:var(--magenta);color:#fff;
+  box-shadow:0 3px 16px rgba(229,0,100,0.35);
+  transition:all var(--transition);
+}
+.btn-dice:hover{transform:translateY(-1px) scale(1.02)}
+.btn-dice:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* 3D dice overlay scene */
+.dice-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,20,0.45);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:20px;
+}
+.dice-overlay.show{display:flex}
+.dice-scene{
+  perspective:600px;
+  width:120px;height:120px;
+}
+.dice-cube{
+  width:120px;height:120px;
+  transform-style:preserve-3d;
+  position:relative;
+  transform:rotateX(-20deg) rotateY(20deg);
+}
+.dice-face{
+  position:absolute;width:120px;height:120px;
+  background:#fff;border-radius:14px;border:4px solid #333;
+  display:grid;padding:16px;
+  backface-visibility:hidden;
+}
+.face-1{transform:rotateY(0deg) translateZ(60px);
+  grid-template:1fr/1fr;place-items:center;}
+.face-2{transform:rotateY(180deg) translateZ(60px);
+  grid-template:1fr 1fr/1fr;align-items:center;justify-items:center;}
+.face-3{transform:rotateY(90deg) translateZ(60px);
+  grid-template:1fr 1fr 1fr/1fr;}
+.face-4{transform:rotateY(-90deg) translateZ(60px);
+  grid-template:1fr 1fr/1fr 1fr;place-items:center;}
+.face-5{transform:rotateX(90deg) translateZ(60px);
+  grid-template:1fr 1fr 1fr/1fr 1fr 1fr;place-items:center;}
+.face-6{transform:rotateX(-90deg) translateZ(60px);
+  grid-template:1fr 1fr 1fr/1fr 1fr;place-items:center;}
+
+.pip{
+  width:20px;height:20px;background:#333;border-radius:50%;
+}
+/* Face 1: center */
+/* Face 2: top-right, bottom-left */
+.face-2 .pip:nth-child(1){justify-self:end}
+.face-2 .pip:nth-child(2){justify-self:start}
+/* Face 3: top-right, center, bottom-left */
+.face-3 .pip:nth-child(1){justify-self:end;align-self:start}
+.face-3 .pip:nth-child(2){justify-self:center;align-self:center}
+.face-3 .pip:nth-child(3){justify-self:start;align-self:end}
+/* Face 4: 2x2 corners */
+/* Face 5: 2x2 + center */
+.face-5 .pip:nth-child(1){grid-column:1;grid-row:1}
+.face-5 .pip:nth-child(2){grid-column:3;grid-row:1}
+.face-5 .pip:nth-child(3){grid-column:2;grid-row:2}
+.face-5 .pip:nth-child(4){grid-column:1;grid-row:3}
+.face-5 .pip:nth-child(5){grid-column:3;grid-row:3}
+/* Face 6: 3 left + 3 right */
+
+.dice-result-number{
+  font-family:var(--font-display);font-weight:900;font-size:2.5rem;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.5);
+  opacity:0;transition:opacity 0.3s;
+}
+.dice-result-number.show{opacity:1}
+
+/* ============ EVENT MODAL ============ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(0,0,20,0.5);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.modal-overlay.show{display:flex}
+.modal-card{
+  background:#fff;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  max-width:500px;width:100%;max-height:85vh;overflow-y:auto;
+  padding:0;animation:slideUp 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-image{width:100%;height:180px;object-fit:cover;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.modal-body{padding:20px 24px 24px}
+.modal-badge{
+  display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.72rem;font-weight:700;
+  margin-bottom:10px;color:#fff;
+}
+.modal-badge.event{background:var(--orange)}.modal-badge.quiz{background:var(--purple)}
+.modal-badge.invest{background:var(--muni)}.modal-badge.chance{background:var(--magenta)}
+.modal-badge.rest{background:var(--cyan)}.modal-badge.checkpoint{background:var(--gold);color:#333}
+.modal-title{font-family:var(--font-display);font-weight:700;font-size:1.25rem;margin-bottom:8px}
+.modal-desc{font-size:0.9rem;color:#555;line-height:1.5;margin-bottom:16px}
+.modal-choices{display:flex;flex-direction:column;gap:8px}
+.btn-choice{
+  padding:12px 16px;border-radius:var(--radius);font-size:0.9rem;font-weight:600;
+  background:#f4f5fa;color:#333;text-align:left;transition:all 0.2s;
+  border:2px solid transparent;
+}
+.btn-choice:hover{background:#eef0ff;border-color:var(--muni)}
+.btn-choice.correct{background:#dcfce7;border-color:#22c55e;color:#15803d}
+.btn-choice.wrong{background:#fef2f2;border-color:#ef4444;color:#b91c1c}
+.modal-feedback{
+  margin-top:12px;padding:12px;border-radius:var(--radius-sm);font-size:0.85rem;
+  line-height:1.4;display:none;
+}
+.modal-feedback.positive{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;display:block}
+.modal-feedback.negative{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;display:block}
+.modal-feedback.neutral{background:#f8fafc;color:#475569;border:1px solid #e2e8f0;display:block}
+.btn-continue{
+  display:block;width:100%;padding:12px;border-radius:60px;font-size:0.95rem;font-weight:700;
+  background:var(--muni);color:#fff;margin-top:16px;
+  transition:all var(--transition);
+}
+.btn-continue:hover{transform:translateY(-1px)}
+
+/* Quiz */
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-difficulty{font-size:0.75rem;color:#888;margin-bottom:8px}
+
+/* ============ LEADERBOARD ============ */
+#leaderboard{background:#f4f6ff;overflow-y:auto;padding:24px;align-items:center}
+.lb-container{max-width:540px;width:100%}
+.lb-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.lb-back{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;box-shadow:var(--shadow);cursor:pointer;border:none}
+.lb-title{font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:var(--muni)}
+.lb-tabs{display:flex;gap:8px;margin-bottom:16px}
+.lb-tab{
+  padding:8px 16px;border-radius:20px;font-size:0.82rem;font-weight:600;
+  background:#fff;color:#888;border:1px solid #e8eaf0;cursor:pointer;transition:all 0.2s;
+}
+.lb-tab.active{background:var(--muni);color:#fff;border-color:var(--muni)}
+.lb-period{display:flex;gap:6px;margin-bottom:16px}
+.lb-period button{padding:5px 12px;border-radius:14px;font-size:0.72rem;font-weight:600;
+  background:#f0f0f5;color:#888;border:none;cursor:pointer;transition:all 0.2s}
+.lb-period button.active{background:var(--gold);color:#333}
+.lb-list{display:flex;flex-direction:column;gap:6px}
+.lb-row{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;
+  border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,40,0.06);
+}
+.lb-rank{width:28px;font-weight:800;font-size:0.9rem;color:var(--muni);text-align:center}
+.lb-row:nth-child(1) .lb-rank{color:var(--gold);font-size:1.2rem}
+.lb-row:nth-child(2) .lb-rank{color:#94a3b8}
+.lb-row:nth-child(3) .lb-rank{color:#cd7f32}
+.lb-info{flex:1}
+.lb-info .name{font-weight:700;font-size:0.9rem}
+.lb-info .detail{font-size:0.72rem;color:#888}
+.lb-score{font-weight:800;font-size:1rem;color:var(--muni)}
+.lb-empty{text-align:center;padding:40px;color:#999;font-size:0.9rem}
+
+/* ============ HOW TO PLAY ============ */
+#howtoplay{background:#f4f6ff;overflow-y:auto;padding:24px;align-items:center}
+.htp-container{max-width:540px;width:100%}
+.htp-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.htp-title{font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:var(--muni)}
+.htp-section{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,40,0.06)}
+.htp-section h3{font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--muni)}
+.htp-section p,.htp-section ul{font-size:0.85rem;color:#555;line-height:1.5}
+.htp-section ul{padding-left:18px}
+.htp-section li{margin-bottom:4px}
+
+/* ============ END SCREEN ============ */
+#endscreen{
+  background:url('./images/victory-screen.jpg') center/cover no-repeat;
+  align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+#endscreen::before{content:'';position:absolute;inset:0;background:rgba(0,0,40,0.55)}
+#endscreen>*{position:relative;z-index:2}
+.end-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,8vw,3.5rem);margin-bottom:8px;
+  text-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.end-subtitle{font-size:1.1rem;opacity:0.9;margin-bottom:24px}
+.end-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:340px;margin:0 auto 28px;
+}
+.end-stat{background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border-radius:var(--radius);padding:14px;
+  border:1px solid rgba(255,255,255,0.2)}
+.end-stat .val{font-family:var(--font-display);font-weight:900;font-size:1.6rem}
+.end-stat .label{font-size:0.72rem;opacity:0.8;margin-top:2px}
+.end-actions{display:flex;flex-direction:column;gap:10px;align-items:center}
+.end-actions .btn-cta{font-size:0.95rem;padding:13px 32px}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:60px;font-size:0.9rem;font-weight:600;
+  background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3);
+  transition:all var(--transition);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.3)}
+.end-motivation{
+  max-width:420px;margin:0 auto 12px;
+  font-size:0.88rem;line-height:1.55;opacity:0.92;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
+  border-radius:var(--radius);padding:16px 20px;
+  border:1px solid rgba(255,255,255,0.15);
+  text-align:left;
+}
+.end-cta-muni{font-size:0.85rem;margin-top:8px;opacity:0.85}
+.end-cta-muni a{color:var(--gold);font-weight:700;text-decoration:none}
+
+/* ============ CONFETTI ============ */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.confetti-piece{
+  position:absolute;width:10px;height:10px;top:-20px;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* ============ CHECKPOINT CARD ============ */
+.checkpoint-card{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:60;
+  background:#fff;border-radius:var(--radius-lg);overflow:hidden;
+  max-width:380px;width:90%;box-shadow:var(--shadow-lg);
+  animation:checkpointPop 0.5s cubic-bezier(0.16,1,0.3,1);
+  display:none;
+}
+.checkpoint-card.show{display:block}
+.checkpoint-card img{width:100%;height:180px;object-fit:cover}
+.checkpoint-card-body{padding:20px}
+.checkpoint-card-name{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--gold);margin-bottom:6px}
+.checkpoint-card-desc{font-size:0.88rem;color:#555;line-height:1.4;margin-bottom:14px}
+.checkpoint-card .btn-continue{font-size:0.85rem;padding:10px}
+@keyframes checkpointPop{from{transform:translate(-50%,-50%) scale(0.8);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.checkpoint-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,20,0.4);backdrop-filter:blur(4px);display:none}
+.checkpoint-overlay.show{display:block}
+
+.tile-marker.type-boost .tile-circle{border-color:#00C853;background:rgba(0,200,83,0.15)}
+.tile-marker.type-setback .tile-circle{border-color:#FF5252;background:rgba(255,82,82,0.15)}
+.tile-marker.type-double .tile-circle{border-color:#FFD600;background:rgba(255,214,0,0.15)}
+.checkpoint-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:480px){
+  .hud{padding:6px 10px;font-size:0.75rem;min-height:46px}
+  .hud-avatar{width:28px;height:28px;font-size:0.85rem}
+  .hud-right{gap:10px}
+  .hud-stat{font-size:0.78rem}
+  .hud-players{display:none}
+  .board-area{margin-top:46px}
+  .dice-bar{padding:8px 12px}
+  .btn-dice{padding:10px 28px;font-size:0.9rem}
+  .modal-card{max-height:90vh}
+  .reg-card{padding:24px 20px}
+  .tile-circle{width:20px;height:20px;font-size:0.45rem;border-width:2.5px}
+  .tile-marker.type-checkpoint .tile-circle{width:28px;height:28px;font-size:0.55rem}
+  .tile-marker.type-start .tile-circle{width:32px;height:32px;font-size:0.6rem}
+  .tile-marker.type-finish .tile-circle{width:36px;height:36px;font-size:0.65rem}
+  .player-token{width:22px;height:22px;font-size:0.55rem}
+  .checkpoint-label{font-size:0.55rem;padding:2px 7px}
+  .dice-scene{width:90px;height:90px}
+  .dice-cube{width:90px;height:90px}
+  .dice-face{width:90px;height:90px;border-radius:10px;border-width:3px;padding:12px}
+  .face-1{transform:rotateY(0deg) translateZ(45px)}
+  .face-2{transform:rotateY(180deg) translateZ(45px)}
+  .face-3{transform:rotateY(90deg) translateZ(45px)}
+  .face-4{transform:rotateY(-90deg) translateZ(45px)}
+  .face-5{transform:rotateX(90deg) translateZ(45px);grid-template:1fr 1fr 1fr/1fr 1fr 1fr;place-items:center}
+  .face-6{transform:rotateX(-90deg) translateZ(45px)}
+  .pip{width:14px;height:14px}
+}
+@media(min-width:768px){
+  .modal-card{border-radius:var(--radius-lg);margin-bottom:40px}
+  .modal-overlay{align-items:center}
+}
+@media(min-width:1024px){
+  .board-map{max-width:700px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== LANDING ====== -->
+<div id="landing" class="screen active">
+  <div class="landing-logo">EconQuest</div>
+  <div class="landing-sub">Projdi Brnem na ECON MUNI</div>
+  <button class="btn-cta" onclick="showScreen('registration')">Začít dobrodružství →</button>
+  <div class="landing-links">
+    <a href="#" onclick="event.preventDefault();showScreen('leaderboard')">Žebříček</a>
+    <a href="#" onclick="event.preventDefault();showScreen('howtoplay')">Jak se hraje?</a>
+  </div>
+</div>
+
+<!-- ====== REGISTRATION ====== -->
+<div id="registration" class="screen">
+  <div class="reg-card">
+    <div class="reg-title">Registrace hráčů</div>
+    <div class="reg-subtitle">Vyber počet hráčů a zaregistruj se</div>
+    <div class="player-count" id="playerCountBtns"></div>
+    <div class="player-count-label">počet hráčů</div>
+    <div class="player-forms" id="playerForms"></div>
+    <button class="btn-play" onclick="startGame()">Hrát!</button>
+    <div class="reg-note">Výsledky se uloží do žebříčku po dokončení hry.</div>
+  </div>
+</div>
+
+<!-- ====== GAME BOARD ====== -->
+<div id="gameboard" class="screen">
+  <div class="hud" id="hud"></div>
+  <div class="board-area" id="boardArea">
+    <div class="board-map" id="boardMap">
+      <img class="board-bg" src="./images/board-illustrated.jpg" alt="EconQuest Board" id="boardBg">
+      <svg class="board-svg" id="boardSvg"></svg>
+      <div id="tileContainer"></div>
+      <div id="tokenContainer"></div>
+    </div>
+  </div>
+  <div class="dice-bar" id="diceBar">
+    <div class="dice-turn-info" id="diceTurnInfo"></div>
+    <button class="btn-dice" id="btnDice" onclick="rollDice()">Hoď kostkou 🎲</button>
+  </div>
+</div>
+
+<!-- ====== 3D DICE OVERLAY ====== -->
+<div class="dice-overlay" id="diceOverlay">
+  <div class="dice-scene">
+    <div class="dice-cube" id="diceCube">
+      <div class="dice-face face-1"><div class="pip"></div></div>
+      <div class="dice-face face-2"><div class="pip"></div><div class="pip"></div></div>
+      <div class="dice-face face-3"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+      <div class="dice-face face-4"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+      <div class="dice-face face-5"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+      <div class="dice-face face-6"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+    </div>
+  </div>
+  <div class="dice-result-number" id="diceResultNum"></div>
+</div>
+
+<!-- ====== EVENT MODAL ====== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<!-- ====== CHECKPOINT CARD ====== -->
+<div class="checkpoint-overlay" id="checkpointOverlay"></div>
+<div class="checkpoint-card" id="checkpointCard"></div>
+
+<!-- ====== LEADERBOARD ====== -->
+<div id="leaderboard" class="screen">
+  <div class="lb-container">
+    <div class="lb-header">
+      <button class="lb-back" onclick="showScreen('landing')">←</button>
+      <div class="lb-title">Žebříček</div>
+    </div>
+    <div class="lb-tabs" id="lbTabs">
+      <div class="lb-tab active" data-tab="overall">Celkový</div>
+      <div class="lb-tab" data-tab="schools">Školy</div>
+      <div class="lb-tab" data-tab="classes">Třídy</div>
+    </div>
+    <div class="lb-period" id="lbPeriod">
+      <button class="active" data-period="all">Celkem</button>
+      <button data-period="week">Tento týden</button>
+      <button data-period="month">Tento měsíc</button>
+    </div>
+    <div class="lb-list" id="lbList">
+      <div class="lb-empty">Žebříček se načítá...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== HOW TO PLAY ====== -->
+<div id="howtoplay" class="screen">
+  <div class="htp-container">
+    <div class="htp-header">
+      <button class="lb-back" onclick="showScreen('landing')">←</button>
+      <div class="htp-title">Jak se hraje?</div>
+    </div>
+    <div class="htp-section">
+      <h3>🎯 Cíl hry</h3>
+      <p>Projdi Brnem od Hlavního nádraží až na Ekonomickou fakultu MUNI. Sbírej EcoCoiny řešením ekonomických výzev!</p>
+    </div>
+    <div class="htp-section">
+      <h3>🎲 Průběh</h3>
+      <ul>
+        <li>Hoď kostkou a posuň se po trase</li>
+        <li>Na každém poli tě čeká výzva — ekonomická událost, kvíz, investice nebo náhodná šance</li>
+        <li>Správné odpovědi a chytrá rozhodnutí ti přinesou EcoCoiny</li>
+        <li>Na checkpointech poznáš zajímavá místa v Brně</li>
+      </ul>
+    </div>
+    <div class="htp-section">
+      <h3>📍 Typy polí</h3>
+      <ul>
+        <li><strong style="color:var(--orange)">⚡ Ekonomická událost</strong> — Reaguj na ekonomické situace</li>
+        <li><strong style="color:var(--purple)">🧠 Kvíz</strong> — Otestuj své ekonomické znalosti</li>
+        <li><strong style="color:var(--muni)">📈 Investice</strong> — Investuj a riskuj</li>
+        <li><strong style="color:var(--magenta)">🎲 Náhodná šance</strong> — Štěstí nebo smůla?</li>
+        <li><strong style="color:var(--cyan)">☕ Odpočinek</strong> — Zábavné pauzy s bonusem</li>
+        <li><strong style="color:var(--gold)">📍 Checkpoint</strong> — Ikonická místa Brna</li>
+        <li><strong style="color:#00C853">⏩ Turbo boost</strong> — Posuň se o několik políček vpřed</li>
+        <li><strong style="color:#FF5252">⏪ Zpátky</strong> — Vrať se o několik políček</li>
+        <li><strong style="color:#FFD600">✖️2️⃣ Dvojitý hod</strong> — Příští hod se počítá dvojnásobně</li>
+      </ul>
+    </div>
+    <div class="htp-section">
+      <h3>🏆 Bodování</h3>
+      <p>Tvé skóre se počítá z EcoCoinů. Po dokončení se výsledek uloží do žebříčku. Hraj solo nebo s kamarády (až 4 hráči)!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== END SCREEN ====== -->
+<div id="endscreen" class="screen">
+  <div class="confetti-container" id="confettiContainer"></div>
+  <div class="end-title">Gratulace! 🎓</div>
+  <div class="end-subtitle" id="endSubtitle">Dorazil jsi na ECON MUNI!</div>
+  <div class="end-stats" id="endStats"></div>
+  <div class="end-actions">
+    <button class="btn-cta" onclick="showScreen('leaderboard')">Žebříček</button>
+    <button class="btn-secondary" onclick="resetGame()">Hrát znovu</button>
+  </div>
+  <div class="end-motivation" id="endMotivation">
+    Ekonomie není jen o číslech — je to zábava, která kombinuje logické uvažování, psychologii, sociologii i matematiku. Pokud tě baví přemýšlet, proč věci fungují tak, jak fungují, ekonomie je pro tebe.
+  </div>
+  <div class="end-cta-muni">Najdi svůj směr → <a href="https://econ.muni.cz" target="_blank">econ.muni.cz</a> nabízí širokou paletu studijních programů</div>
+</div>
+
+<script>
+/* ============================================================
+   ECONQUEST v4 — Complete Game Engine
+   Illustrated Board, 3D Dice, Pop-Culture Content
+   ============================================================ */
+
+// ─── AUDIO ENGINE ───
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playSound(type) {
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    switch(type) {
+      case 'dice':
+        osc.type='square';osc.frequency.value=200;
+        gain.gain.setValueAtTime(0.15,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.15);
+        osc.start(now);osc.stop(now+0.15);break;
+      case 'coin':
+        osc.type='sine';osc.frequency.setValueAtTime(800,now);osc.frequency.exponentialRampToValueAtTime(1200,now+0.15);
+        gain.gain.setValueAtTime(0.2,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.2);
+        osc.start(now);osc.stop(now+0.2);break;
+      case 'loss':
+        osc.type='sawtooth';osc.frequency.setValueAtTime(400,now);osc.frequency.exponentialRampToValueAtTime(150,now+0.3);
+        gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.3);
+        osc.start(now);osc.stop(now+0.3);break;
+      case 'correct':
+        osc.type='sine';osc.frequency.setValueAtTime(523,now);
+        gain.gain.setValueAtTime(0.2,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.35);
+        osc.start(now);osc.stop(now+0.35);
+        const o2=audioCtx.createOscillator();const g2=audioCtx.createGain();
+        o2.connect(g2);g2.connect(audioCtx.destination);
+        o2.type='sine';o2.frequency.value=659;
+        g2.gain.setValueAtTime(0.2,now+0.12);g2.gain.exponentialRampToValueAtTime(0.001,now+0.4);
+        o2.start(now+0.12);o2.stop(now+0.4);break;
+      case 'wrong':
+        osc.type='square';osc.frequency.setValueAtTime(300,now);osc.frequency.exponentialRampToValueAtTime(100,now+0.4);
+        gain.gain.setValueAtTime(0.12,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.4);
+        osc.start(now);osc.stop(now+0.4);break;
+      case 'victory':
+        const notes=[523,659,784,1047];
+        notes.forEach((f,i)=>{
+          const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+          o.connect(g);g.connect(audioCtx.destination);o.type='sine';o.frequency.value=f;
+          g.gain.setValueAtTime(0.18,now+i*0.15);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.15+0.4);
+          o.start(now+i*0.15);o.stop(now+i*0.15+0.5);
+        });break;
+      case 'roll':
+        osc.type='triangle';osc.frequency.setValueAtTime(150,now);osc.frequency.exponentialRampToValueAtTime(600,now+0.1);
+        gain.gain.setValueAtTime(0.1,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.12);
+        osc.start(now);osc.stop(now+0.12);break;
+    }
+  } catch(e){}
+}
+document.addEventListener('click', initAudio, {once:true});
+
+// ─── SCREEN MANAGEMENT ───
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active','fade-in'); });
+  const el = document.getElementById(id);
+  el.classList.add('active','fade-in');
+  if (id === 'leaderboard') fetchLeaderboard();
+}
+
+// ─── GAME DATA ───
+const AVATARS = ['😎','🤓','🧑‍💼','👩‍🎓','🦊','🐱','🎮','🚀','🌟','💎','🎯','🧠'];
+const PLAYER_COLORS = ['#0000DC','#E50064','#22c55e','#F0AB00'];
+
+const checkpoints = {
+  0:  {name:"Řeka Svratka",image:null,desc:"Start tvého dobrodružství! Z nádraží přes most do světa ekonomie."},
+  8:  {name:"Hlavní nádraží",image:"./images/loc-nadrazi.jpg",desc:"Výchozí bod — brněnské hlavní nádraží. Tramvaj č. 4 tě vezme do centra!"},
+  11: {name:"Katedrála Petrov",image:"./images/loc-petrov.jpg",desc:"Gotická dominanta Brna. Odtud vidíš celé město — a celou ekonomiku."},
+  16: {name:"Náměstí Svobody",image:"./images/loc-svobodak.jpg",desc:"Srdce Brna s legendárním orlojem. Tady se točí čas i peníze!"},
+  20: {name:"Moravské náměstí",image:"./images/loc-moravak.jpg",desc:"Jezdec Jošt ti připomíná, že i ve středověku se investovalo do koní."},
+  23: {name:"Žerotínovo náměstí",image:"./images/loc-zerotinovo.jpg",desc:"Sídlo rektora Masarykovy univerzity. Debata s rektorem!",audio:"./rector.mp3"},
+  28: {name:"Šilingrovo náměstí",image:"./images/loc-silingrovo.jpg",desc:"Centrum administrativy. Tady se rozhoduje o městském rozpočtu."},
+  32: {name:"Zelný trh",image:"./images/loc-zelnak.jpg",desc:"Nejstarší trh v Brně. Nabídka a poptávka v praxi od středověku!"},
+  38: {name:"Mendlovo nám./Starobrno",image:"./images/loc-mendlak.jpg",desc:"Mendel tu zkoumal genetiku, pivovar Starobrno vaří pivo. Obojí je věda!"},
+  44: {name:"Výstaviště BVV",image:"./images/loc-vystaviste.jpg",desc:"Brněnské veletrhy — místo kde se byznys potkává s inovacemi."},
+  49: {name:"Menza a koleje Vinařská",image:"./images/loc-vinarska.jpg",desc:"Studentský život na plný úvazek. Svíčková nebo řízek?"},
+  63: {name:"ECON MUNI",image:"./images/loc-econ-muni.jpg",desc:"Cíl! Ekonomicko-správní fakulta Masarykovy univerzity. Gratulace!"}
+};
+
+// Tile types for all 64 tiles (0-63)
+const tileTypes = [
+  'start',       // 0
+  'event',       // 1
+  'rest',        // 2
+  'quiz',        // 3
+  'chance',      // 4
+  'event',       // 5
+  'boost',       // 6: move forward!
+  'invest',      // 7
+  'checkpoint',  // 8: Hlavní nádraží
+  'quiz',        // 9
+  'event',       // 10
+  'checkpoint',  // 11: Petrov
+  'rest',        // 12
+  'chance',      // 13
+  'quiz',        // 14
+  'event',       // 15
+  'checkpoint',  // 16: Nám. Svobody
+  'invest',      // 17
+  'setback',     // 18: move back!
+  'quiz',        // 19
+  'checkpoint',  // 20: Moravské nám.
+  'event',       // 21
+  'chance',      // 22
+  'checkpoint',  // 23: Žerotínovo nám.
+  'rest',        // 24
+  'quiz',        // 25
+  'event',       // 26
+  'boost',       // 27: move forward!
+  'checkpoint',  // 28: Šilingrovo nám.
+  'invest',      // 29
+  'chance',      // 30
+  'quiz',        // 31
+  'checkpoint',  // 32: Zelný trh
+  'event',       // 33
+  'double',      // 34: double next roll!
+  'rest',        // 35
+  'quiz',        // 36
+  'chance',      // 37
+  'checkpoint',  // 38: Mendlovo/Starobrno
+  'event',       // 39
+  'invest',      // 40
+  'setback',     // 41: move back!
+  'quiz',        // 42
+  'event',       // 43
+  'checkpoint',  // 44: Výstaviště
+  'rest',        // 45
+  'chance',      // 46
+  'boost',       // 47: move forward!
+  'quiz',        // 48
+  'checkpoint',  // 49: Menza/Vinařská
+  'event',       // 50
+  'invest',      // 51
+  'double',      // 52: double next roll!
+  'quiz',        // 53
+  'event',       // 54
+  'chance',      // 55
+  'rest',        // 56
+  'setback',     // 57: move back!
+  'quiz',        // 58
+  'event',       // 59
+  'chance',      // 60
+  'invest',      // 61
+  'quiz',        // 62
+  'finish'       // 63: CÍL
+];
+
+const tileEmojis = {
+  start:'🏁',event:'⚡',quiz:'🧠',invest:'📈',chance:'🎲',rest:'☕',checkpoint:'📍',finish:'🎓',boost:'⏩',setback:'⏪',double:'✖️2️⃣'
+};
+
+// ─── TILE POSITIONS (percentage-based on board-illustrated.jpg 1536x2732) ───
+// Path goes bottom→top: START at bottom of image, FINISH at top
+const tilePositions = [
+  {x: 50, y: 95},  // 0: START - Řeka Svratka
+  {x: 43, y: 93},  // 1
+  {x: 36, y: 91},  // 2
+  {x: 29, y: 89},  // 3
+  {x: 22, y: 86},  // 4
+  {x: 16, y: 83},  // 5
+  {x: 12, y: 80},  // 6
+  {x: 10, y: 76},  // 7
+  {x: 12, y: 72},  // 8: CHECKPOINT - Hlavní nádraží
+  {x: 18, y: 69},  // 9
+  {x: 25, y: 67},  // 10
+  {x: 32, y: 65},  // 11: CHECKPOINT - Katedrála Petrov
+  {x: 40, y: 63},  // 12
+  {x: 48, y: 62},  // 13
+  {x: 56, y: 61},  // 14
+  {x: 64, y: 60},  // 15
+  {x: 72, y: 59},  // 16: CHECKPOINT - Náměstí Svobody
+  {x: 80, y: 57},  // 17
+  {x: 86, y: 54},  // 18
+  {x: 88, y: 51},  // 19
+  {x: 85, y: 48},  // 20: CHECKPOINT - Moravské náměstí (Jošt)
+  {x: 78, y: 46},  // 21
+  {x: 70, y: 45},  // 22
+  {x: 62, y: 44},  // 23: CHECKPOINT - Žerotínovo náměstí (Rektor)
+  {x: 54, y: 43},  // 24
+  {x: 46, y: 42},  // 25
+  {x: 38, y: 41},  // 26
+  {x: 30, y: 40},  // 27
+  {x: 22, y: 39},  // 28: CHECKPOINT - Šilingrovo náměstí
+  {x: 15, y: 37},  // 29
+  {x: 10, y: 35},  // 30
+  {x: 10, y: 32},  // 31
+  {x: 14, y: 29},  // 32: CHECKPOINT - Zelný trh
+  {x: 20, y: 27},  // 33
+  {x: 27, y: 26},  // 34
+  {x: 34, y: 25},  // 35
+  {x: 41, y: 24},  // 36
+  {x: 48, y: 23},  // 37
+  {x: 55, y: 22},  // 38: CHECKPOINT - Mendlovo nám./Starobrno
+  {x: 62, y: 21},  // 39
+  {x: 69, y: 20},  // 40
+  {x: 76, y: 18},  // 41
+  {x: 82, y: 16},  // 42
+  {x: 84, y: 14},  // 43
+  {x: 80, y: 12},  // 44: CHECKPOINT - Výstaviště BVV
+  {x: 73, y: 11},  // 45
+  {x: 66, y: 10},  // 46
+  {x: 59, y: 9},   // 47
+  {x: 52, y: 8.5}, // 48
+  {x: 45, y: 8},   // 49: CHECKPOINT - Menza a koleje Vinařská
+  {x: 38, y: 7},   // 50
+  {x: 31, y: 6.5}, // 51
+  {x: 24, y: 6},   // 52
+  {x: 19, y: 5},   // 53
+  {x: 16, y: 4},   // 54
+  {x: 19, y: 3.5}, // 55
+  {x: 25, y: 3},   // 56
+  {x: 32, y: 2.5}, // 57
+  {x: 39, y: 2.2}, // 58
+  {x: 45, y: 2},   // 59
+  {x: 52, y: 1.8}, // 60
+  {x: 58, y: 2},   // 61
+  {x: 63, y: 2.5}, // 62
+  {x: 68, y: 3},   // 63: CÍL - ECON MUNI
+];
+
+// ─── EVENTS (26 in bank) ───
+const events = [
+  // Original events
+  {title:"Inflační monster útočí! 👹",desc:"Ceny v menze stouply o 300%. Oběd stojí 450 Kč.",image:"./images/inflation-monster.jpg",
+   choices:[{text:"Zaplatím 💸",coins:-3,feedback:"Oběd za 450 Kč. Alespoň jsi najedený."},{text:"Hladovka 🥺",coins:-1,feedback:"Šetříš, ale ztrácíš energii. Přeskočíš jedno kolo.",skipTurn:true}]},
+  {title:"Black Friday v Brně! 🛍️",desc:"Slevy 80%! Ale potřebuješ to vůbec?",image:"./images/black-friday.jpg",
+   choices:[{text:"Koupím! 🛒",coins:-4,feedback:"Máš nové věci, které nepotřebuješ. Klasický Black Friday."},{text:"Odolám 💪",coins:2,feedback:"Gratuluji! Odolal jsi marketingovému tlaku. +2 EcoCoiny!"}]},
+  {title:"Startup nebo scam? 🧦",desc:"Kamarád nabízí investici do blockchainových ponožek.",image:"./images/blockchain-socks.jpg",
+   choices:[{text:"Investuji 3 coiny 🧦",coins:0,feedback:"",random:{prob:0.3,win:9,lose:-3}},{text:"Odmítnu 🙅",coins:1,feedback:"Rozumné rozhodnutí. +1 za opatrnost."}]},
+  {title:"Centrální banka zasahuje 🏛️",desc:"Jsi guvernérem ČNB na den. Co uděláš se sazbami?",image:"./images/central-bank.jpg",
+   choices:[{text:"Zvýšit sazby 📈",coins:2,feedback:"Inflace klesá, ekonomové tě chválí! +2"},{text:"Snížit sazby 📉",coins:-1,feedback:"Inflace roste, noviny tě kritizují. -1"}]},
+  {title:"Spolubydlící externality 🥁",desc:"Spolubydlící hraje v noci na bubny. Jak vyřešíš tuto externalitu?",image:null,
+   choices:[{text:"Coaseho řešení: zaplatíš za ticho 💰",coins:-2,feedback:"Zaplatíš 2 coiny, ale máš klid na učení. Coase by byl pyšný!"},{text:"Regulace: zavolám policii 🚔",coins:-1,feedback:"Policie přijela, spolubydlící je naštvaný. Vztahy trpí. -1"}]},
+  {title:"Daňový audit! 📋",desc:"Finanční úřad klepe na dveře. Jak vypadá tvé daňové přiznání?",image:null,
+   choices:[{text:"Mám vše v pořádku ✅",coins:2,feedback:"Perfektní přiznání! Úředník je překvapený. +2"},{text:"Zapomněl jsem přiznání 😱",coins:-3,feedback:"Pokuta za pozdní podání. -3 EcoCoiny."}]},
+  {title:"Měnový spekulant 💱",desc:"Nakoupíš eura za 25 Kč/EUR? Kurz se může změnit...",image:null,
+   choices:[{text:"Nakoupím eura! 💶",coins:0,feedback:"",random:{prob:0.5,win:3,lose:-2}},{text:"Ne, díky 🙄",coins:0,feedback:"Necháš to být. Žádná ztráta, žádný zisk."}]},
+  {title:"Stávka v tramvajích 🚋",desc:"Brněnský DPmB stávkuje! Jak se dostaneš do školy?",image:null,
+   choices:[{text:"Taxi 🚕",coins:-3,feedback:"Taxi stálo skoro víc než oběd. -3"},{text:"Pěšky 🚶",coins:0,feedback:"Hodinu jdeš pěšky. Přeskočíš kolo, ale ušetříš.",skipTurn:true}]},
+  {title:"Ekonomická krize 2008 📉",desc:"Trhy padají! Všichni prodávají v panice. Co uděláš?",image:null,
+   choices:[{text:"Prodat vše v panice! 📉",coins:-2,feedback:"Prodal jsi na dně. Klasická chyba. -2"},{text:"HODL! 💎🙌",coins:3,feedback:"Trhy se zotavily. Trpělivost se vyplatila! +3"}]},
+  {title:"Zelená dotace 🌱",desc:"EU ti schválila dotaci na solární panely pro kolej!",image:null,
+   choices:[{text:"Super! ☀️",coins:3,feedback:"Zelená energie a +3 EcoCoiny. Win-win!"},{text:"Odmítnu dotaci ❌",coins:0,feedback:"Dotace propadla. Byrokracie tě odradila."}]},
+  {title:"Monopolista útočí 🏪",desc:"Jediný obchod v okolí zdražil rohlíky na 50 Kč/kus.",image:null,
+   choices:[{text:"Zaplatit 😤",coins:-2,feedback:"Monopolní cena. Potřebuješ antimonopolní úřad! -2"},{text:"Péct sám 🍞",coins:1,feedback:"Pečeš vlastní rohlíky! +1, ale přeskočíš kolo.",skipTurn:true}]},
+  {title:"Pojistná událost 💧",desc:"Praskla trubka na koleji, ale máš pojištění!",image:null,
+   choices:[{text:"Uplatnit pojištění ✅",coins:1,feedback:"Pojišťovna zaplatila škodu. +1 za prozíravost!"},{text:"Opravím sám 🔧",coins:-1,feedback:"DIY oprava nevyšla. Škoda se zvětšila. -1"}]},
+  {title:"Trade war! 🍺",desc:"USA zavedly clo 200% na české pivo. Export padá.",image:null,
+   choices:[{text:"To je hrozné! 😢",coins:-2,feedback:"České pivovary trpí. Dopady na ekonomiku. -2"},{text:"Hledám nové trhy 🌍",coins:1,feedback:"Diversifikace exportu! Asie má žízeň. +1"}]},
+  {title:"Neviditelná ruka trhu 🖐️",desc:"Adam Smith se ti zjevil ve snu a pošeptal ti radu...",image:null,
+   choices:[{text:"Poslechnu radu 👂",coins:0,feedback:"",random:{prob:0.6,win:2,lose:-1}},{text:"Ignoruju přízrak 😴",coins:0,feedback:"Sen zapomenut. Žádný efekt."}]},
+  {title:"Hyperinflace 🇻🇪",desc:"Tvé úspory ztratily 90% hodnoty přes noc!",image:null,
+   choices:[{text:"To je katastrofa! 😱",coins:-3,feedback:"Hyperinflace je děsivá. -3 EcoCoiny."},{text:"Převedu na cizí měnu 💱",coins:-1,feedback:"Zachráníš aspoň něco. Diverzifikace měn! -1"}]},
+  {title:"Sdílená ekonomika 🚗",desc:"Půjčíš své auto přes sdílenou platformu?",image:null,
+   choices:[{text:"Ano, sdílím! 🚗",coins:2,feedback:"Sdílená ekonomika ti přinesla +2!"},{text:"Radši MHD 🚋",coins:1,feedback:"Šalina je spolehlivá. +1"}]},
+  {title:"Kryptoměnový crash 📱",desc:"Bitcoin spadl o 40%! Je čas koupit dip?",image:null,
+   choices:[{text:"Kupuji dip! 📉",coins:0,feedback:"",random:{prob:0.5,win:4,lose:-3}},{text:"Ne, díky 🙅",coins:0,feedback:"Bezpečná volba. Žádná ztráta."}]},
+  {title:"Gig ekonomika 💻",desc:"Nabídka freelance práce na víkend. Přijmeš?",image:null,
+   choices:[{text:"Beru práci! 💼",coins:2,feedback:"Víkend pryč, ale +2 EcoCoiny v kapse!"},{text:"Volný víkend 🏖️",coins:0,feedback:"Odpočinek je taky důležitý. Work-life balance!"}]},
+  // Pop-culture NEW events
+  {title:"Squid Game: Ekonomická edice 🦑",desc:"Hraješ ekonomickou verzi Squid Game. Vsaď vše nebo odstup.",image:null,
+   choices:[{text:"All-in! 🎯",coins:0,feedback:"",random:{prob:0.5,win:6,lose:-4}},{text:"Odstoupím 🚪",coins:1,feedback:"Bezpečná volba. +1 za přežití."}]},
+  {title:"Elon tweetnul 🐦",desc:"Elon Musk tweetnul o EcoCoinech. Cena letí nahoru... nebo dolů?",image:null,
+   choices:[{text:"Nakoupím! 🚀",coins:0,feedback:"",random:{prob:0.5,win:4,lose:-4}},{text:"Ignoruju 🙄",coins:0,feedback:"Moudrá volba. Elon tweety jsou nepředvídatelné."}]},
+  {title:"GTA VI cenová válka 🎮",desc:"Nová hra stojí 2500 Kč. Nabídka vs. poptávka v praxi.",image:null,
+   choices:[{text:"Koupím v presale 💸",coins:-3,feedback:"Máš hru jako první, ale peněženka pláče. -3"},{text:"Počkám na slevu 🕐",coins:1,feedback:"Za 3 měsíce koupíš za polovinu. Trpělivost se vyplatí! +1"}]},
+  {title:"Taylor Swift ekonomika 🎵",desc:"Swiftonomics: Koncert v Brně zvýšil HDP regionu o 2%. Koupíš lístek?",image:null,
+   choices:[{text:"VIP lístek! 🌟",coins:0,feedback:"",random:{prob:0.5,win:6,lose:-4}},{text:"Stání 🎶",coins:0,feedback:"",random:{prob:0.7,win:3,lose:-2}}]},
+  {title:"Netflix or chill? 📺",desc:"Sdílení hesel zrušeno. Každý platí sám — konec free-ridingu.",image:null,
+   choices:[{text:"Vlastní účet 💳",coins:-2,feedback:"Platíš sám. Férovost stojí -2."},{text:"Sdílím dál 🤫",coins:0,feedback:"",random:{prob:0.4,win:0,lose:-3}}]},
+  {title:"Influencer ekonomika 📸",desc:"Tvůj TikTok viral s ekonomickým tipem. Brand deal!",image:null,
+   choices:[{text:"Přijmu reklamu 💰",coins:3,feedback:"Brand deal za +3! Ale ztratíš trochu kredibility."},{text:"Odmítnu 🤚",coins:1,feedback:"+1 za respekt a autentičnost."}]},
+  {title:"AI nahrazuje práci 🤖",desc:"ChatGPT dělá tvou domácí práci. Ale co lidský kapitál?",image:null,
+   choices:[{text:"Používám AI 🖥️",coins:2,feedback:"Ušetříš čas, +2. Ale co ses naučil?"},{text:"Učím se sám 📚",coins:-1,feedback:"-1 teď, ale budeš chytřejší. Investice do sebe!"}]},
+  {title:"Crypto Bros vs. TradFi 💎",desc:"Diamond hands nebo paper hands?",image:null,
+   choices:[{text:"HODL! 💎🙌",coins:0,feedback:"",random:{prob:0.5,win:5,lose:-4}},{text:"Prodám 📄",coins:1,feedback:"Paper hands, ale +1 jistota."}]},
+  // v4.1 new events
+  {title:"Influencer ekonomika 📸",desc:"Spolužák vydělává víc na Instagramu než ty budeš po škole. Ekonomika pozornosti.",
+   choices:[{text:"Začnu taky 📱",coins:0,feedback:"",random:{prob:0.3,win:5,lose:-2}},{text:"Zůstanu u makra 📊",coins:2,feedback:"Stabilní příjem > virální obsah. +2"}]},
+  {title:"Cena elektřiny šokuje ⚡",desc:"Účet za elektřinu na koleji: 3000 Kč. Za měsíc. Za pokoj.",
+   choices:[{text:"Zaplatím 😤",coins:-3,feedback:"Energetická krize je reálná. -3"},{text:"Stěhuju se ke kamarádovi 🏠",coins:-1,feedback:"Sdílení bytu = sdílení nákladů. Efektivní! -1"}]},
+  {title:"AI ti píše seminárku 🤖",desc:"ChatGPT nabízí pomoc se seminářovou prací. Co uděláš?",
+   choices:[{text:"Nechám AI psát 🤖",coins:-4,feedback:"Profesor poznal AI text. Musíš přepsat. -4"},{text:"Napíšu sám, AI jen na korekturu ✍️",coins:2,feedback:"Chytrá automatizace! Dostal jsi jedničku. +2"}]},
+  {title:"Brněnská doprava stávkuje 🚋",desc:"Řidiči tramvají chtějí vyšší platy. Celé Brno stojí.",
+   choices:[{text:"Podporuji stávku ✊",coins:0,feedback:"Solidarita s pracovníky. Žádný zisk, žádná ztráta."},{text:"Jedu na kole 🚲",coins:1,feedback:"Alternativní doprava! Ušetříš a posílíš. +1"}]},
+  {title:"Discord server ekonomů 💬",desc:"Založil jsi Discord pro spolužáky z ekonomie. 500 členů!",
+   choices:[{text:"Monetizuji to 💰",coins:0,feedback:"",random:{prob:0.4,win:4,lose:-1}},{text:"Nechám to free 🆓",coins:2,feedback:"Sociální kapitál > finanční kapitál. +2"}]},
+  {title:"Stipendium nebo brigáda? 🤔",desc:"Můžeš se učit na stipendium nebo jít na brigádu do Alzy.",
+   choices:[{text:"Stipendium 📚",coins:3,feedback:"Investice do vzdělání se vyplatila! +3"},{text:"Brigáda 🏪",coins:2,feedback:"Praktické zkušenosti + peníze. +2"}]},
+  {title:"NFT od spolužáka 🖼️",desc:"Spolužák ti nabízí koupit NFT jeho kresby za 500 Kč.",
+   choices:[{text:"Koupím, bude to hit! 🎨",coins:0,feedback:"",random:{prob:0.15,win:8,lose:-3}},{text:"Ne, díky 🙅",coins:0,feedback:"Opatrnost je matka moudrosti."}]},
+  {title:"Startup weekend v Brně 🚀",desc:"JIC pořádá startup weekend. Vstupné 500 Kč.",
+   choices:[{text:"Jdu! 🏆",coins:0,feedback:"",random:{prob:0.5,win:5,lose:-2}},{text:"Radši učení 📖",coins:1,feedback:"Stabilní volba. +1"}]},
+  {title:"Sdílená ekonomika 🏠",desc:"Pronajmeš svůj pokoj na Airbnb když jedeš domů na víkend?",
+   choices:[{text:"Pronajmu 🔑",coins:0,feedback:"",random:{prob:0.6,win:3,lose:-2}},{text:"Nechám to být 😌",coins:0,feedback:"Klid na duši je taky hodnota."}]},
+  {title:"Kryptoměny padají 📉",desc:"Bitcoin spadl o 40% přes noc. Tvůj spolubydlící pláče.",
+   choices:[{text:"Nakoupím dip! 📊",coins:0,feedback:"",random:{prob:0.5,win:4,lose:-3}},{text:"FIAT money gang 💵",coins:1,feedback:"Tradiční finance mají své výhody. +1"}]},
+  {title:"Greenwashing v akci 🌿",desc:"Firma tvrdí, že je eko, ale recykluje jen obaly. Co uděláš?",
+   choices:[{text:"Napíšu recenzi ✍️",coins:2,feedback:"Transparentnost na trhu! +2"},{text:"Ignoruji to 🤷",coins:0,feedback:"Tržní selhání pokračuje."}]},
+  {title:"Fiskální balíček vlády 📋",desc:"Vláda snižuje daně o 5%. Co to znamená?",
+   choices:[{text:"Hurá, víc peněz! 🥳",coins:2,feedback:"Expanzivní fiskální politika ti přidala +2!"},{text:"To zvýší deficit 😰",coins:1,feedback:"Správný postřeh! Ale zatím +1 do kapsy."}]},
+  {title:"Praxe na ČNB 🏛️",desc:"Nabídli ti praxi na České národní bance. Ale musíš obětovat prázdniny.",
+   choices:[{text:"Beru! 🏛️",coins:4,feedback:"Nejlepší investice do kariéry! +4"},{text:"Chci volno 🏖️",coins:0,feedback:"Odpočinek je taky důležitý."}]},
+  {title:"Black swan událost 🦢",desc:"Nepředvídatelná krize zasáhla trhy. Nikdo to nečekal.",
+   choices:[{text:"Hedguju portfolio 🛡️",coins:1,feedback:"Připravenost se vyplatí. +1"},{text:"Panikařím 😱",coins:-3,feedback:"Panika = špatné rozhodnutí. -3"}]},
+  {title:"Ekonomická debata 🎤",desc:"Na přednášce se rozhoří debata: Keynes vs. Hayek!",
+   choices:[{text:"Team Keynes 📊",coins:0,feedback:"",random:{prob:0.5,win:2,lose:0}},{text:"Team Hayek 📈",coins:0,feedback:"",random:{prob:0.5,win:2,lose:0}}]},
+];
+
+// ─── QUIZZES (18 in bank) ───
+const quizzes = [
+  // Original quizzes
+  {q:"Co se stane, když vláda vytiskne dvakrát víc peněz?",opts:["Vzroste inflace","Vzroste HDP","Sníží se nezaměstnanost","Banky zkrachují"],correct:0,diff:1,reward:2,
+   explain:"Více peněz v oběhu → vyšší cenová hladina → inflace. Peníze ztrácí hodnotu."},
+  {q:"Co je HDP?",opts:["Hrubý domácí produkt","Hlavní daňový příjem","Hrubá domácí poptávka","Hodnota domácích podniků"],correct:0,diff:1,reward:2,
+   explain:"HDP = celková hodnota všeho zboží a služeb vyrobených v zemi za rok."},
+  {q:"Co je inflace?",opts:["Růst cenové hladiny","Růst HDP","Pokles nezaměstnanosti","Zvýšení daní"],correct:0,diff:1,reward:2,
+   explain:"Inflace = trvalý růst obecné cenové hladiny. Peníze kupují méně."},
+  {q:"Kdo je spotřebitel?",opts:["Ten, kdo kupuje zboží","Ten, kdo vyrábí","Stát","Banka"],correct:0,diff:1,reward:2,
+   explain:"Spotřebitel = ekonomický subjekt, který nakupuje zboží a služby pro vlastní spotřebu."},
+  {q:"Proč je diamant dražší než voda?",opts:["Mezní užitek","Je vzácnější","Je tvrdší","Je krásnější"],correct:0,diff:2,reward:3,
+   explain:"Paradox hodnoty! Voda má vysoký celkový užitek, ale nízký mezní. Diamant má vysoký mezní užitek."},
+  {q:"Co je morální hazard?",opts:["Pojištění vede k riskantnějšímu chování","Podvod v bance","Daňový únik","Korupce"],correct:0,diff:2,reward:3,
+   explain:"Morální hazard = člověk riskuje víc, protože ví, že důsledky ponese někdo jiný (pojišťovna)."},
+  {q:"Kdo napsal Bohatství národů?",opts:["Adam Smith","Karl Marx","John Keynes","Milton Friedman"],correct:0,diff:2,reward:3,
+   explain:"Adam Smith vydal 'Bohatství národů' v roce 1776. Je považován za otce moderní ekonomie."},
+  {q:"Co je Nashova rovnováha?",opts:["Nikdo nemůže zlepšit pozici změnou strategie","Rovnováha na trhu","Rovnost příjmů","Vyrovnaný rozpočet"],correct:0,diff:2,reward:3,
+   explain:"V Nashově rovnováze žádný hráč nemůže jednostranně zlepšit svůj výsledek. Klíčový koncept teorie her!"},
+  {q:"Co je fiskální politika?",opts:["Vládní příjmy a výdaje","Měnová politika ČNB","Zahraniční obchod","Regulace bank"],correct:0,diff:2,reward:3,
+   explain:"Fiskální politika = řízení ekonomiky prostřednictvím státního rozpočtu (daně + výdaje)."},
+  {q:"Co je monopol?",opts:["Jediný prodejce na trhu","Desková hra","Státní podnik","Velká firma"],correct:0,diff:2,reward:3,
+   explain:"Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)"},
+  {q:"Co je Phillipsova křivka?",opts:["Inverzní vztah inflace a nezaměstnanosti","Růstová křivka HDP","Křivka poptávky","Laferova křivka"],correct:0,diff:3,reward:4,
+   explain:"Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak."},
+  {q:"Co je likvidní past?",opts:["Monetární politika ztrácí účinnost","Past na likvidní kapitál","Nedostatek hotovosti","Bankovní krize"],correct:0,diff:3,reward:4,
+   explain:"V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku."},
+  {q:"Co je komparativní výhoda?",opts:["I méně efektivní země profituje ze specializace","Výhoda velkých firem","Konkurenční výhoda","Technologický náskok"],correct:0,diff:3,reward:4,
+   explain:"David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje."},
+  {q:"Co je kvantitativní uvolňování?",opts:["Centrální banka nakupuje aktiva pro zvýšení nabídky peněz","Snížení daní","Deregulace trhů","Rozpočtový schodek"],correct:0,diff:3,reward:4,
+   explain:"QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky."},
+  // Pop-culture quizzes
+  {q:"V seriálu Breaking Bad Walt 'vaří'. Co je v ekonomii 'šedá ekonomika'?",opts:["Ekonomická aktivita mimo oficiální statistiky","Obchod s drogami","Nelegální podnikání","Šedý trh s elektronikou"],correct:0,diff:2,reward:3,
+   explain:"Šedá ekonomika zahrnuje veškerou ekonomickou aktivitu, která se neobjevuje v oficiálních statistikách — od nezdaněné práce po barterový obchod."},
+  {q:"V Hunger Games má Kapitol monopol na zdroje. Co je to monopol?",opts:["Jeden prodejce ovládá celý trh","Vláda kontroluje ceny","Hodně firem soutěží","Mezinárodní obchod"],correct:0,diff:1,reward:2,
+   explain:"Monopol = tržní struktura, kdy jediný prodejce ovládá celý trh a může diktovat cenu. Přesně jako Kapitol!"},
+  {q:"Mr. Beast rozdává peníze. Co se stane s inflací, když se lokálně zvýší množství peněz?",opts:["Lokálně se zvýší ceny","Nic, peníze jsou zadarmo","Sníží se nezaměstnanost","Stoupne HDP"],correct:0,diff:2,reward:3,
+   explain:"Když se lokálně zvýší množství peněz (třeba Mr. Beast rozdá miliony), obchodníci mohou zvýšit ceny kvůli vyšší poptávce."},
+  {q:"Ve Hře o trůny se říká 'A Lannister always pays his debts.' Co je to v ekonomii?",opts:["Kreditní historie a reputace na trhu","Daňová politika","Státní dluh","Bankovní úvěr"],correct:0,diff:2,reward:3,
+   explain:"Splácení dluhů buduje kreditní historii a reputaci. Lannisterové měli skvělý rating — dokud jim nedošlo zlato!"},
+  // v4.1 new quizzes
+  {q:"Co je to 'neviditelná ruka trhu'?",opts:["Regulace státu","Samoregulace trhu podle Smithe","Manipulace cen","Černý trh"],
+   correct:1,diff:1,reward:2,explain:"Adam Smith popsal, jak vlastní zájem jednotlivců vede k prospěchu celé společnosti."},
+  {q:"Kolik obyvatel má Brno?",opts:["180 000","250 000","380 000","420 000"],
+   correct:2,diff:1,reward:2,explain:"Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR."},
+  {q:"Co je to HDP?",opts:["Hrubý domácí produkt","Hlavní daňový příjem","Hodnota domácího podnikání","Hrubý devizový přebytek"],
+   correct:0,diff:1,reward:2,explain:"HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi."},
+  {q:"Který ekonom dostal Nobelovu cenu za teorii her?",opts:["Paul Krugman","John Nash","Milton Friedman","Joseph Stiglitz"],
+   correct:1,diff:2,reward:3,explain:"John Nash dostal Nobelovu cenu v roce 1994. Znáš ho z filmu A Beautiful Mind!"},
+  {q:"Co je stagflace?",opts:["Rychlý růst ekonomiky","Stagnace + inflace zároveň","Deflace spojená s růstem","Pokles nezaměstnanosti"],
+   correct:1,diff:3,reward:4,explain:"Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů."},
+  {q:"Kolik procent DPH je základní sazba v ČR?",opts:["15%","19%","21%","25%"],
+   correct:2,diff:1,reward:2,explain:"Základní sazba DPH v České republice je 21%."},
+  {q:"Ve filmu Vlk z Wall Street hraje hlavní roli:",opts:["Brad Pitt","Leonardo DiCaprio","Matt Damon","Christian Bale"],
+   correct:1,diff:1,reward:2,explain:"Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře."},
+  {q:"Co je to arbitráž?",opts:["Typ soudního sporu","Využití cenových rozdílů na různých trzích","Státní regulace","Daňový únik"],
+   correct:1,diff:2,reward:3,explain:"Arbitráž je strategie, kdy kupuješ levně na jednom trhu a prodáváš dráž na jiném."},
+  {q:"Která měna se v ČR používá?",opts:["Euro","Česká koruna","Slovenská koruna","Polský zlotý"],
+   correct:1,diff:1,reward:2,explain:"Česká koruna (CZK) je oficiální měnou ČR. Do eurozóny jsme zatím nevstoupili."},
+  {q:"Co je Phillipsova křivka?",opts:["Vztah inflace a nezaměstnanosti","Růst HDP","Devizový kurz","Výnosová křivka dluhopisů"],
+   correct:0,diff:3,reward:4,explain:"Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností."},
+  {q:"Kdo se zasloužil o založení Masarykovy univerzity?",opts:["Edvard Beneš","T. G. Masaryk","Jan Masaryk","Karel Engliš"],
+   correct:3,diff:2,reward:3,explain:"Karel Engliš, významný ekonom a politik, se zasloužil o založení MU v roce 1919."},
+  {q:"Jak se jmenuje ekonomická fakulta Masarykovy univerzity?",opts:["ESF MUNI","ECON MUNI","FEK MUNI","EKF MUNI"],
+   correct:1,diff:1,reward:2,explain:"Správně! ECON MUNI — Ekonomicko-správní fakulta Masarykovy univerzity v Brně."},
+  {q:"Ve hře Monopoly, kolik dostaneš za průchod přes START?",opts:["100","150","200","250"],
+   correct:2,diff:1,reward:2,explain:"V klasickém Monopoly dostáváš 200 za průchod přes START."},
+  {q:"Co je to kvantitativní uvolňování (QE)?",opts:["Tisk peněz centrální bankou","Snížení daní","Zvýšení úrokových sazeb","Privatizace bank"],
+   correct:0,diff:3,reward:4,explain:"QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky."},
+  {q:"Který pivovar sídlí u Mendlova náměstí?",opts:["Pilsner Urquell","Budvar","Starobrno","Kozel"],
+   correct:2,diff:1,reward:2,explain:"Pivovar Starobrno sídlí přímo u Mendlova náměstí v Brně a vaří pivo od roku 1325!"},
+  {q:"Co je to morální hazard?",opts:["Podvod na pojišťovnu","Riskování, protože důsledky nese někdo jiný","Neetické investování","Insider trading"],
+   correct:1,diff:2,reward:3,explain:"Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný."},
+  {q:"Jaký je symbol české koruny?",opts:["Kč","CZK","CK","KC"],
+   correct:0,diff:1,reward:2,explain:"Symbol české koruny je Kč, mezinárodní kód je CZK."},
+];
+
+// ─── INVESTMENTS (8 in bank) ───
+const investments = [
+  {title:"Akciový automat 📊",desc:"Vyber si investici!",image:"./images/investor-student.jpg",
+   choices:[
+     {text:"ČeskýGoogle s.r.o. 🔍",coins:0,random:{prob:0.4,win:6,lose:-3}},
+     {text:"Svíčková Holdings 🥩",coins:0,random:{prob:0.5,win:4,lose:-2}},
+     {text:"KnedlíkCoin 🥟",coins:0,random:{prob:0.2,win:10,lose:-4}}
+   ]},
+  {title:"Nemovitostní bublina 🏠",desc:"Kup byt v Brně za 5 coinů. Ceny mohou růst... nebo spadnout.",image:null,
+   choices:[
+     {text:"Kupuji byt! 🏠",coins:0,random:{prob:0.5,win:8,lose:-5}},
+     {text:"Radši ne 🙅",coins:0,feedback:"Někdy je lepší počkat."}
+   ]},
+  {title:"Kryptoměny 🪙",desc:"Bitcoin nebo Ethereum? Obojí je volatilní...",image:null,
+   choices:[
+     {text:"Bitcoin! ₿",coins:0,random:{prob:0.45,win:4,lose:-4}},
+     {text:"Ethereum! Ξ",coins:0,random:{prob:0.5,win:3,lose:-3}},
+     {text:"Nic 🙅",coins:0,feedback:"Krypto je divočina. Rozumná volba."}
+   ]},
+  {title:"Státní dluhopisy 🏛️",desc:"Bezpečná investice do českých státních dluhopisů.",image:null,
+   choices:[{text:"Investuji do dluhopisů 📄",coins:1,feedback:"Jistota +1. Státní dluhopisy jsou nudné, ale bezpečné!"},{text:"Hledám vyšší výnos 🎲",coins:0,feedback:"",random:{prob:0.35,win:4,lose:-2}}]},
+  {title:"Startup angel 👼",desc:"Kamarád má startup. Investuješ 4 coiny?",image:null,
+   choices:[
+     {text:"Investuji! 🚀",coins:0,random:{prob:0.2,win:12,lose:-4}},
+     {text:"Příliš riskantní 🙅",coins:0,feedback:"80% startupů zkrachuje. Moudrá volba."}
+   ]},
+  {title:"Zlato 🥇",desc:"Safe haven investice. Stabilní, ale přijdeš o kolo.",image:null,
+   choices:[{text:"Kupuji zlato! ✨",coins:2,feedback:"Zlato je jistota. +2, ale přeskočíš kolo.",skipTurn:true},{text:"Nechám to být 🙅",coins:0,feedback:"Zlato ti neuteklo, ale ani nepřineslo."}]},
+  // New investments
+  {title:"GameStop / Meme Stocks 🦍",desc:"Reddit říká nakupovat GME. Apes together strong?",image:null,
+   choices:[
+     {text:"To the moon! 🚀",coins:0,random:{prob:0.35,win:8,lose:-5}},
+     {text:"Nechám to být 🤷",coins:0,feedback:"Rozumná volba. Meme stocks jsou kasino."}
+   ]},
+  {title:"NFT Umění 🖼️",desc:"Koupíš pixelový obrázek opice za 3 coiny?",image:null,
+   choices:[
+     {text:"Ape in! 🐒",coins:0,random:{prob:0.25,win:7,lose:-3}},
+     {text:"To je bublina 🫧",coins:0,feedback:"Většina NFT ztratila 95% hodnoty. Dobrý instinkt."}
+   ]},
+  // v4.1 new investments
+  {title:"Studentský e-shop 🛒",desc:"Spolužák zakládá e-shop s merch. Chceš investovat?",
+   choices:[{text:"Investuji 3 coiny 💰",coins:0,feedback:"",random:{prob:0.45,win:6,lose:-3}},{text:"Počkám 🤔",coins:0,feedback:"Opatrnost."}]},
+  {title:"Akcie Tesly 🚗",desc:"Tesla padá o 15%. Koupit teď, nebo počkat?",
+   choices:[{text:"Buy the dip! 📉",coins:0,feedback:"",random:{prob:0.5,win:4,lose:-3}},{text:"Radši ETF 📊",coins:1,feedback:"Diverzifikace! +1"}]},
+  {title:"Brněnské nemovitosti 🏠",desc:"Byt 2+kk v Brně za 4 miliony. Investice?",
+   choices:[{text:"Koupím na hypotéku 🏦",coins:0,feedback:"",random:{prob:0.6,win:5,lose:-2}},{text:"Radši nájem 🔑",coins:0,feedback:"Flexibilita má svou cenu."}]},
+  {title:"Dluhopisy ČR 🇨🇿",desc:"Státní dluhopisy nabízí 4% ročně. Nudné ale jisté?",
+   choices:[{text:"Koupím dluhopisy 📜",coins:2,feedback:"Bezpečná investice! +2"},{text:"Chci víc rizika 🎰",coins:0,feedback:"",random:{prob:0.35,win:5,lose:-3}}]},
+  {title:"Index S&P 500 🌍",desc:"Historicky roste o 10% ročně. Investuješ globálně?",
+   choices:[{text:"Pasivní investování ✅",coins:2,feedback:"Warren Buffett by souhlasil! +2"},{text:"Stock picking 🎯",coins:0,feedback:"",random:{prob:0.3,win:6,lose:-2}}]},
+  {title:"Crowdfunding projekt 🎯",desc:"Na Hithitu je projekt brněnského startupu. 3 dny do konce!",
+   choices:[{text:"Podpořím 300 Kč 🤝",coins:0,feedback:"",random:{prob:0.4,win:4,lose:-2}},{text:"Sleduji zpovzdálí 👀",coins:0,feedback:"Vyčkávání je taky strategie."}]},
+  {title:"Forex — euro/koruna 💱",desc:"Euro je za 24.50 Kč. Analytici čekají posílení koruny.",
+   choices:[{text:"Shortuju euro 📉",coins:0,feedback:"",random:{prob:0.45,win:3,lose:-3}},{text:"Nechám to být 😌",coins:0,feedback:"Forex je kasino v obleku."}]},
+];
+
+// ─── CHANCE (11 in bank) ───
+const chances = [
+  {title:"Našel jsi 50 Kč na zemi!",desc:"Někdo ztratil, ty našel. Drobné štěstí!",coins:2},
+  {title:"Ztratil jsi peněženku!",desc:"Všechny karty, doklady... a pár coinů.",coins:-3},
+  {title:"Babička má narozeniny! 🎂",desc:"Dostáváš kapesné od babičky.",coins:3},
+  {title:"Pokuta za jízdu načerno! 🎫",desc:"Revizoři v šalině. Měl jsi koupit lístek.",coins:-2},
+  {title:"Výhra v soutěži MUNI! 🏆",desc:"Vyhrál jsi univerzitní ekonomickou soutěž!",coins:4},
+  {title:"Rozbil se telefon 📱",desc:"Display prasklý. Oprava stojí...",coins:-2},
+  {title:"Stipendium za výsledky! 🎓",desc:"Tvé výborné známky se vyplatily!",coins:3},
+  {title:"Pizza s příplatkem za inflaci 🍕",desc:"Oblíbená pizza zdražila. Zase.",coins:-2},
+  {title:"Cashback z nákupu! 💳",desc:"Kreditka vrátila malý bonus.",coins:1},
+  // New chance tiles
+  {title:"Virální TikTok tip 📱",desc:"Tvůj ekonomický tip na TikToku získal 1M zhlédnutí!",coins:3},
+  {title:"Zrušená Ryanair rezervace ✈️",desc:"Let zrušen 2 hodiny před odletem. Díky, low-cost!",coins:-2},
+  // v4.1 new chances
+  {title:"Grandma economy 👵",desc:"Babička ti posílá 500 Kč 'na přilepšenou'.",coins:3,feedback:"Transfer od babičky je nejspolehlivější zdroj příjmů!"},
+  {title:"Tramvajenka prošla! 🎫",desc:"Kontrola v šalině a ty máš platnou jízdenku!",coins:2,feedback:"Kdo platí, vyhrává! +2"},
+  {title:"Ztracená peněženka 👛",desc:"Našel jsi peněženku a vrátil ji. Nálezné!",coins:2,feedback:"Poctivost se vyplácí! +2"},
+  {title:"Výhra v tombole 🎰",desc:"Na kolejním večírku jsi vyhrál v tombole!",coins:3,feedback:"Štěstí přeje připraveným! +3"},
+  {title:"Sleva na ISICku 🎓",desc:"ISIC karta ti ušetřila 200 Kč v kině.",coins:1,feedback:"Studentské slevy = ekonomická výhoda!"},
+  {title:"Bug v bankomatu 🏧",desc:"Bankomat ti vydal o 200 Kč víc. Vrátíš je?",coins:0,feedback:"Bankovní chyba — nula z nuly pojde.",random:{prob:0.5,win:3,lose:-2}},
+  {title:"Cashback na kartě 💳",desc:"Tvoje karta ti vrátila 1% z nákupů za měsíc.",coins:2,feedback:"Pasivní příjem z utrácení! +2"},
+  {title:"Šťastná podkova 🧲",desc:"Našel jsi na zemi 50 Kč minci!",coins:1,feedback:"Malé štěstí. +1"},
+  {title:"Daňový přeplatek 📋",desc:"Finanční úřad ti vrací přeplatek na dani!",coins:3,feedback:"Přiznání se podávat vyplatí! +3"},
+  {title:"Porucha wifi na koleji 📶",desc:"Wifi nejede, nemůžeš nakupovat online. Ušetřil jsi!",coins:2,feedback:"Nucená úspora je taky úspora! +2"},
+];
+
+// ─── REST TILES (21 in bank) ───
+const restTiles = [
+  // Original rest tiles
+  {title:"Káva na Zelňáku ☕",desc:"Piješ třetí espresso. Jsi ekonom, ne člověk.",coins:1},
+  {title:"Výhled ze Špilberku 🏰",desc:"Brno je krásné... dokud se nepodíváš na ceny nájmů.",coins:1},
+  {title:"Menza moment 🍽️",desc:"Svíčková nebo řízek? Nejtěžší ekonomické rozhodnutí dne.",coins:1},
+  {title:"Prokrastinace 📱",desc:"Místo učení scrolluješ TikTok. Ekonomika čeká, algoritmus ne.",coins:1},
+  {title:"Šalina zpoždění 🚋",desc:"Čekáš 20 minut na tramvaj. Přemýšlíš o oportunitních nákladech.",coins:1},
+  {title:"Brněnský underground 🍸",desc:"Našel jsi tajný bar. Ekonomie životního stylu!",coins:1},
+  {title:"Studijní skupina 📚",desc:"Konečně pochopíš IS-LM model. Nebo ne.",coins:1},
+  {title:"Párty v kolejích 🎉",desc:"Sociální kapitál se buduje v pátek večer.",coins:1},
+  {title:"Prof říká vtip 😐",desc:"Profesor říká vtip o nabídce a poptávce. Směje se jen on.",coins:1},
+  {title:"Brno vs. Praha ⚔️",desc:"Spolužák tvrdí, že Praha je lepší. Vysvětlíš komparativní výhodu Brna.",coins:1},
+  {title:"Ekonomický meme 📲",desc:"Sdílíš meme o inflaci. 47 lajků. Jsi influencer.",coins:1},
+  {title:"Oběd u babičky 👵",desc:"Nejlepší jídlo ve městě, zadarmo. Záporná cena!",coins:1},
+  {title:"Tramvajový filozof 🤔",desc:"V šalině potkáš filozofa, co ti vysvětlí Marx vs Keynes.",coins:1},
+  // Pop-culture NEW rest tiles
+  {title:"Spotify Wrapped ekonomika 🎧",desc:"Tvůj top žánr je 'Sad Economics Podcast'. Relatable.",coins:1},
+  {title:"LinkedIn grindset 💼",desc:"Zveřejníš post 'Grateful for this opportunity'. 0 lajků.",coins:1},
+  {title:"Meme stonks 📈",desc:"Koupil jsi GME protože Reddit řekl. Stonks only go up... right?",coins:1},
+  {title:"Uber vs. Taxikáři ⚔️",desc:"Brněnský taxikář ti vysvětluje regulaci trhu. 45 minut.",coins:1},
+  {title:"Side hustle 🏃",desc:"Prodáváš na Vinted oblečení co jsi nekoupil. Hustle culture!",coins:1},
+  {title:"Tinder ekonomika 💕",desc:"Tržní mechanismus matchování. Poptávka převyšuje nabídku.",coins:1},
+  {title:"Avokádový toast 🥑",desc:"Nemůžeš si dovolit byt, protože jíš avokádové toasty. Boomer logika.",coins:1},
+  {title:"Quiet quitting 😶",desc:"Děláš jen to minimum. Efektivní alokace energie?",coins:1},
+  // v4.1 new rest tiles
+  {title:"Kávový dealer ☕",desc:"Třetí flat white dnes. Barista tě zná jménem.",coins:1},
+  {title:"Knihovna o půlnoci 🌙",desc:"Učíš se ve 2 ráno. Tohle je ten studentský life.",coins:1},
+  {title:"Ztracen v ISu 💻",desc:"Hledáš předmět v informačním systému MU. Už 45 minut.",coins:1},
+  {title:"Rande vs. přednáška 💑",desc:"Rande nebo přednáška z mikra? Oportunitní náklady jsou vysoké.",coins:1},
+  {title:"Brněnské počasí 🌧️",desc:"Ráno sluníčko, odpoledne déšť, večer sníh. Klasické Brno.",coins:1},
+  {title:"Foodora or cook? 🍕",desc:"Objednáš si za 350 Kč nebo uvařit za 80? Nákladová analýza.",coins:1},
+  {title:"Referát přes noc 📝",desc:"Píšeš referát v 3 ráno. Deadline ekonomika v praxi.",coins:1},
+  {title:"Slevový kupon expired ❌",desc:"Kupon na slevu expiroval včera. Náklady promeškaných příležitostí.",coins:1},
+  {title:"Group project pain 😩",desc:"5 lidí v týmu, 1 pracuje. Free rider problém IRL.",coins:1},
+  {title:"Czech Dream 🎬",desc:"Koukáš na dokumentární film Český sen. Marketing je mocný.",coins:1},
+];
+
+// ─── GAME STATE ───
+let gameState = {
+  players: [],
+  currentPlayer: 0,
+  phase: 'lobby',
+  usedEvents: [],
+  usedQuizzes: [],
+  usedInvestments: [],
+  usedChances: [],
+  usedRests: [],
+  singlePlayer: false,
+};
+
+// ─── REGISTRATION ───
+let selectedPlayerCount = 1;
+
+function initRegistration() {
+  const container = document.getElementById('playerCountBtns');
+  container.innerHTML = '';
+  [1,2,3,4].forEach(n => {
+    const btn = document.createElement('button');
+    btn.textContent = n;
+    btn.className = n === 1 ? 'selected' : '';
+    btn.onclick = () => {
+      selectedPlayerCount = n;
+      container.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      renderPlayerForms();
+    };
+    container.appendChild(btn);
+  });
+  renderPlayerForms();
+}
+
+function renderPlayerForms() {
+  const container = document.getElementById('playerForms');
+  container.innerHTML = '';
+  for (let i = 0; i < selectedPlayerCount; i++) {
+    const div = document.createElement('div');
+    div.className = 'player-form';
+    div.innerHTML = `
+      <h3>${selectedPlayerCount === 1 ? '🎮 Hráč' : '🎮 Hráč '+(i+1)}</h3>
+      <div class="form-row">
+        <input type="text" id="nick_${i}" placeholder="Přezdívka *" maxlength="20" required>
+      </div>
+      <div class="form-row">
+        <input type="text" id="school_${i}" placeholder="Střední škola" maxlength="40">
+        <input type="text" id="class_${i}" placeholder="Třída (4.A)" maxlength="6">
+      </div>
+      <div class="avatar-picker" id="avatars_${i}"></div>
+    `;
+    container.appendChild(div);
+    const ap = div.querySelector('.avatar-picker');
+    AVATARS.forEach((emoji, j) => {
+      const btn = document.createElement('button');
+      btn.textContent = emoji;
+      btn.className = j === (i % AVATARS.length) ? 'selected' : '';
+      btn.onclick = () => {
+        ap.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+      ap.appendChild(btn);
+    });
+  }
+}
+
+function startGame() {
+  const players = [];
+  for (let i = 0; i < selectedPlayerCount; i++) {
+    const nick = document.getElementById(`nick_${i}`).value.trim();
+    if (!nick) { alert('Vyplň přezdívku!'); return; }
+    const school = document.getElementById(`school_${i}`).value.trim();
+    const cls = document.getElementById(`class_${i}`).value.trim();
+    const avatarBtn = document.querySelector(`#avatars_${i} button.selected`);
+    const avatar = avatarBtn ? avatarBtn.textContent : AVATARS[i];
+    players.push({
+      nickname: nick, school, className: cls, avatar,
+      position: 0, coins: 5, streak: 0, maxStreak: 0, turns: 0,
+      skipNext: false, color: PLAYER_COLORS[i], serverId: null
+    });
+  }
+  gameState.players = players;
+  gameState.currentPlayer = 0;
+  gameState.phase = 'playing';
+  gameState.singlePlayer = selectedPlayerCount === 1;
+  gameState.usedEvents = []; gameState.usedQuizzes = []; gameState.usedInvestments = [];
+  gameState.usedChances = []; gameState.usedRests = [];
+
+  players.forEach(p => { registerPlayer(p); });
+
+  showScreen('gameboard');
+  // Wait for image to load before building board
+  const bgImg = document.getElementById('boardBg');
+  if (bgImg.complete) {
+    buildBoard();
+  } else {
+    bgImg.onload = () => buildBoard();
+  }
+}
+
+async function registerPlayer(p) {
+  try {
+    const res = await fetch('/api/register', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({nickname: p.nickname, school: p.school, class_name: p.className})
+    });
+    if (res.ok) { const data = await res.json(); p.serverId = data.player_id || data.id; }
+  } catch(e) {}
+}
+
+// ─── BOARD BUILDING ───
+function buildBoard() {
+  const map = document.getElementById('boardMap');
+  const svg = document.getElementById('boardSvg');
+  const tileContainer = document.getElementById('tileContainer');
+  const tokenContainer = document.getElementById('tokenContainer');
+  tileContainer.innerHTML = ''; tokenContainer.innerHTML = '';
+
+  const bgImg = document.getElementById('boardBg');
+  const imgW = bgImg.clientWidth || bgImg.naturalWidth || 600;
+  const imgH = bgImg.clientHeight || bgImg.naturalHeight || 1200;
+
+  // Calculate pixel positions from percentages
+  const positions = tilePositions.map(tp => ({
+    x: (tp.x / 100) * imgW,
+    y: (tp.y / 100) * imgH
+  }));
+
+  window._tilePositions = positions;
+  window._boardImgSize = {w: imgW, h: imgH};
+
+  // Build SVG path connecting tiles
+  svg.setAttribute('viewBox', `0 0 ${imgW} ${imgH}`);
+  svg.style.width = imgW + 'px';
+  svg.style.height = imgH + 'px';
+
+  let pathD = `M ${positions[0].x} ${positions[0].y}`;
+  for (let i = 1; i < positions.length; i++) {
+    const prev = positions[i-1];
+    const curr = positions[i];
+    const cpx1 = (prev.x + curr.x) / 2;
+    const cpy1 = prev.y;
+    const cpx2 = (prev.x + curr.x) / 2;
+    const cpy2 = curr.y;
+    pathD += ` C ${cpx1} ${cpy1}, ${cpx2} ${cpy2}, ${curr.x} ${curr.y}`;
+  }
+
+  svg.innerHTML = `<path class="path-line" d="${pathD}" />`;
+
+  // Place tile markers
+  positions.forEach((pos, i) => {
+    const type = tileTypes[i];
+    const cssType = type === 'start' ? 'type-start' : type === 'finish' ? 'type-finish' : `type-${type}`;
+    const marker = document.createElement('div');
+    marker.className = `tile-marker ${cssType}`;
+    marker.id = `tile-${i}`;
+    marker.style.left = pos.x + 'px';
+    marker.style.top = pos.y + 'px';
+    const label = tileEmojis[type] || i;
+    marker.innerHTML = `<div class="tile-circle">${label}</div>`;
+    tileContainer.appendChild(marker);
+
+    // Checkpoint labels
+    if (checkpoints[i]) {
+      const lbl = document.createElement('div');
+      lbl.className = 'checkpoint-label';
+      lbl.textContent = checkpoints[i].name;
+      const offsetY = type === 'start' ? 26 : type === 'finish' ? 28 : 22;
+      lbl.style.left = pos.x + 'px';
+      lbl.style.top = (pos.y + offsetY) + 'px';
+      tileContainer.appendChild(lbl);
+    }
+  });
+
+  // Place player tokens
+  gameState.players.forEach((p, i) => {
+    const token = document.createElement('div');
+    token.className = 'player-token';
+    token.id = `token-${i}`;
+    token.style.background = p.color;
+    token.textContent = p.nickname.charAt(0).toUpperCase();
+    const tpos = positions[p.position];
+    const offsetX = (i - (gameState.players.length - 1) / 2) * 14;
+    token.style.left = (tpos.x + offsetX) + 'px';
+    token.style.top = (tpos.y - 18) + 'px';
+    tokenContainer.appendChild(token);
+  });
+
+  updateTileStates();
+  renderHUD();
+  renderDiceArea();
+  scrollToPlayer();
+}
+
+function updateTileStates() {
+  const current = gameState.players[gameState.currentPlayer];
+  document.querySelectorAll('.tile-marker').forEach(m => {
+    m.classList.remove('current','visited');
+    const idx = parseInt(m.id.split('-')[1]);
+    if (idx < current.position) m.classList.add('visited');
+    if (idx === current.position) m.classList.add('current');
+  });
+}
+
+function moveToken(playerIdx, newPos, callback) {
+  const token = document.getElementById(`token-${playerIdx}`);
+  const positions = window._tilePositions;
+  if (!token || !positions) { if(callback) callback(); return; }
+  const offsetX = (playerIdx - (gameState.players.length - 1) / 2) * 14;
+  const tpos = positions[Math.min(newPos, 63)];
+  token.style.left = (tpos.x + offsetX) + 'px';
+  token.style.top = (tpos.y - 18) + 'px';
+  setTimeout(() => {
+    updateTileStates();
+    scrollToPlayer();
+    if (callback) callback();
+  }, 650);
+}
+
+function scrollToPlayer() {
+  const current = gameState.players[gameState.currentPlayer];
+  const positions = window._tilePositions;
+  if (!positions) return;
+  const pos = positions[Math.min(current.position, 63)];
+  const area = document.getElementById('boardArea');
+  const targetScroll = pos.y - area.clientHeight / 2;
+  area.scrollTo({top: Math.max(0, targetScroll), behavior: 'smooth'});
+}
+
+// ─── HUD ───
+function renderHUD() {
+  const p = gameState.players[gameState.currentPlayer];
+  const hud = document.getElementById('hud');
+  let playersHtml = '';
+  if (!gameState.singlePlayer) {
+    playersHtml = '<div class="hud-players">' +
+      gameState.players.map((pl, i) =>
+        `<div class="hud-player-tab ${i === gameState.currentPlayer ? 'active-tab' : ''}">
+          ${pl.avatar} ${pl.nickname}
+        </div>`
+      ).join('') + '</div>';
+  }
+  hud.innerHTML = `
+    <div class="hud-left">
+      <div class="hud-avatar">${p.avatar}</div>
+      <div class="hud-player-info">
+        <div class="hud-name">${p.nickname}</div>
+        <div class="hud-school">${[p.school, p.className].filter(Boolean).join(' · ') || 'EconQuest'}</div>
+      </div>
+    </div>
+    ${playersHtml}
+    <div class="hud-right">
+      <div class="hud-stat" id="hudCoins" style="${p.coins < 0 ? 'color:#FF5252' : ''}"><span class="icon">🪙</span> ${p.coins}</div>
+      <div class="hud-stat"><span class="icon">🔥</span> ${p.streak}</div>
+      <div class="hud-stat"><span class="icon">📍</span> ${p.position}/63</div>
+    </div>
+  `;
+}
+
+function renderDiceArea() {
+  const p = gameState.players[gameState.currentPlayer];
+  const info = document.getElementById('diceTurnInfo');
+  const btn = document.getElementById('btnDice');
+  info.innerHTML = `Na tahu: <span>${p.avatar} ${p.nickname}</span>`;
+  btn.disabled = false;
+  btn.textContent = 'Hoď kostkou 🎲';
+  btn.style.display = '';
+}
+
+// ─── 3D DICE ───
+let rolling = false;
+
+const FACE_ROTATIONS = {
+  1: 'rotateX(0deg) rotateY(0deg)',
+  2: 'rotateX(0deg) rotateY(180deg)',
+  3: 'rotateX(0deg) rotateY(-90deg)',
+  4: 'rotateX(0deg) rotateY(90deg)',
+  5: 'rotateX(-90deg) rotateY(0deg)',
+  6: 'rotateX(90deg) rotateY(0deg)',
+};
+
+function rollDice() {
+  if (rolling) return;
+  const p = gameState.players[gameState.currentPlayer];
+
+  // Check skip turn
+  if (p.skipNext) {
+    p.skipNext = false;
+    p.turns++;
+    showQuickMessage('Přeskakuješ kolo! ⏭️');
+    setTimeout(() => nextTurn(), 1500);
+    return;
+  }
+
+  rolling = true;
+  initAudio();
+
+  const result = Math.floor(Math.random() * 6) + 1;
+  const overlay = document.getElementById('diceOverlay');
+  const cube = document.getElementById('diceCube');
+  const resultNum = document.getElementById('diceResultNum');
+  const btn = document.getElementById('btnDice');
+
+  btn.disabled = true;
+  resultNum.classList.remove('show');
+  resultNum.textContent = '';
+
+  // Reset cube transform without transition
+  cube.style.transition = 'none';
+  cube.style.transform = 'rotateX(0deg) rotateY(0deg)';
+
+  // Show overlay
+  overlay.classList.add('show');
+
+  // Force reflow before animation
+  void cube.offsetHeight;
+
+  // Animate roll with random spins ending on correct face
+  const spinsX = 720 + Math.random() * 720;
+  const spinsY = 720 + Math.random() * 720;
+  const finalRotation = FACE_ROTATIONS[result];
+
+  // Play tick sounds during animation
+  let tickCount = 0;
+  const tickInterval = setInterval(() => {
+    playSound('roll');
+    tickCount++;
+    if (tickCount > 12) clearInterval(tickInterval);
+  }, 100);
+
+  cube.style.transition = 'transform 1.5s cubic-bezier(0.2, 0.8, 0.3, 1)';
+  cube.style.transform = `rotateX(${spinsX}deg) rotateY(${spinsY}deg)`;
+
+  // After spin, snap to correct face
+  setTimeout(() => {
+    clearInterval(tickInterval);
+    cube.style.transition = 'transform 0.4s ease-out';
+    cube.style.transform = finalRotation;
+  }, 1500);
+
+  // Show result and proceed
+  setTimeout(() => {
+    playSound('dice');
+    resultNum.textContent = result;
+    resultNum.classList.add('show');
+  }, 2000);
+
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    handleMove(result);
+  }, 2800);
+}
+
+function handleMove(roll) {
+  const p = gameState.players[gameState.currentPlayer];
+
+  // Apply doubleNext flag
+  if (p.doubleNext) {
+    roll = roll * 2;
+    p.doubleNext = false;
+  }
+
+  const newPos = Math.min(p.position + roll, 63);
+  p.position = newPos;
+  p.turns++;
+
+  moveToken(gameState.currentPlayer, newPos, () => {
+    if (newPos >= 63) {
+      finishGame();
+      return;
+    }
+    if (checkpoints[newPos] && newPos !== 0) {
+      showCheckpoint(newPos, () => {
+        handleTile(newPos);
+      });
+    } else {
+      handleTile(newPos);
+    }
+  });
+}
+
+// ─── TILE HANDLING ───
+function handleTile(pos) {
+  const type = tileTypes[pos];
+  switch(type) {
+    case 'event': showEventModal(); break;
+    case 'quiz': showQuizModal(); break;
+    case 'invest': showInvestModal(); break;
+    case 'chance': showChanceModal(); break;
+    case 'rest': showRestModal(); break;
+    case 'boost': showBoostModal(); break;
+    case 'setback': showSetbackModal(); break;
+    case 'double': showDoubleModal(); break;
+    case 'checkpoint': nextTurn(); break;
+    default: nextTurn(); break;
+  }
+}
+
+// ─── BOOST / SETBACK / DOUBLE MODALS ───
+function showBoostModal() {
+  const p = gameState.players[gameState.currentPlayer];
+  const extra = Math.floor(Math.random() * 3) + 2; // 2-4
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge event" style="background:#00C853">⏩ Turbo boost</div>
+      <div class="modal-title">Turbo boost! ⏩</div>
+      <div class="modal-desc">Posuň se o ${extra} políček vpřed!</div>
+      <button class="btn-continue" id="boostContinue">Pokračovat →</button>
+    </div>
+  `;
+  overlay.classList.add('show');
+  document.getElementById('boostContinue').onclick = () => {
+    closeModal();
+    const newPos = Math.min(p.position + extra, 63);
+    p.position = newPos;
+    moveToken(gameState.currentPlayer, newPos, () => {
+      if (newPos >= 63) { finishGame(); return; }
+      renderHUD();
+      nextTurn();
+    });
+  };
+}
+
+function showSetbackModal() {
+  const p = gameState.players[gameState.currentPlayer];
+  const back = Math.floor(Math.random() * 2) + 2; // 2-3
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge event" style="background:#FF5252">⏪ Zpátky</div>
+      <div class="modal-title">Zpátky! ⏪</div>
+      <div class="modal-desc">Vrať se o ${back} políček!</div>
+      <button class="btn-continue" id="setbackContinue">Pokračovat →</button>
+    </div>
+  `;
+  overlay.classList.add('show');
+  document.getElementById('setbackContinue').onclick = () => {
+    closeModal();
+    const newPos = Math.max(0, p.position - back);
+    p.position = newPos;
+    moveToken(gameState.currentPlayer, newPos, () => {
+      renderHUD();
+      nextTurn();
+    });
+  };
+}
+
+function showDoubleModal() {
+  const p = gameState.players[gameState.currentPlayer];
+  p.doubleNext = true;
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge event" style="background:#FFD600;color:#333">✖️2️⃣ Dvojitý hod</div>
+      <div class="modal-title">Dvojitý hod! ✖️2️⃣</div>
+      <div class="modal-desc">Tvůj příští hod se počítá dvojnásobně!</div>
+      <button class="btn-continue" onclick="closeModal();renderHUD();nextTurn()">Pokračovat →</button>
+    </div>
+  `;
+  overlay.classList.add('show');
+}
+
+
+// ─── EVENT MODAL ───
+function getUnused(arr, usedKey) {
+  const used = gameState[usedKey];
+  let available = arr.filter((_, i) => !used.includes(i));
+  if (available.length === 0) { gameState[usedKey] = []; available = arr; }
+  const idx = arr.indexOf(available[Math.floor(Math.random() * available.length)]);
+  gameState[usedKey].push(idx);
+  return arr[idx];
+}
+
+function showEventModal() {
+  const ev = getUnused(events, 'usedEvents');
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  let imgHtml = ev.image ? `<img class="modal-image" src="${ev.image}" alt="">` : '';
+  let choicesHtml = ev.choices.map((c, i) =>
+    `<button class="btn-choice" onclick="handleEventChoice(${i})">${c.text}</button>`
+  ).join('');
+  modal.innerHTML = `
+    ${imgHtml}
+    <div class="modal-body">
+      <div class="modal-badge event">⚡ Ekonomická událost</div>
+      <div class="modal-title">${ev.title}</div>
+      <div class="modal-desc">${ev.desc}</div>
+      <div class="modal-choices" id="modalChoices">${choicesHtml}</div>
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+  `;
+  overlay.classList.add('show');
+  window._currentEvent = ev;
+}
+
+function handleEventChoice(idx) {
+  const ev = window._currentEvent;
+  const choice = ev.choices[idx];
+  const p = gameState.players[gameState.currentPlayer];
+  let coins = choice.coins;
+  let feedbackText = choice.feedback;
+  let feedbackType = 'neutral';
+
+  if (choice.random) {
+    const won = Math.random() < choice.random.prob;
+    coins = won ? choice.random.win : choice.random.lose;
+    feedbackText = won ? `Výhra! +${choice.random.win} EcoCoiny! 🎉` : `Smůla! ${choice.random.lose} EcoCoiny. 😢`;
+    feedbackType = won ? 'positive' : 'negative';
+  } else {
+    feedbackType = coins > 0 ? 'positive' : coins < 0 ? 'negative' : 'neutral';
+  }
+
+  p.coins = p.coins + coins;
+  if (choice.skipTurn) p.skipNext = true;
+
+  if (coins > 0) { p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); playSound('coin'); }
+  else if (coins < 0) { p.streak = 0; playSound('loss'); }
+
+  document.querySelectorAll('#modalChoices .btn-choice').forEach(b => b.disabled = true);
+  const fb = document.getElementById('modalFeedback');
+  fb.className = `modal-feedback ${feedbackType}`;
+  fb.innerHTML = `${feedbackText} <br><strong>${coins >= 0 ? '+' : ''}${coins} EcoCoiny</strong>`;
+  fb.style.display = 'block';
+
+  const cont = document.createElement('button');
+  cont.className = 'btn-continue';
+  cont.textContent = 'Pokračovat →';
+  cont.onclick = () => { closeModal(); renderHUD(); nextTurn(); };
+  document.querySelector('#modalCard .modal-body').appendChild(cont);
+}
+
+// ─── QUIZ MODAL ───
+function showQuizModal() {
+  const quiz = getUnused(quizzes, 'usedQuizzes');
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+
+  const indices = quiz.opts.map((_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const correctShuffled = indices.indexOf(quiz.correct);
+
+  const stars = '⭐'.repeat(quiz.diff);
+  const optsHtml = indices.map((origIdx, i) =>
+    `<button class="btn-choice" onclick="handleQuizAnswer(${i},${correctShuffled})">${quiz.opts[origIdx]}</button>`
+  ).join('');
+
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge quiz">🧠 Kvíz</div>
+      <div class="quiz-difficulty">${stars} Obtížnost ${quiz.diff}/3 · +${quiz.reward} EcoCoiny</div>
+      <div class="modal-title">${quiz.q}</div>
+      <div class="quiz-options" id="quizOptions">${optsHtml}</div>
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+  `;
+  overlay.classList.add('show');
+  window._currentQuiz = quiz;
+}
+
+function handleQuizAnswer(selected, correct) {
+  const quiz = window._currentQuiz;
+  const p = gameState.players[gameState.currentPlayer];
+  const buttons = document.querySelectorAll('#quizOptions .btn-choice');
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('correct');
+    if (i === selected && i !== correct) b.classList.add('wrong');
+  });
+
+  const isCorrect = selected === correct;
+  const coins = isCorrect ? quiz.reward : 0;
+  p.coins = p.coins + coins;
+
+  if (isCorrect) { p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); playSound('correct'); }
+  else { p.streak = 0; playSound('wrong'); }
+
+  const fb = document.getElementById('modalFeedback');
+  fb.className = `modal-feedback ${isCorrect ? 'positive' : 'negative'}`;
+  fb.innerHTML = `${isCorrect ? '✅ Správně!' : '❌ Špatně.'} ${quiz.explain}<br><strong>${isCorrect ? '+'+coins : '+0'} EcoCoiny</strong>`;
+  fb.style.display = 'block';
+
+  const cont = document.createElement('button');
+  cont.className = 'btn-continue';
+  cont.textContent = 'Pokračovat →';
+  cont.onclick = () => { closeModal(); renderHUD(); nextTurn(); };
+  document.querySelector('#modalCard .modal-body').appendChild(cont);
+}
+
+// ─── INVESTMENT MODAL ───
+function showInvestModal() {
+  const inv = getUnused(investments, 'usedInvestments');
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  let imgHtml = inv.image ? `<img class="modal-image" src="${inv.image}" alt="">` : '';
+  let choicesHtml = inv.choices.map((c, i) =>
+    `<button class="btn-choice" onclick="handleInvestChoice(${i})">${c.text}</button>`
+  ).join('');
+  modal.innerHTML = `
+    ${imgHtml}
+    <div class="modal-body">
+      <div class="modal-badge invest">📈 Investice</div>
+      <div class="modal-title">${inv.title}</div>
+      <div class="modal-desc">${inv.desc}</div>
+      <div class="modal-choices" id="modalChoices">${choicesHtml}</div>
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+  `;
+  overlay.classList.add('show');
+  window._currentInvest = inv;
+}
+
+function handleInvestChoice(idx) {
+  const inv = window._currentInvest;
+  const choice = inv.choices[idx];
+  const p = gameState.players[gameState.currentPlayer];
+  let coins = choice.coins;
+  let feedbackText = choice.feedback || '';
+  let feedbackType = 'neutral';
+
+  if (choice.random) {
+    const won = Math.random() < choice.random.prob;
+    coins = won ? choice.random.win : choice.random.lose;
+    feedbackText = won ? `Skvělá investice! +${choice.random.win} EcoCoiny! 🎉` : `Investice propadla. ${choice.random.lose} EcoCoiny. 📉`;
+    feedbackType = won ? 'positive' : 'negative';
+  } else {
+    feedbackType = coins > 0 ? 'positive' : coins < 0 ? 'negative' : 'neutral';
+  }
+
+  p.coins = p.coins + coins;
+  if (choice.skipTurn) p.skipNext = true;
+  if (coins > 0) { p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); playSound('coin'); }
+  else if (coins < 0) { p.streak = 0; playSound('loss'); }
+
+  document.querySelectorAll('#modalChoices .btn-choice').forEach(b => b.disabled = true);
+  const fb = document.getElementById('modalFeedback');
+  fb.className = `modal-feedback ${feedbackType}`;
+  fb.innerHTML = `${feedbackText}<br><strong>${coins >= 0 ? '+' : ''}${coins} EcoCoiny</strong>`;
+  fb.style.display = 'block';
+
+  const cont = document.createElement('button');
+  cont.className = 'btn-continue';
+  cont.textContent = 'Pokračovat →';
+  cont.onclick = () => { closeModal(); renderHUD(); nextTurn(); };
+  document.querySelector('#modalCard .modal-body').appendChild(cont);
+}
+
+// ─── CHANCE MODAL ───
+function showChanceModal() {
+  const ch = getUnused(chances, 'usedChances');
+  const p = gameState.players[gameState.currentPlayer];
+  p.coins = p.coins + ch.coins;
+  if (ch.coins > 0) { p.streak++; p.maxStreak = Math.max(p.maxStreak, p.streak); playSound('coin'); }
+  else if (ch.coins < 0) { p.streak = 0; playSound('loss'); }
+
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  const feedbackType = ch.coins > 0 ? 'positive' : 'negative';
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge chance">🎲 Náhodná šance</div>
+      <div class="modal-title">${ch.title}</div>
+      <div class="modal-desc">${ch.desc}</div>
+      <div class="modal-feedback ${feedbackType}" style="display:block">
+        <strong>${ch.coins >= 0 ? '+' : ''}${ch.coins} EcoCoiny</strong>
+      </div>
+      <button class="btn-continue" onclick="closeModal();renderHUD();nextTurn()">Pokračovat →</button>
+    </div>
+  `;
+  overlay.classList.add('show');
+}
+
+// ─── REST MODAL ───
+function showRestModal() {
+  const rest = getUnused(restTiles, 'usedRests');
+  const p = gameState.players[gameState.currentPlayer];
+  p.coins += rest.coins;
+  playSound('coin');
+
+  const modal = document.getElementById('modalCard');
+  const overlay = document.getElementById('modalOverlay');
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="modal-badge rest">☕ Odpočinek</div>
+      <div class="modal-title">${rest.title}</div>
+      <div class="modal-desc">${rest.desc}</div>
+      <div class="modal-feedback positive" style="display:block">
+        <strong>+${rest.coins} EcoCoin</strong>
+      </div>
+      <button class="btn-continue" onclick="closeModal();renderHUD();nextTurn()">Pokračovat →</button>
+    </div>
+  `;
+  overlay.classList.add('show');
+}
+
+// ─── CHECKPOINT ───
+function showCheckpoint(tileIdx, callback) {
+  const cp = checkpoints[tileIdx];
+  if (!cp) { if(callback) callback(); return; }
+  const card = document.getElementById('checkpointCard');
+  const overlay = document.getElementById('checkpointOverlay');
+  let imgHtml = cp.image ? `<img class="checkpoint-img" src="${cp.image}" alt="${cp.name}" onerror="this.style.display='none'">` : `<div style="height:120px;background:linear-gradient(135deg,var(--gold),#F97316);display:flex;align-items:center;justify-content:center;font-size:3rem">📍</div>`;
+  const audioIcon = cp.audio ? ' 🔊' : '';
+  card.innerHTML = `
+    ${imgHtml}
+    <div class="checkpoint-card-body">
+      <div class="checkpoint-card-name">📍 ${cp.name}${audioIcon}</div>
+      <div class="checkpoint-card-desc">${cp.desc}</div>
+      <button class="btn-continue" onclick="closeCheckpoint()">Pokračovat →</button>
+    </div>
+  `;
+  card.classList.add('show');
+  overlay.classList.add('show');
+  window._checkpointCallback = callback;
+
+  // Audio playback for checkpoints with audio
+  if (cp.audio) {
+    const audio = new Audio(cp.audio);
+    audio.volume = 0.7;
+    audio.play().catch(() => {});
+    window._checkpointAudio = audio;
+  }
+}
+
+function closeCheckpoint() {
+  if (window._checkpointAudio) {
+    window._checkpointAudio.pause();
+    window._checkpointAudio = null;
+  }
+  document.getElementById('checkpointCard').classList.remove('show');
+  document.getElementById('checkpointOverlay').classList.remove('show');
+  if (window._checkpointCallback) window._checkpointCallback();
+}
+
+// ─── CLOSE MODAL ───
+function closeModal() {
+  if (window._checkpointAudio) {
+    window._checkpointAudio.pause();
+    window._checkpointAudio = null;
+  }
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+// ─── TURN MANAGEMENT ───
+function nextTurn() {
+  rolling = false;
+  if (gameState.singlePlayer) {
+    renderHUD(); renderDiceArea();
+    return;
+  }
+  gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.players.length;
+  renderHUD(); renderDiceArea();
+  scrollToPlayer(); updateTileStates();
+}
+
+function showQuickMessage(msg) {
+  const info = document.getElementById('diceTurnInfo');
+  info.innerHTML = msg;
+  document.getElementById('btnDice').style.display = 'none';
+}
+
+// ─── FINISH ───
+async function finishGame() {
+  rolling = false;
+  gameState.phase = 'finished';
+  playSound('victory');
+
+  const sorted = [...gameState.players].sort((a, b) => b.coins - a.coins);
+  const winner = sorted[0];
+
+  for (const p of gameState.players) {
+    try {
+      await fetch('/api/game/finish', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          player_id: p.serverId, final_score: p.coins,
+          eco_coins: p.coins, turns_played: p.turns, max_streak: p.maxStreak
+        })
+      });
+    } catch(e) {}
+  }
+
+  const sub = document.getElementById('endSubtitle');
+  sub.textContent = gameState.singlePlayer
+    ? `${winner.nickname}, dorazil jsi na ECON MUNI!`
+    : `${winner.nickname} vyhrává s ${winner.coins} EcoCoiny!`;
+
+  const stats = document.getElementById('endStats');
+  if (gameState.singlePlayer) {
+    stats.innerHTML = `
+      <div class="end-stat"><div class="val">🪙 ${winner.coins}</div><div class="label">EcoCoiny</div></div>
+      <div class="end-stat"><div class="val">🎲 ${winner.turns}</div><div class="label">Kol</div></div>
+      <div class="end-stat"><div class="val">🔥 ${winner.maxStreak}</div><div class="label">Nejdelší série</div></div>
+      <div class="end-stat"><div class="val">📍 63</div><div class="label">Polí</div></div>
+    `;
+  } else {
+    stats.innerHTML = sorted.map((p, i) => `
+      <div class="end-stat">
+        <div class="val">${i === 0 ? '🏆' : ''} ${p.avatar} ${p.coins}</div>
+        <div class="label">${p.nickname}</div>
+      </div>
+    `).join('');
+  }
+
+  // Update motivation message based on debt
+  const motivationEl = document.getElementById('endMotivation');
+  if (winner.coins < 0) {
+    motivationEl.innerHTML = `
+      <div style="color:#FF5252;font-weight:700;margin-bottom:8px">📉 Jsi v dluhu: ${Math.abs(winner.coins)} EcoCoinů!</div>
+      <div>Na dluh ti naskakují úroky. Splatnost: kvestorovi, až naprší a uschne. 😄</div>
+      <div style="margin-top:12px">Ekonomie není jen o číslech — je to zábava, která kombinuje logické uvažování, psychologii, sociologii i matematiku. Pokud tě baví přemýšlet, proč věci fungují tak, jak fungují, ekonomie je pro tebe.</div>
+    `;
+  } else {
+    motivationEl.innerHTML = `Ekonomie není jen o číslech — je to zábava, která kombinuje logické uvažování, psychologii, sociologii i matematiku. Pokud tě baví přemýšlet, proč věci fungují tak, jak fungují, ekonomie je pro tebe.`;
+  }
+
+  showScreen('endscreen');
+  launchConfetti();
+}
+
+function resetGame() {
+  gameState = {
+    players: [], currentPlayer: 0, phase: 'lobby', singlePlayer: false,
+    usedEvents: [], usedQuizzes: [], usedInvestments: [], usedChances: [], usedRests: []
+  };
+  selectedPlayerCount = 1;
+  initRegistration();
+  showScreen('registration');
+}
+
+// ─── CONFETTI ───
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML = '';
+  const colors = ['#E50064','#0000DC','#F0AB00','#22c55e','#8B5CF6','#06B6D4','#F97316'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+    piece.style.animationDelay = (Math.random() * 2) + 's';
+    container.appendChild(piece);
+  }
+}
+
+// ─── LEADERBOARD ───
+let lbTab = 'overall';
+let lbPeriod = 'all';
+
+document.getElementById('lbTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.lb-tab');
+  if (!tab) return;
+  lbTab = tab.dataset.tab;
+  document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  fetchLeaderboard();
+});
+
+document.getElementById('lbPeriod').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  lbPeriod = e.target.dataset.period;
+  document.querySelectorAll('#lbPeriod button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  fetchLeaderboard();
+});
+
+async function fetchLeaderboard() {
+  const list = document.getElementById('lbList');
+  list.innerHTML = '<div class="lb-empty">Načítání...</div>';
+  let url = '/api/leaderboard';
+  if (lbTab === 'schools') url = '/api/leaderboard/schools';
+  if (lbTab === 'classes') url = '/api/leaderboard/classes';
+  url += `?limit=50&period=${lbPeriod}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (!data.length) { list.innerHTML = '<div class="lb-empty">Zatím žádné výsledky. Buď první!</div>'; return; }
+    list.innerHTML = data.map((entry, i) => {
+      const rank = i + 1;
+      const rankDisplay = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+      const name = entry.nickname || entry.school || entry.class_name || '—';
+      const detail = entry.school ? `${entry.school}${entry.class_name ? ' · '+entry.class_name : ''}` : '';
+      const score = entry.final_score || entry.best_score || entry.avg_score || 0;
+      return `<div class="lb-row">
+        <div class="lb-rank">${rankDisplay}</div>
+        <div class="lb-info"><div class="name">${name}</div><div class="detail">${detail}</div></div>
+        <div class="lb-score">🪙 ${score}</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    list.innerHTML = '<div class="lb-empty">Žebříček není momentálně dostupný. Zkus to později!</div>';
+  }
+}
+
+// ─── RESPONSIVE BOARD RESIZE ───
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => {
+    if (gameState.phase === 'playing') buildBoard();
+  }, 300);
+});
+
+// ─── INIT ───
+initRegistration();
+</script>
+</body>
+</html>
