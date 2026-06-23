@@ -8,6 +8,7 @@ import { updateTileStates, renderHUD, scrollToPlayer } from './board-renderer.js
 import { playSound } from './audio.js';
 import { finishGame as finishGameApi } from './api-client.js';
 import { rollDice } from './dice.js';
+import { showStoryIntro, checkChapter, showStoryFinale, getPassPhoneMessage } from './story.js';
 
 export const gameState = {
   players: [],
@@ -22,11 +23,15 @@ export function setGameTiles(types) {
   gameState.tiles = types;
 }
 
-export function startGame(players) {
+export async function startGame(players) {
   gameState.players = players;
   gameState.currentPlayer = 0;
   gameState.gameOver = false;
   gameState.lastRoll = null;
+
+  // Show story intro before the game begins
+  await showStoryIntro();
+
   updateTileStates();
   renderHUD();
   scrollToPlayer(players[0]);
@@ -79,7 +84,7 @@ function showPassPhone(player) {
   const playerColor = player.color || '#0000DC';
   avatarEl.textContent = AVATARS[player.avatar] || '🎲';
   avatarEl.style.background = playerColor;
-  titleEl.textContent = `Na tahu: ${player.name}`;
+  titleEl.textContent = getPassPhoneMessage(player.name);
   tapBtn.style.background = playerColor;
   overlay.classList.add('show');
 
@@ -106,6 +111,11 @@ function endGame() {
   gameState.gameOver = true;
   const ranked = [...gameState.players].sort((a, b) => (a.rank || 999) - (b.rank || 999) || b.coins - a.coins);
   showEndScreen(ranked);
+
+  // Show story finale for the winner
+  const winner = ranked[0];
+  if (winner) showStoryFinale(1, winner.coins);
+
   // Report each player to the backend using their own session.
   for (const p of ranked) {
     if (p.gameId && p.sessionToken && p.apiId) {

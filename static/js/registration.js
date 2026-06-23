@@ -119,6 +119,6 @@ async function handleStartGame() {
     }
   }
   buildBoard();
-  startGame(players);
   showScreen('gameboard');
+  await startGame(players);
 }

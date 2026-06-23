@@ -321,3 +321,19 @@
   border-radius: 12px;
   margin-bottom: 12px;
 }
+
+/* ============ STORY ============ */
+.story-intro,.story-chapter{padding:24px 20px;max-width:480px;margin:0 auto}
+.story-narrator{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#666;margin-bottom:8px}
+.story-title{font-family:var(--font-display);font-weight:900;font-size:1.6rem;color:var(--magenta);margin-bottom:4px}
+.story-subtitle{font-size:.95rem;color:#555;margin-bottom:16px}
+.story-text{font-size:1rem;line-height:1.6;color:#222;margin-bottom:16px}
+.story-synopsis{font-size:.85rem;color:#888;font-style:italic;border-left:3px solid #ddd;padding-left:12px;margin-bottom:20px}
+.story-intro .btn-cta{width:100%;margin-top:8px}
+.story-chapter-name{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--mu-blue);margin-bottom:4px}
+.story-chapter-tiles{font-size:.75rem;color:#999;margin-bottom:12px}
+.story-chapter-narrative{font-size:.95rem;line-height:1.6;color:#333;margin-bottom:16px}
+.story-chapter-clue{background:rgba(0,0,220,0.06);border-radius:8px;padding:12px;font-size:.9rem;color:var(--mu-blue);margin-bottom:16px}
+.story-chapter .btn-cta{width:100%}
+.story-finale-reveal{font-size:1rem;line-height:1.6;color:#222;margin-bottom:12px;padding:16px;background:rgba(0,0,220,0.04);border-radius:12px}
+.story-finale-ending{font-size:1.1rem;font-weight:600;color:var(--magenta)}

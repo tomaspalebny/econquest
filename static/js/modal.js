@@ -8,6 +8,7 @@ import {
 import { gameState, nextTurn, showQuickMessage } from './game-engine.js';
 import { playSound } from './audio.js';
 import { moveToken, scrollToPlayer, updateTileStates, renderHUD } from './board-renderer.js';
+import { checkChapter, getTileMessage } from './story.js';
 
 let usedEvents = new Set();
 let usedQuizzes = new Set();
@@ -43,7 +44,15 @@ export function closeModal() {
 export async function handleTile(player, tileIndex) {
   const type = tileTypes[tileIndex];
   const checkpoint = checkpoints[tileIndex];
-  if (checkpoint) await showCheckpoint(checkpoint);
+  if (checkpoint) {
+    await showCheckpoint(checkpoint);
+    // Check if this checkpoint triggers a new story chapter
+    checkChapter(tileIndex);
+  }
+
+  // Show narrative tile message if available
+  const tileMsg = getTileMessage(type);
+  if (tileMsg) showQuickMessage(tileMsg);
 
   switch (type) {
     case 'finish':

@@ -24,6 +24,7 @@ export let quizzes = [];
 export let investments = [];
 export let chances = [];
 export let restTiles = [];
+export let story = {};
 
 let loaded = false;
 
@@ -71,7 +72,8 @@ export async function loadGameData() {
     quizzesRaw,
     investmentsRaw,
     chancesRaw,
-    restRaw
+    restRaw,
+    storyRaw
   ] = await Promise.all([
     fetchData('checkpoints'),
     fetchData('tiles'),
@@ -79,7 +81,8 @@ export async function loadGameData() {
     fetchData('quizzes'),
     fetchData('investments'),
     fetchData('chances'),
-    fetchData('rest-tiles')
+    fetchData('rest-tiles'),
+    fetchData('story')
   ]);
 
   checkpoints = checkpointsRaw || {};
@@ -93,6 +96,7 @@ export async function loadGameData() {
   investments = investmentsRaw || [];
   chances = chancesRaw || [];
   restTiles = restRaw || [];
+  story = storyRaw || {};
 
   loaded = true;
 }
