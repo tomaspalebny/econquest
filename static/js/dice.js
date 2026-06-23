@@ -7,9 +7,15 @@ import { playSound } from './audio.js';
 import { moveToken, updateTileStates, renderHUD, scrollToPlayer } from './board-renderer.js';
 import { handleTile } from './modal.js';
 
+// Rotations that bring each face to the front (facing camera).
+// Verified: 1↔6 opposite, 2↔5 opposite, 3↔4 opposite.
 const FACE_ROTATIONS = {
-  1: {x:-20, y:20}, 2: {x:-20, y:200}, 3: {x:-20, y:110},
-  4: {x:-20, y:-70}, 5: {x:-110, y:20}, 6: {x:70, y:20}
+  1: {x:0, y:0},
+  2: {x:0, y:-90},
+  3: {x:90, y:0},
+  4: {x:-90, y:0},
+  5: {x:0, y:90},
+  6: {x:180, y:0}
 };
 
 export let rolling = false;

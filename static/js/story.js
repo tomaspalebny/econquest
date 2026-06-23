@@ -79,21 +79,20 @@ export function showStoryIntro() {
  * Zkontroluje zda hráč vstoupil do nové kapitoly.
  * Zavolat při dosažení checkpointu.
  * tileIndex = aktuální pozice hráče.
- * Vrací true pokud se zobrazila kapitola.
+ * Vrací Promise který se resolvene po kliknutí na tlačítko (nebo okamžitě pokud žádná kapitola).
  */
-export function checkChapter(tileIndex) {
-  if (!story?.chapters) return false;
+export async function checkChapter(tileIndex) {
+  if (!story?.chapters) return;
 
   for (let i = 0; i < story.chapters.length; i++) {
     const ch = story.chapters[i];
     const [min, max] = ch.checkpoint_range;
     if (tileIndex >= min && tileIndex <= max && i > currentChapter) {
       currentChapter = i;
-      showChapter(ch);
-      return true;
+      await showChapter(ch);
+      return;
     }
   }
-  return false;
 }
 
 function showChapter(chapter) {
@@ -106,18 +105,24 @@ function showChapter(chapter) {
       <button class="btn-cta" id="story-chapter-continue">Pokračovat v vyšetřování</button>
     </div>`;
 
-  const overlay = document.getElementById('modal-overlay');
-  const card = document.getElementById('modal-card');
-  if (!overlay || !card) return;
-  card.innerHTML = html;
-  overlay.classList.add('show');
+  return new Promise(resolve => {
+    const overlay = document.getElementById('modal-overlay');
+    const card = document.getElementById('modal-card');
+    if (!overlay || !card) { resolve(); return; }
+    card.innerHTML = html;
+    overlay.classList.add('show');
 
-  const btn = document.getElementById('story-chapter-continue');
-  if (btn) {
-    btn.addEventListener('click', () => {
+    const btn = document.getElementById('story-chapter-continue');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        overlay.classList.remove('show');
+        resolve();
+      }, { once: true });
+    } else {
       overlay.classList.remove('show');
-    }, { once: true });
-  }
+      resolve();
+    }
+  });
 }
 
 /**

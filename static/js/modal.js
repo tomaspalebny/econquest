@@ -47,13 +47,11 @@ export async function handleTile(player, tileIndex) {
   if (checkpoint) {
     await showCheckpoint(checkpoint);
     // Check if this checkpoint triggers a new story chapter
-    checkChapter(tileIndex);
+    await checkChapter(tileIndex);
   }
 
-  // Show narrative tile message if available
-  const tileMsg = getTileMessage(type);
-  if (tileMsg) showQuickMessage(tileMsg);
-
+  // Show narrative tile message AFTER the tile modal closes (not before)
+  // to avoid visual overlap with quiz/event modals.
   switch (type) {
     case 'finish':
       showQuickMessage('🎓 Cíl!');
@@ -87,6 +85,10 @@ export async function handleTile(player, tileIndex) {
     default:
       break;
   }
+  // Show narrative tile message after modal closes
+  const tileMsg = getTileMessage(type);
+  if (tileMsg) showQuickMessage(tileMsg);
+
   nextTurn();
 }
 
