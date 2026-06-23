@@ -52,7 +52,14 @@ async function fetchLeaderboard() {
   if (!list) return;
   list.innerHTML = '<div class="lb-empty">Načítání...</div>';
   try {
-    const res = await fetch(`/api/leaderboard?period=${lbPeriod}`);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    let res;
+    try {
+      res = await fetch(`/api/leaderboard?period=${lbPeriod}`, { signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     renderLeaderboard(data.leaderboard || []);

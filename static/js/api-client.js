@@ -2,11 +2,23 @@
    ECONQUEST v4 — API Client
    ============================================================ */
 
-const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
+const API_BASE = '/api';
+const FETCH_TIMEOUT = 3000;
+
+/** Fetch with timeout — prevents long hangs when backend is unavailable. */
+async function fetchWithTimeout(url, options) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function registerPlayer(nickname, school, className = '') {
   try {
-    const res = await fetch(`${API_BASE}/register`, {
+    const res = await fetchWithTimeout(`${API_BASE}/register`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({nickname, school, class_name: className})
@@ -21,7 +33,7 @@ export async function registerPlayer(nickname, school, className = '') {
 
 export async function startGameSession(playerId) {
   try {
-    const res = await fetch(`${API_BASE}/game/start`, {
+    const res = await fetchWithTimeout(`${API_BASE}/game/start`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({player_id: playerId})
@@ -36,7 +48,7 @@ export async function startGameSession(playerId) {
 
 export async function logGameEvent(gameId, sessionToken, event, tile, correct, coinsDelta) {
   try {
-    const res = await fetch(`${API_BASE}/game/log`, {
+    const res = await fetchWithTimeout(`${API_BASE}/game/log`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({
@@ -58,7 +70,7 @@ export async function logGameEvent(gameId, sessionToken, event, tile, correct, c
 
 export async function finishGame(gameId, sessionToken, playerId, finalScore, ecoCoins, turnsPlayed, maxStreak) {
   try {
-    const res = await fetch(`${API_BASE}/game/finish`, {
+    const res = await fetchWithTimeout(`${API_BASE}/game/finish`, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({
@@ -80,7 +92,7 @@ export async function finishGame(gameId, sessionToken, playerId, finalScore, eco
 
 export async function fetchLeaderboard(period = 'all', limit = 50) {
   try {
-    const res = await fetch(`${API_BASE}/leaderboard?period=${period}&limit=${limit}`);
+    const res = await fetchWithTimeout(`${API_BASE}/leaderboard?period=${period}&limit=${limit}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     return data.leaderboard || [];
