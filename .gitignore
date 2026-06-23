@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Database & secrets
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Hermes / local
+.hermes_state.json
