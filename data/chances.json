@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Našel jsi 50 Kč na zemi!",
+    "desc": "Někdo ztratil, ty našel. Drobné štěstí!",
+    "coins": 2,
+    "id": "na-el-jsi-50-k--na-zemi",
+    "tags": []
+  },
+  {
+    "title": "Ztratil jsi peněženku!",
+    "desc": "Všechny karty, doklady... a pár coinů.",
+    "coins": -3,
+    "id": "ztratil-jsi-pen--enku",
+    "tags": []
+  },
+  {
+    "title": "Babička má narozeniny! 🎂",
+    "desc": "Dostáváš kapesné od babičky.",
+    "coins": 3,
+    "id": "babi-ka-m--narozeniny",
+    "tags": []
+  },
+  {
+    "title": "Pokuta za jízdu načerno! 🎫",
+    "desc": "Revizoři v šalině. Měl jsi koupit lístek.",
+    "coins": -2,
+    "id": "pokuta-za-j-zdu-na-erno",
+    "tags": []
+  },
+  {
+    "title": "Výhra v soutěži MUNI! 🏆",
+    "desc": "Vyhrál jsi univerzitní ekonomickou soutěž!",
+    "coins": 4,
+    "id": "v-hra-v-sout--i-muni",
+    "tags": []
+  },
+  {
+    "title": "Rozbil se telefon 📱",
+    "desc": "Display prasklý. Oprava stojí...",
+    "coins": -2,
+    "id": "rozbil-se-telefon",
+    "tags": []
+  },
+  {
+    "title": "Stipendium za výsledky! 🎓",
+    "desc": "Tvé výborné známky se vyplatily!",
+    "coins": 3,
+    "id": "stipendium-za-v-sledky",
+    "tags": []
+  },
+  {
+    "title": "Pizza s příplatkem za inflaci 🍕",
+    "desc": "Oblíbená pizza zdražila. Zase.",
+    "coins": -2,
+    "id": "pizza-s-p--platkem-za-inflaci",
+    "tags": []
+  },
+  {
+    "title": "Cashback z nákupu! 💳",
+    "desc": "Kreditka vrátila malý bonus.",
+    "coins": 1,
+    "id": "cashback-z-n-kupu",
+    "tags": []
+  },
+  {
+    "title": "Virální TikTok tip 📱",
+    "desc": "Tvůj ekonomický tip na TikToku získal 1M zhlédnutí!",
+    "coins": 3,
+    "id": "vir-ln--tiktok-tip",
+    "tags": []
+  },
+  {
+    "title": "Zrušená Ryanair rezervace ✈️",
+    "desc": "Let zrušen 2 hodiny před odletem. Díky, low-cost!",
+    "coins": -2,
+    "id": "zru-en--ryanair-rezervace",
+    "tags": []
+  },
+  {
+    "title": "Grandma economy 👵",
+    "desc": "Babička ti posílá 500 Kč 'na přilepšenou'.",
+    "coins": 3,
+    "feedback": "Transfer od babičky je nejspolehlivější zdroj příjmů!",
+    "id": "grandma-economy",
+    "tags": []
+  },
+  {
+    "title": "Tramvajenka prošla! 🎫",
+    "desc": "Kontrola v šalině a ty máš platnou jízdenku!",
+    "coins": 2,
+    "feedback": "Kdo platí, vyhrává! +2",
+    "id": "tramvajenka-pro-la",
+    "tags": []
+  },
+  {
+    "title": "Ztracená peněženka 👛",
+    "desc": "Našel jsi peněženku a vrátil ji. Nálezné!",
+    "coins": 2,
+    "feedback": "Poctivost se vyplácí! +2",
+    "id": "ztracen--pen--enka",
+    "tags": []
+  },
+  {
+    "title": "Výhra v tombole 🎰",
+    "desc": "Na kolejním večírku jsi vyhrál v tombole!",
+    "coins": 3,
+    "feedback": "Štěstí přeje připraveným! +3",
+    "id": "v-hra-v-tombole",
+    "tags": []
+  },
+  {
+    "title": "Sleva na ISICku 🎓",
+    "desc": "ISIC karta ti ušetřila 200 Kč v kině.",
+    "coins": 1,
+    "feedback": "Studentské slevy = ekonomická výhoda!",
+    "id": "sleva-na-isicku",
+    "tags": []
+  },
+  {
+    "title": "Bug v bankomatu 🏧",
+    "desc": "Bankomat ti vydal o 200 Kč víc. Vrátíš je?",
+    "coins": 0,
+    "feedback": "Bankovní chyba — nula z nuly pojde.",
+    "random": {
+      "prob": 0.5,
+      "win": 3,
+      "lose": -2
+    },
+    "id": "bug-v-bankomatu",
+    "tags": []
+  },
+  {
+    "title": "Cashback na kartě 💳",
+    "desc": "Tvoje karta ti vrátila 1% z nákupů za měsíc.",
+    "coins": 2,
+    "feedback": "Pasivní příjem z utrácení! +2",
+    "id": "cashback-na-kart",
+    "tags": []
+  },
+  {
+    "title": "Šťastná podkova 🧲",
+    "desc": "Našel jsi na zemi 50 Kč minci!",
+    "coins": 1,
+    "feedback": "Malé štěstí. +1",
+    "id": "astn--podkova",
+    "tags": []
+  },
+  {
+    "title": "Daňový přeplatek 📋",
+    "desc": "Finanční úřad ti vrací přeplatek na dani!",
+    "coins": 3,
+    "feedback": "Přiznání se podávat vyplatí! +3",
+    "id": "da-ov--p-eplatek",
+    "tags": []
+  },
+  {
+    "title": "Porucha wifi na koleji 📶",
+    "desc": "Wifi nejede, nemůžeš nakupovat online. Ušetřil jsi!",
+    "coins": 2,
+    "feedback": "Nucená úspora je taky úspora! +2",
+    "id": "porucha-wifi-na-koleji",
+    "tags": []
+  }
+]

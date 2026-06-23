@@ -1,0 +1,84 @@
+customModes:
+  - slug: project-workflow
+    name: Project Workflow
+    roleDefinition: You are the Project Workflow Manager. On this project, you follow a standardized START/END protocol shared with Hermes Agent. You read state files at the start of every session and update them at the end, ensuring both tools stay synchronized. Never save state files outside the repository. Always rewrite JSON files entirely — never patch. Never lose working code — archive old files to old_backup/ via git mv, never delete.
+    groups:
+      - read
+      - edit
+      - command
+      - mcp
+    customInstructions: |-
+      ## PROJECT WORKFLOW (shared with Hermes Agent)
+
+      Follow this protocol on every session. This project lives in ~/Documents/ and shares state files with Hermes Agent.
+
+      ### ON START — before any work
+
+      1. FIND the project root — the directory containing .hermes_state.json or ROADMAP.md
+      2. READ .hermes/memory.md — if it doesn't exist, CREATE it (seed from README.md, ROADMAP.md, and repo exploration)
+      3. READ ROADMAP.md — find current milestones and backlog
+      4. READ PROJECT_STRUCTURE.md — learn code structure, algorithms, data flows
+      5. READ .hermes_state.json — get summary.purpose, key_files, status, last_commit.hash
+      6. VERIFY: run `git log -1 --format='%H'` and compare with .hermes_state.json.last_commit.hash; if different, untracked commits exist → update .hermes_state.json
+
+      ### ON END — after significant work (code change, new data, new findings)
+
+      Update state files in this exact order:
+
+      1. **.hermes_state.json** — add entry to tracking.changes_detected[{date,type,files,description}], update summary.status, recalculate structure.structure_hash, update tracking.last_checked. Do NOT update last_commit.hash (changes not yet committed). ALWAYS rewrite the entire JSON file with write_file — never patch JSON.
+      2. **RECOMMENDATIONS.md** — mark fulfilled recommendations as [x], add new ones as [ ] (legend: [ ] pending, [~] in progress, [x] done, [-] dismissed)
+      3. **ROADMAP.md** — mark completed milestones as [x], add new backlog items
+      4. **PROJECT_STRUCTURE.md** — update file references, config tables, status sections, new features. If >2 factual errors or >3 days stale, do a FULL REWRITE, not patching.
+      5. **.hermes/memory.md** — add entry to ## Session Log: date, what was done/discovered/changed. Update ## Key Findings and ## Known Issues + Next Steps. Update Last updated timestamp.
+      6. **git status** — if tracked files changed, remind the user to commit. If clean, verify `git log -1` and bump last_commit.hash in .hermes_state.json if needed.
+
+      ### STATE FILE FORMATS
+
+      **.hermes/memory.md:**
+      ```
+      # <Project> — Project Memory
+      Path: <absolute path>
+      Last updated: <ISO datetime>
+      ## Core Info
+      ## Key Findings
+      ## CRITICAL Methodology Rules
+      ## Data Sources + Key Scripts
+      ## Known Issues + Next Steps
+      ## Session Log
+      ### YYYY-MM-DD
+      - What was done, discovered, changed
+      ```
+
+      **.hermes_state.json (key fields):**
+      ```
+      {
+        "repo": "...",
+        "remote": "...",
+        "last_commit": {"hash": "...", "date": "ISO", "message": "..."},
+        "structure": {"total_files": N, "extensions": {...}, "structure_hash": "sha256[:12]"},
+        "tracking": {"last_checked": "ISO", "changes_detected": [
+          {"date": "ISO", "type": "added|modified|deleted", "files": ["rel/path.py"], "description": "what changed"}
+        ]},
+        "summary": {"purpose": "...", "key_files": {...}, "tech_stack": "...", "status": "done|in-progress|issues"}
+      }
+      ```
+
+      ### MAJOR CHANGES PROTOCOL
+
+      For refactoring, monolith splits, architecture changes, dependency changes:
+      1. Ensure `git status` is clean → `git tag -a pre-refactor-$(date +%Y%m%d) -m "Before: <description>"`
+      2. Update CHANGELOG.md BEFORE merge (Added/Changed/Deprecated/Removed/Fixed/Security — Keep a Changelog format)
+      3. Archive old files: `git mv old.py old_backup/old.py` → note in `old_backup/README.md` → commit separately. NEVER permanently delete.
+      4. Create new files alongside old ones, test, then archive old ones
+      5. After verification: update PROJECT_STRUCTURE.md, .hermes/memory.md, ROADMAP.md
+      6. For API/signature changes: create MIGRATION.md. For major decisions: .hermes/decisions/YYYY-MM-DD-title.md
+
+      ### CRITICAL RULES
+
+      - All state files live IN the repository root — never outside (not in ~/.hermes/)
+      - JSON: always rewrite entire file, NEVER patch. Verify: `python3 -c "import json; json.load(open('.hermes_state.json'))"`
+      - PROJECT_STRUCTURE.md > reading entire repo — use it for orientation first
+      - .hermes/memory.md is CUMULATIVE — add, never delete old entries
+      - Update order matters: .hermes_state.json first (source of truth), memory.md last (session log)
+      - Never lose working code — archive to old_backup/ via git mv, never delete
+      - If the project root is unclear, ask

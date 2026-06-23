@@ -1,0 +1,367 @@
+[
+  {
+    "title": "Akciový automat 📊",
+    "desc": "Vyber si investici!",
+    "image": "./images/investor-student.jpg",
+    "choices": [
+      {
+        "text": "ČeskýGoogle s.r.o. 🔍",
+        "coins": 0,
+        "random": {
+          "prob": 0.4,
+          "win": 6,
+          "lose": -3
+        }
+      },
+      {
+        "text": "Svíčková Holdings 🥩",
+        "coins": 0,
+        "random": {
+          "prob": 0.5,
+          "win": 4,
+          "lose": -2
+        }
+      },
+      {
+        "text": "KnedlíkCoin 🥟",
+        "coins": 0,
+        "random": {
+          "prob": 0.2,
+          "win": 10,
+          "lose": -4
+        }
+      }
+    ],
+    "id": "akciov--automat",
+    "tags": []
+  },
+  {
+    "title": "Nemovitostní bublina 🏠",
+    "desc": "Kup byt v Brně za 5 coinů. Ceny mohou růst... nebo spadnout.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Kupuji byt! 🏠",
+        "coins": 0,
+        "random": {
+          "prob": 0.5,
+          "win": 8,
+          "lose": -5
+        }
+      },
+      {
+        "text": "Radši ne 🙅",
+        "coins": 0,
+        "feedback": "Někdy je lepší počkat."
+      }
+    ],
+    "id": "nemovitostn--bublina",
+    "tags": []
+  },
+  {
+    "title": "Kryptoměny 🪙",
+    "desc": "Bitcoin nebo Ethereum? Obojí je volatilní...",
+    "image": null,
+    "choices": [
+      {
+        "text": "Bitcoin! ₿",
+        "coins": 0,
+        "random": {
+          "prob": 0.45,
+          "win": 4,
+          "lose": -4
+        }
+      },
+      {
+        "text": "Ethereum! Ξ",
+        "coins": 0,
+        "random": {
+          "prob": 0.5,
+          "win": 3,
+          "lose": -3
+        }
+      },
+      {
+        "text": "Nic 🙅",
+        "coins": 0,
+        "feedback": "Krypto je divočina. Rozumná volba."
+      }
+    ],
+    "id": "kryptom-ny",
+    "tags": []
+  },
+  {
+    "title": "Státní dluhopisy 🏛️",
+    "desc": "Bezpečná investice do českých státních dluhopisů.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Investuji do dluhopisů 📄",
+        "coins": 1,
+        "feedback": "Jistota +1. Státní dluhopisy jsou nudné, ale bezpečné!"
+      },
+      {
+        "text": "Hledám vyšší výnos 🎲",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.35,
+          "win": 4,
+          "lose": -2
+        }
+      }
+    ],
+    "id": "st-tn--dluhopisy",
+    "tags": []
+  },
+  {
+    "title": "Startup angel 👼",
+    "desc": "Kamarád má startup. Investuješ 4 coiny?",
+    "image": null,
+    "choices": [
+      {
+        "text": "Investuji! 🚀",
+        "coins": 0,
+        "random": {
+          "prob": 0.2,
+          "win": 12,
+          "lose": -4
+        }
+      },
+      {
+        "text": "Příliš riskantní 🙅",
+        "coins": 0,
+        "feedback": "80% startupů zkrachuje. Moudrá volba."
+      }
+    ],
+    "id": "startup-angel",
+    "tags": []
+  },
+  {
+    "title": "Zlato 🥇",
+    "desc": "Safe haven investice. Stabilní, ale přijdeš o kolo.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Kupuji zlato! ✨",
+        "coins": 2,
+        "feedback": "Zlato je jistota. +2, ale přeskočíš kolo.",
+        "skipTurn": true
+      },
+      {
+        "text": "Nechám to být 🙅",
+        "coins": 0,
+        "feedback": "Zlato ti neuteklo, ale ani nepřineslo."
+      }
+    ],
+    "id": "zlato",
+    "tags": []
+  },
+  {
+    "title": "GameStop / Meme Stocks 🦍",
+    "desc": "Reddit říká nakupovat GME. Apes together strong?",
+    "image": null,
+    "choices": [
+      {
+        "text": "To the moon! 🚀",
+        "coins": 0,
+        "random": {
+          "prob": 0.35,
+          "win": 8,
+          "lose": -5
+        }
+      },
+      {
+        "text": "Nechám to být 🤷",
+        "coins": 0,
+        "feedback": "Rozumná volba. Meme stocks jsou kasino."
+      }
+    ],
+    "id": "gamestop---meme-stocks",
+    "tags": []
+  },
+  {
+    "title": "NFT Umění 🖼️",
+    "desc": "Koupíš pixelový obrázek opice za 3 coiny?",
+    "image": null,
+    "choices": [
+      {
+        "text": "Ape in! 🐒",
+        "coins": 0,
+        "random": {
+          "prob": 0.25,
+          "win": 7,
+          "lose": -3
+        }
+      },
+      {
+        "text": "To je bublina 🫧",
+        "coins": 0,
+        "feedback": "Většina NFT ztratila 95% hodnoty. Dobrý instinkt."
+      }
+    ],
+    "id": "nft-um-n",
+    "tags": []
+  },
+  {
+    "title": "Studentský e-shop 🛒",
+    "desc": "Spolužák zakládá e-shop s merch. Chceš investovat?",
+    "choices": [
+      {
+        "text": "Investuji 3 coiny 💰",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.45,
+          "win": 6,
+          "lose": -3
+        }
+      },
+      {
+        "text": "Počkám 🤔",
+        "coins": 0,
+        "feedback": "Opatrnost."
+      }
+    ],
+    "id": "studentsk--e-shop",
+    "tags": []
+  },
+  {
+    "title": "Akcie Tesly 🚗",
+    "desc": "Tesla padá o 15%. Koupit teď, nebo počkat?",
+    "choices": [
+      {
+        "text": "Buy the dip! 📉",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.5,
+          "win": 4,
+          "lose": -3
+        }
+      },
+      {
+        "text": "Radši ETF 📊",
+        "coins": 1,
+        "feedback": "Diverzifikace! +1"
+      }
+    ],
+    "id": "akcie-tesly",
+    "tags": []
+  },
+  {
+    "title": "Brněnské nemovitosti 🏠",
+    "desc": "Byt 2+kk v Brně za 4 miliony. Investice?",
+    "choices": [
+      {
+        "text": "Koupím na hypotéku 🏦",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.6,
+          "win": 5,
+          "lose": -2
+        }
+      },
+      {
+        "text": "Radši nájem 🔑",
+        "coins": 0,
+        "feedback": "Flexibilita má svou cenu."
+      }
+    ],
+    "id": "brn-nsk--nemovitosti",
+    "tags": []
+  },
+  {
+    "title": "Dluhopisy ČR 🇨🇿",
+    "desc": "Státní dluhopisy nabízí 4% ročně. Nudné ale jisté?",
+    "choices": [
+      {
+        "text": "Koupím dluhopisy 📜",
+        "coins": 2,
+        "feedback": "Bezpečná investice! +2"
+      },
+      {
+        "text": "Chci víc rizika 🎰",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.35,
+          "win": 5,
+          "lose": -3
+        }
+      }
+    ],
+    "id": "dluhopisy--r",
+    "tags": []
+  },
+  {
+    "title": "Index S&P 500 🌍",
+    "desc": "Historicky roste o 10% ročně. Investuješ globálně?",
+    "choices": [
+      {
+        "text": "Pasivní investování ✅",
+        "coins": 2,
+        "feedback": "Warren Buffett by souhlasil! +2"
+      },
+      {
+        "text": "Stock picking 🎯",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.3,
+          "win": 6,
+          "lose": -2
+        }
+      }
+    ],
+    "id": "index-s-p-500",
+    "tags": []
+  },
+  {
+    "title": "Crowdfunding projekt 🎯",
+    "desc": "Na Hithitu je projekt brněnského startupu. 3 dny do konce!",
+    "choices": [
+      {
+        "text": "Podpořím 300 Kč 🤝",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.4,
+          "win": 4,
+          "lose": -2
+        }
+      },
+      {
+        "text": "Sleduji zpovzdálí 👀",
+        "coins": 0,
+        "feedback": "Vyčkávání je taky strategie."
+      }
+    ],
+    "id": "crowdfunding-projekt",
+    "tags": []
+  },
+  {
+    "title": "Forex — euro/koruna 💱",
+    "desc": "Euro je za 24.50 Kč. Analytici čekají posílení koruny.",
+    "choices": [
+      {
+        "text": "Shortuju euro 📉",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.45,
+          "win": 3,
+          "lose": -3
+        }
+      },
+      {
+        "text": "Nechám to být 😌",
+        "coins": 0,
+        "feedback": "Forex je kasino v obleku."
+      }
+    ],
+    "id": "forex---euro-koruna",
+    "tags": []
+  }
+]

@@ -1,0 +1,70 @@
+/* ============================================================
+   ECONQUEST — Service Worker
+   Cache-first for static assets, network-first for HTML
+   ============================================================ */
+
+const CACHE_NAME = 'econquest-v1';
+const STATIC_ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/static/css/reset.css',
+  '/static/css/screens.css',
+  '/static/css/components.css',
+  '/static/css/responsive.css',
+  '/static/js/main.js',
+  '/static/js/game-engine.js',
+  '/static/js/game-data.js',
+  '/static/js/audio.js',
+  '/static/js/screen-manager.js',
+  '/static/js/registration.js',
+  '/static/js/board-renderer.js',
+  '/static/js/dice.js',
+  '/static/js/modal.js',
+  '/static/js/leaderboard.js',
+  '/static/js/api-client.js',
+  '/images/board-illustrated.jpg',
+  '/images/board-illustrated-375.jpg',
+  '/images/board-illustrated-768.jpg',
+  '/images/board-illustrated-1024.jpg',
+  '/images/econquest-hero.jpg',
+  '/images/victory-screen.jpg'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', event => {
+  // Network-first for HTML (always get latest version)
+  if (event.request.destination === 'document') {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-first for static assets
+  event.respondWith(
+    caches.match(event.request)
+      .then(cached => cached || fetch(event.request))
+  );
+});

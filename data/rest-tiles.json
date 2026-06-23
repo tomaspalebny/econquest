@@ -1,0 +1,219 @@
+[
+  {
+    "title": "Káva na Zelňáku ☕",
+    "desc": "Piješ třetí espresso. Jsi ekonom, ne člověk.",
+    "coins": 1,
+    "id": "k-va-na-zel--ku",
+    "tags": []
+  },
+  {
+    "title": "Výhled ze Špilberku 🏰",
+    "desc": "Brno je krásné... dokud se nepodíváš na ceny nájmů.",
+    "coins": 1,
+    "id": "v-hled-ze--pilberku",
+    "tags": []
+  },
+  {
+    "title": "Menza moment 🍽️",
+    "desc": "Svíčková nebo řízek? Nejtěžší ekonomické rozhodnutí dne.",
+    "coins": 1,
+    "id": "menza-moment",
+    "tags": []
+  },
+  {
+    "title": "Prokrastinace 📱",
+    "desc": "Místo učení scrolluješ TikTok. Ekonomika čeká, algoritmus ne.",
+    "coins": 1,
+    "id": "prokrastinace",
+    "tags": []
+  },
+  {
+    "title": "Šalina zpoždění 🚋",
+    "desc": "Čekáš 20 minut na tramvaj. Přemýšlíš o oportunitních nákladech.",
+    "coins": 1,
+    "id": "alina-zpo-d-n",
+    "tags": []
+  },
+  {
+    "title": "Brněnský underground 🍸",
+    "desc": "Našel jsi tajný bar. Ekonomie životního stylu!",
+    "coins": 1,
+    "id": "brn-nsk--underground",
+    "tags": []
+  },
+  {
+    "title": "Studijní skupina 📚",
+    "desc": "Konečně pochopíš IS-LM model. Nebo ne.",
+    "coins": 1,
+    "id": "studijn--skupina",
+    "tags": []
+  },
+  {
+    "title": "Párty v kolejích 🎉",
+    "desc": "Sociální kapitál se buduje v pátek večer.",
+    "coins": 1,
+    "id": "p-rty-v-kolej-ch",
+    "tags": []
+  },
+  {
+    "title": "Prof říká vtip 😐",
+    "desc": "Profesor říká vtip o nabídce a poptávce. Směje se jen on.",
+    "coins": 1,
+    "id": "prof---k--vtip",
+    "tags": []
+  },
+  {
+    "title": "Brno vs. Praha ⚔️",
+    "desc": "Spolužák tvrdí, že Praha je lepší. Vysvětlíš komparativní výhodu Brna.",
+    "coins": 1,
+    "id": "brno-vs--praha",
+    "tags": []
+  },
+  {
+    "title": "Ekonomický meme 📲",
+    "desc": "Sdílíš meme o inflaci. 47 lajků. Jsi influencer.",
+    "coins": 1,
+    "id": "ekonomick--meme",
+    "tags": []
+  },
+  {
+    "title": "Oběd u babičky 👵",
+    "desc": "Nejlepší jídlo ve městě, zadarmo. Záporná cena!",
+    "coins": 1,
+    "id": "ob-d-u-babi-ky",
+    "tags": []
+  },
+  {
+    "title": "Tramvajový filozof 🤔",
+    "desc": "V šalině potkáš filozofa, co ti vysvětlí Marx vs Keynes.",
+    "coins": 1,
+    "id": "tramvajov--filozof",
+    "tags": []
+  },
+  {
+    "title": "Spotify Wrapped ekonomika 🎧",
+    "desc": "Tvůj top žánr je 'Sad Economics Podcast'. Relatable.",
+    "coins": 1,
+    "id": "spotify-wrapped-ekonomika",
+    "tags": []
+  },
+  {
+    "title": "LinkedIn grindset 💼",
+    "desc": "Zveřejníš post 'Grateful for this opportunity'. 0 lajků.",
+    "coins": 1,
+    "id": "linkedin-grindset",
+    "tags": []
+  },
+  {
+    "title": "Meme stonks 📈",
+    "desc": "Koupil jsi GME protože Reddit řekl. Stonks only go up... right?",
+    "coins": 1,
+    "id": "meme-stonks",
+    "tags": []
+  },
+  {
+    "title": "Uber vs. Taxikáři ⚔️",
+    "desc": "Brněnský taxikář ti vysvětluje regulaci trhu. 45 minut.",
+    "coins": 1,
+    "id": "uber-vs--taxik--i",
+    "tags": []
+  },
+  {
+    "title": "Side hustle 🏃",
+    "desc": "Prodáváš na Vinted oblečení co jsi nekoupil. Hustle culture!",
+    "coins": 1,
+    "id": "side-hustle",
+    "tags": []
+  },
+  {
+    "title": "Tinder ekonomika 💕",
+    "desc": "Tržní mechanismus matchování. Poptávka převyšuje nabídku.",
+    "coins": 1,
+    "id": "tinder-ekonomika",
+    "tags": []
+  },
+  {
+    "title": "Avokádový toast 🥑",
+    "desc": "Nemůžeš si dovolit byt, protože jíš avokádové toasty. Boomer logika.",
+    "coins": 1,
+    "id": "avok-dov--toast",
+    "tags": []
+  },
+  {
+    "title": "Quiet quitting 😶",
+    "desc": "Děláš jen to minimum. Efektivní alokace energie?",
+    "coins": 1,
+    "id": "quiet-quitting",
+    "tags": []
+  },
+  {
+    "title": "Kávový dealer ☕",
+    "desc": "Třetí flat white dnes. Barista tě zná jménem.",
+    "coins": 1,
+    "id": "k-vov--dealer",
+    "tags": []
+  },
+  {
+    "title": "Knihovna o půlnoci 🌙",
+    "desc": "Učíš se ve 2 ráno. Tohle je ten studentský life.",
+    "coins": 1,
+    "id": "knihovna-o-p-lnoci",
+    "tags": []
+  },
+  {
+    "title": "Ztracen v ISu 💻",
+    "desc": "Hledáš předmět v informačním systému MU. Už 45 minut.",
+    "coins": 1,
+    "id": "ztracen-v-isu",
+    "tags": []
+  },
+  {
+    "title": "Rande vs. přednáška 💑",
+    "desc": "Rande nebo přednáška z mikra? Oportunitní náklady jsou vysoké.",
+    "coins": 1,
+    "id": "rande-vs--p-edn--ka",
+    "tags": []
+  },
+  {
+    "title": "Brněnské počasí 🌧️",
+    "desc": "Ráno sluníčko, odpoledne déšť, večer sníh. Klasické Brno.",
+    "coins": 1,
+    "id": "brn-nsk--po-as",
+    "tags": []
+  },
+  {
+    "title": "Foodora or cook? 🍕",
+    "desc": "Objednáš si za 350 Kč nebo uvařit za 80? Nákladová analýza.",
+    "coins": 1,
+    "id": "foodora-or-cook",
+    "tags": []
+  },
+  {
+    "title": "Referát přes noc 📝",
+    "desc": "Píšeš referát v 3 ráno. Deadline ekonomika v praxi.",
+    "coins": 1,
+    "id": "refer-t-p-es-noc",
+    "tags": []
+  },
+  {
+    "title": "Slevový kupon expired ❌",
+    "desc": "Kupon na slevu expiroval včera. Náklady promeškaných příležitostí.",
+    "coins": 1,
+    "id": "slevov--kupon-expired",
+    "tags": []
+  },
+  {
+    "title": "Group project pain 😩",
+    "desc": "5 lidí v týmu, 1 pracuje. Free rider problém IRL.",
+    "coins": 1,
+    "id": "group-project-pain",
+    "tags": []
+  },
+  {
+    "title": "Czech Dream 🎬",
+    "desc": "Koukáš na dokumentární film Český sen. Marketing je mocný.",
+    "coins": 1,
+    "id": "czech-dream",
+    "tags": []
+  }
+]

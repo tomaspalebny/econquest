@@ -1,0 +1,26 @@
+{
+  "name": "ECONQUEST — Ekonomická cesta Brnem",
+  "short_name": "ECONQUEST",
+  "description": "Ekonomická desková hra po Brně od nádraží po ECON MUNI",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0000DC",
+  "background_color": "#0a0a1a",
+  "icons": [
+    {
+      "src": "/images/econquest-hero.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/econquest-hero.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "games"],
+  "lang": "cs"
+}
