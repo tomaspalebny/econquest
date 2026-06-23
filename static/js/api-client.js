@@ -64,7 +64,6 @@ export async function finishGame(gameId, sessionToken, playerId, finalScore, eco
       body: JSON.stringify({
         game_id: gameId,
         session_token: sessionToken,
-        player_id: playerId,
         final_score: finalScore,
         eco_coins: ecoCoins,
         turns_played: turnsPlayed,

@@ -52,10 +52,10 @@ async function fetchLeaderboard() {
   if (!list) return;
   list.innerHTML = '<div class="lb-empty">Načítání...</div>';
   try {
-    const res = await fetch(`/api/leaderboard?tab=${lbTab}&period=${lbPeriod}`);
+    const res = await fetch(`/api/leaderboard?period=${lbPeriod}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    renderLeaderboard(data.players || []);
+    renderLeaderboard(data.leaderboard || []);
   } catch (err) {
     list.innerHTML = '<div class="lb-empty">Žebříček není dostupný (server offline).</div>';
   }
@@ -72,10 +72,10 @@ function renderLeaderboard(players) {
     <div class="lb-row">
       <div class="lb-rank">${i + 1}</div>
       <div class="lb-info">
-        <div class="name">${p.name} ${p.avatar || ''}</div>
-        <div class="detail">${p.school || ''} • ${p.games || 1} her</div>
+        <div class="name">${p.nickname || p.name || 'Neznámý'}</div>
+        <div class="detail">${p.school || ''} • ${p.turns_played || 1} tahů • streak ${p.max_streak ?? 0}</div>
       </div>
-      <div class="lb-score">${p.score ?? p.coins}🪙</div>
+      <div class="lb-score">${p.final_score ?? p.score ?? 0}🪙</div>
     </div>
   `).join('');
 }

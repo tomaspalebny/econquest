@@ -604,4 +604,13 @@ def serve_index():
 
 app.mount("/static", StaticFiles(directory=f"{STATIC_DIR}/static"), name="static")
 app.mount("/data", StaticFiles(directory=f"{STATIC_DIR}/data"), name="data")
-app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="root")
+app.mount("/images", StaticFiles(directory=f"{STATIC_DIR}/images"), name="images")
+
+
+@app.get("/{filename:path}", include_in_schema=False)
+def serve_root_files(filename: str):
+    """Serve only specific root-level files (index.html, manifest.json, etc.)."""
+    allowed = {"index.html", "manifest.json", "service-worker.js"}
+    if filename in allowed and os.path.isfile(f"{STATIC_DIR}/{filename}"):
+        return FileResponse(f"{STATIC_DIR}/{filename}")
+    raise HTTPException(status_code=404)

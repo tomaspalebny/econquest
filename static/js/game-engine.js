@@ -109,7 +109,9 @@ function endGame() {
   // Report each player to the backend using their own session.
   for (const p of ranked) {
     if (p.gameId && p.sessionToken && p.apiId) {
-      finishGameApi(p.gameId, p.sessionToken, p.apiId, p.coins + p.tile, p.coins, p.visited.size, 0).catch(() => {});
+      const finalScore = p.coins;
+      const maxStreak = p.maxStreak || 0;
+      finishGameApi(p.gameId, p.sessionToken, p.apiId, finalScore, p.coins, p.visited.size, maxStreak).catch((e) => console.warn('finishGame failed:', e));
     }
   }
   playSound('victory');

@@ -2,7 +2,7 @@
    ECONQUEST v4 — Board Renderer
    ============================================================ */
 
-import { tilePositions, tileTypes, tileEmojis, checkpoints, PLAYER_COLORS } from './game-data.js';
+import { tilePositions, tileTypes, tileEmojis, checkpoints, PLAYER_COLORS, AVATARS } from './game-data.js';
 import { gameState } from './game-engine.js';
 
 export function buildBoard() {
@@ -89,7 +89,7 @@ export function moveToken(player, tileIndex, duration = 600) {
     token = document.createElement('div');
     token.id = `token-${player.id}`;
     token.className = 'player-token';
-    token.textContent = player.avatar;
+    token.textContent = AVATARS[player.avatar] || player.avatar;
     token.style.backgroundColor = player.color;
     tokensLayer.appendChild(token);
   }

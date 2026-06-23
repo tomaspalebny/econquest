@@ -53,7 +53,7 @@ export async function handleTile(player, tileIndex) {
       showQuickMessage('🎓 Cíl!');
       player.finished = true;
       player.rank = gameState.players.filter(p => p.finished).length;
-      return;
+      break;
     case 'event':
       await showEventModal(player);
       break;
