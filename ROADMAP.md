@@ -18,6 +18,15 @@ Dokončený projekt — gamifikovaná výuka ekonomie pro středoškoláky. Hra 
 - [ ] Aktualizace otázek podle nových osnov
 - [ ] Oprava bugů hlášených studenty/učiteli
 
+### M3: Refaktoring a vylepšení [x]
+- [x] Rozdělení monolitického index.html do modulů (4 CSS + 11 JS)
+- [x] Extrakce herního obsahu do JSON souborů s validací
+- [x] Backend zabezpečení (session tokeny, rate limiting, score verification)
+- [x] Optimalizace obrázků (WebP, responzivní varianty, lazy loading)
+- [x] Mobilní UX audit (viewport, touch targety, PWA manifest)
+- [x] Code review a oprava critical/major bugů
+- [x] Příběhový engine (Fantom inflační příšery) — editovatelný JSON
+
 ## Backlog
 - [ ] Nové herní plány (Praha, Ostrava, Olomouc)
 - [ ] Mobilní verze (PWA)
@@ -25,4 +34,4 @@ Dokončený projekt — gamifikovaná výuka ekonomie pro středoškoláky. Hra 
 - [ ] Integrace s IS MUNI pro automatické známkování
 
 ---
-*Last updated: 2026-05-10T19:13:23Z*
+*Last updated: 2026-06-23T11:15:00Z*

@@ -54,7 +54,16 @@ Kdokoliv → GET /api/leaderboard → api.py → SQLite
 ```
 
 ## Aktuální stav
-✅ **Hotovo** – hra je kompletní a připravená k nasazení. Funguje i jako statický frontend (bez backendu = bez žebříčku). Backend umožňuje perzistentní žebříčky.
+✅ **Hotovo** — hra je kompletní, refaktorovaná do modulární struktury. Příběhový engine "Fantom inflační příšery" integrovaný. Backend zabezpečený (session tokeny, rate limiting, score verification). Obrazy optimalizované (WebP). Mobilní UX auditováné.
+
+### M3: Refaktoring a vylepšení (2026-06-23)
+- Frontend rozdělen na 4 CSS + 11 JS ES modulů
+- Herní obsah v 7 JSON souborech + story.json s editovatelným příběhem
+- Backend: session tokeny, rate limiting, move logging, score verification, env vars
+- Obrazy: WebP konverze, responzivní varianty board (375w/768w/1024w), lazy loading
+- Mobilní UX: viewport user-scalable, touch targety ≥44px, PWA manifest, pass-phone screen
+- Code review: 1 critical + 4 major + 5 medium/minor issues opraveno
+- Příběh: 4 kapitoly vázané na checkpointy, intro/finale, narativní hlášky pro všechny tile typy
 
 ## Technické poznámky
 - **Tech stack**: Vanilla HTML/CSS/JS (frontend), FastAPI + SQLite (backend)
