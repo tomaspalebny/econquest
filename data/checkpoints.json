@@ -1,99 +1,75 @@
-[
-  {
+{
+  "0": {
     "tileIndex": 0,
     "name": "Řeka Svratka",
     "image": null,
-    "desc": "Start tvého dobrodružství! Z nádraží přes most do světa ekonomie.",
-    "id": "cp-0",
-    "tags": []
+    "desc": "Start tvého dobrodružství! Z nádraží přes most do světa ekonomie."
   },
-  {
+  "8": {
     "tileIndex": 8,
     "name": "Hlavní nádraží",
-    "image": "./images/loc-nadrazi.webp",
-    "desc": "Výchozí bod — brněnské hlavní nádraží. Tramvaj č. 4 tě vezme do centra!",
-    "id": "cp-8",
-    "tags": []
+    "image": "./images/loc-nadrazi.jpg",
+    "desc": "Výchozí bod — brněnské hlavní nádraží. Tramvaj č. 4 tě vezme do centra!"
   },
-  {
+  "11": {
     "tileIndex": 11,
     "name": "Katedrála Petrov",
-    "image": "./images/loc-petrov.webp",
-    "desc": "Gotická dominanta Brna. Odtud vidíš celé město — a celou ekonomiku.",
-    "id": "cp-11",
-    "tags": []
+    "image": "./images/loc-petrov.jpg",
+    "desc": "Gotická dominanta Brna. Odtud vidíš celé město — a celou ekonomiku."
   },
-  {
+  "16": {
     "tileIndex": 16,
     "name": "Náměstí Svobody",
-    "image": "./images/loc-svobodak.webp",
-    "desc": "Srdce Brna s legendárním orlojem. Tady se točí čas i peníze!",
-    "id": "cp-16",
-    "tags": []
+    "image": "./images/loc-svobodak.jpg",
+    "desc": "Srdce Brna s legendárním orlojem. Tady se točí čas i peníze!"
   },
-  {
+  "20": {
     "tileIndex": 20,
     "name": "Moravské náměstí",
-    "image": "./images/loc-moravak.webp",
-    "desc": "Jezdec Jošt ti připomíná, že i ve středověku se investovalo do koní.",
-    "id": "cp-20",
-    "tags": []
+    "image": "./images/loc-moravak.jpg",
+    "desc": "Jezdec Jošt ti připomíná, že i ve středověku se investovalo do koní."
   },
-  {
+  "23": {
     "tileIndex": 23,
     "name": "Žerotínovo náměstí",
-    "image": "./images/loc-zerotinovo.webp",
+    "image": "./images/loc-zerotinovo.jpg",
     "desc": "Sídlo rektora Masarykovy univerzity. Debata s rektorem!",
-    "audio": "./rector.mp3",
-    "id": "cp-23",
-    "tags": []
+    "audio": "./rector.mp3"
   },
-  {
+  "28": {
     "tileIndex": 28,
     "name": "Šilingrovo náměstí",
-    "image": "./images/loc-silingrovo.webp",
-    "desc": "Centrum administrativy. Tady se rozhoduje o městském rozpočtu.",
-    "id": "cp-28",
-    "tags": []
+    "image": "./images/loc-silingrovo.jpg",
+    "desc": "Centrum administrativy. Tady se rozhoduje o městském rozpočtu."
   },
-  {
+  "32": {
     "tileIndex": 32,
     "name": "Zelný trh",
-    "image": "./images/loc-zelnak.webp",
-    "desc": "Nejstarší trh v Brně. Nabídka a poptávka v praxi od středověku!",
-    "id": "cp-32",
-    "tags": []
+    "image": "./images/loc-zelnak.jpg",
+    "desc": "Nejstarší trh v Brně. Nabídka a poptávka v praxi od středověku!"
   },
-  {
+  "38": {
     "tileIndex": 38,
     "name": "Mendlovo nám./Starobrno",
-    "image": "./images/loc-mendlak.webp",
-    "desc": "Mendel tu zkoumal genetiku, pivovar Starobrno vaří pivo. Obojí je věda!",
-    "id": "cp-38",
-    "tags": []
+    "image": "./images/loc-mendlak.jpg",
+    "desc": "Mendel tu zkoumal genetiku, pivovar Starobrno vaří pivo. Obojí je věda!"
   },
-  {
+  "44": {
     "tileIndex": 44,
     "name": "Výstaviště BVV",
-    "image": "./images/loc-vystaviste.webp",
-    "desc": "Brněnské veletrhy — místo kde se byznys potkává s inovacemi.",
-    "id": "cp-44",
-    "tags": []
+    "image": "./images/loc-vystaviste.jpg",
+    "desc": "Brněnské veletrhy — místo kde se byznys potkává s inovacemi."
   },
-  {
+  "49": {
     "tileIndex": 49,
     "name": "Menza a koleje Vinařská",
-    "image": "./images/loc-vinarska.webp",
-    "desc": "Studentský život na plný úvazek. Svíčková nebo řízek?",
-    "id": "cp-49",
-    "tags": []
+    "image": "./images/loc-vinarska.jpg",
+    "desc": "Studentský život na plný úvazek. Svíčková nebo řízek?"
   },
-  {
+  "63": {
     "tileIndex": 63,
     "name": "ECON MUNI",
-    "image": "./images/loc-econ-muni.webp",
-    "desc": "Cíl! Ekonomicko-správní fakulta Masarykovy univerzity. Gratulace!",
-    "id": "cp-63",
-    "tags": []
+    "image": "./images/loc-econ-muni.jpg",
+    "desc": "Cíl! Ekonomicko-správní fakulta Masarykovy univerzity. Gratulace!"
   }
-]
+}

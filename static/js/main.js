@@ -2,13 +2,17 @@
    ECONQUEST v4 — Main Entry Point
    ============================================================ */
 
+import { loadGameData, tileTypes } from './game-data.js';
 import { showScreen } from './screen-manager.js';
 import { setupAudioInit } from './audio.js';
 import { initRegistration } from './registration.js';
 import { initLeaderboard } from './leaderboard.js';
-import { setupGameControls } from './game-engine.js';
+import { setupGameControls, setGameTiles } from './game-engine.js';
 
-function init() {
+async function init() {
+  await loadGameData();
+  setGameTiles(tileTypes);
+
   setupAudioInit();
   initRegistration();
   initLeaderboard();
@@ -31,5 +35,5 @@ function init() {
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
-  init();
+  init().catch(err => console.error('Failed to initialise ECONQUEST:', err));
 }

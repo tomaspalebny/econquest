@@ -1,5 +1,7 @@
 [
   {
+    "id": "ev-1",
+    "tags": [],
     "title": "Inflační monster útočí! 👹",
     "desc": "Ceny v menze stouply o 300%. Oběd stojí 450 Kč.",
     "image": "./images/inflation-monster.jpg",
@@ -15,11 +17,11 @@
         "feedback": "Šetříš, ale ztrácíš energii. Přeskočíš jedno kolo.",
         "skipTurn": true
       }
-    ],
-    "id": "infla-n--monster--to",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-2",
+    "tags": [],
     "title": "Black Friday v Brně! 🛍️",
     "desc": "Slevy 80%! Ale potřebuješ to vůbec?",
     "image": "./images/black-friday.jpg",
@@ -34,11 +36,11 @@
         "coins": 2,
         "feedback": "Gratuluji! Odolal jsi marketingovému tlaku. +2 EcoCoiny!"
       }
-    ],
-    "id": "black-friday-v-brn",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-3",
+    "tags": [],
     "title": "Startup nebo scam? 🧦",
     "desc": "Kamarád nabízí investici do blockchainových ponožek.",
     "image": "./images/blockchain-socks.jpg",
@@ -58,11 +60,11 @@
         "coins": 1,
         "feedback": "Rozumné rozhodnutí. +1 za opatrnost."
       }
-    ],
-    "id": "startup-nebo-scam",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-4",
+    "tags": [],
     "title": "Centrální banka zasahuje 🏛️",
     "desc": "Jsi guvernérem ČNB na den. Co uděláš se sazbami?",
     "image": "./images/central-bank.jpg",
@@ -77,11 +79,11 @@
         "coins": -1,
         "feedback": "Inflace roste, noviny tě kritizují. -1"
       }
-    ],
-    "id": "centr-ln--banka-zasahuje",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-5",
+    "tags": [],
     "title": "Spolubydlící externality 🥁",
     "desc": "Spolubydlící hraje v noci na bubny. Jak vyřešíš tuto externalitu?",
     "image": null,
@@ -96,11 +98,11 @@
         "coins": -1,
         "feedback": "Policie přijela, spolubydlící je naštvaný. Vztahy trpí. -1"
       }
-    ],
-    "id": "spolubydl-c--externality",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-6",
+    "tags": [],
     "title": "Daňový audit! 📋",
     "desc": "Finanční úřad klepe na dveře. Jak vypadá tvé daňové přiznání?",
     "image": null,
@@ -115,11 +117,11 @@
         "coins": -3,
         "feedback": "Pokuta za pozdní podání. -3 EcoCoiny."
       }
-    ],
-    "id": "da-ov--audit",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-7",
+    "tags": [],
     "title": "Měnový spekulant 💱",
     "desc": "Nakoupíš eura za 25 Kč/EUR? Kurz se může změnit...",
     "image": null,
@@ -139,11 +141,11 @@
         "coins": 0,
         "feedback": "Necháš to být. Žádná ztráta, žádný zisk."
       }
-    ],
-    "id": "m-nov--spekulant",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-8",
+    "tags": [],
     "title": "Stávka v tramvajích 🚋",
     "desc": "Brněnský DPmB stávkuje! Jak se dostaneš do školy?",
     "image": null,
@@ -159,11 +161,11 @@
         "feedback": "Hodinu jdeš pěšky. Přeskočíš kolo, ale ušetříš.",
         "skipTurn": true
       }
-    ],
-    "id": "st-vka-v-tramvaj-ch",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-9",
+    "tags": [],
     "title": "Ekonomická krize 2008 📉",
     "desc": "Trhy padají! Všichni prodávají v panice. Co uděláš?",
     "image": null,
@@ -178,11 +180,11 @@
         "coins": 3,
         "feedback": "Trhy se zotavily. Trpělivost se vyplatila! +3"
       }
-    ],
-    "id": "ekonomick--krize-2008",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-10",
+    "tags": [],
     "title": "Zelená dotace 🌱",
     "desc": "EU ti schválila dotaci na solární panely pro kolej!",
     "image": null,
@@ -197,11 +199,11 @@
         "coins": 0,
         "feedback": "Dotace propadla. Byrokracie tě odradila."
       }
-    ],
-    "id": "zelen--dotace",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-11",
+    "tags": [],
     "title": "Monopolista útočí 🏪",
     "desc": "Jediný obchod v okolí zdražil rohlíky na 50 Kč/kus.",
     "image": null,
@@ -217,11 +219,11 @@
         "feedback": "Pečeš vlastní rohlíky! +1, ale přeskočíš kolo.",
         "skipTurn": true
       }
-    ],
-    "id": "monopolista--to",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-12",
+    "tags": [],
     "title": "Pojistná událost 💧",
     "desc": "Praskla trubka na koleji, ale máš pojištění!",
     "image": null,
@@ -236,11 +238,11 @@
         "coins": -1,
         "feedback": "DIY oprava nevyšla. Škoda se zvětšila. -1"
       }
-    ],
-    "id": "pojistn--ud-lost",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-13",
+    "tags": [],
     "title": "Trade war! 🍺",
     "desc": "USA zavedly clo 200% na české pivo. Export padá.",
     "image": null,
@@ -255,11 +257,11 @@
         "coins": 1,
         "feedback": "Diversifikace exportu! Asie má žízeň. +1"
       }
-    ],
-    "id": "trade-war",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-14",
+    "tags": [],
     "title": "Neviditelná ruka trhu 🖐️",
     "desc": "Adam Smith se ti zjevil ve snu a pošeptal ti radu...",
     "image": null,
@@ -279,11 +281,11 @@
         "coins": 0,
         "feedback": "Sen zapomenut. Žádný efekt."
       }
-    ],
-    "id": "neviditeln--ruka-trhu",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-15",
+    "tags": [],
     "title": "Hyperinflace 🇻🇪",
     "desc": "Tvé úspory ztratily 90% hodnoty přes noc!",
     "image": null,
@@ -298,11 +300,11 @@
         "coins": -1,
         "feedback": "Zachráníš aspoň něco. Diverzifikace měn! -1"
       }
-    ],
-    "id": "hyperinflace",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-16",
+    "tags": [],
     "title": "Sdílená ekonomika 🚗",
     "desc": "Půjčíš své auto přes sdílenou platformu?",
     "image": null,
@@ -317,11 +319,11 @@
         "coins": 1,
         "feedback": "Šalina je spolehlivá. +1"
       }
-    ],
-    "id": "sd-len--ekonomika",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-17",
+    "tags": [],
     "title": "Kryptoměnový crash 📱",
     "desc": "Bitcoin spadl o 40%! Je čas koupit dip?",
     "image": null,
@@ -341,11 +343,11 @@
         "coins": 0,
         "feedback": "Bezpečná volba. Žádná ztráta."
       }
-    ],
-    "id": "kryptom-nov--crash",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-18",
+    "tags": [],
     "title": "Gig ekonomika 💻",
     "desc": "Nabídka freelance práce na víkend. Přijmeš?",
     "image": null,
@@ -360,11 +362,11 @@
         "coins": 0,
         "feedback": "Odpočinek je taky důležitý. Work-life balance!"
       }
-    ],
-    "id": "gig-ekonomika",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-19",
+    "tags": [],
     "title": "Squid Game: Ekonomická edice 🦑",
     "desc": "Hraješ ekonomickou verzi Squid Game. Vsaď vše nebo odstup.",
     "image": null,
@@ -384,11 +386,11 @@
         "coins": 1,
         "feedback": "Bezpečná volba. +1 za přežití."
       }
-    ],
-    "id": "squid-game--ekonomick--edice",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-20",
+    "tags": [],
     "title": "Elon tweetnul 🐦",
     "desc": "Elon Musk tweetnul o EcoCoinech. Cena letí nahoru... nebo dolů?",
     "image": null,
@@ -408,11 +410,11 @@
         "coins": 0,
         "feedback": "Moudrá volba. Elon tweety jsou nepředvídatelné."
       }
-    ],
-    "id": "elon-tweetnul",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-21",
+    "tags": [],
     "title": "GTA VI cenová válka 🎮",
     "desc": "Nová hra stojí 2500 Kč. Nabídka vs. poptávka v praxi.",
     "image": null,
@@ -427,11 +429,11 @@
         "coins": 1,
         "feedback": "Za 3 měsíce koupíš za polovinu. Trpělivost se vyplatí! +1"
       }
-    ],
-    "id": "gta-vi-cenov--v-lka",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-22",
+    "tags": [],
     "title": "Taylor Swift ekonomika 🎵",
     "desc": "Swiftonomics: Koncert v Brně zvýšil HDP regionu o 2%. Koupíš lístek?",
     "image": null,
@@ -456,11 +458,11 @@
           "lose": -2
         }
       }
-    ],
-    "id": "taylor-swift-ekonomika",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-23",
+    "tags": [],
     "title": "Netflix or chill? 📺",
     "desc": "Sdílení hesel zrušeno. Každý platí sám — konec free-ridingu.",
     "image": null,
@@ -480,11 +482,11 @@
           "lose": -3
         }
       }
-    ],
-    "id": "netflix-or-chill",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-24",
+    "tags": [],
     "title": "Influencer ekonomika 📸",
     "desc": "Tvůj TikTok viral s ekonomickým tipem. Brand deal!",
     "image": null,
@@ -499,11 +501,11 @@
         "coins": 1,
         "feedback": "+1 za respekt a autentičnost."
       }
-    ],
-    "id": "influencer-ekonomika",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-25",
+    "tags": [],
     "title": "AI nahrazuje práci 🤖",
     "desc": "ChatGPT dělá tvou domácí práci. Ale co lidský kapitál?",
     "image": null,
@@ -518,11 +520,11 @@
         "coins": -1,
         "feedback": "-1 teď, ale budeš chytřejší. Investice do sebe!"
       }
-    ],
-    "id": "ai-nahrazuje-pr-ci",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-26",
+    "tags": [],
     "title": "Crypto Bros vs. TradFi 💎",
     "desc": "Diamond hands nebo paper hands?",
     "image": null,
@@ -542,11 +544,11 @@
         "coins": 1,
         "feedback": "Paper hands, ale +1 jistota."
       }
-    ],
-    "id": "crypto-bros-vs--tradfi",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-27",
+    "tags": [],
     "title": "Influencer ekonomika 📸",
     "desc": "Spolužák vydělává víc na Instagramu než ty budeš po škole. Ekonomika pozornosti.",
     "choices": [
@@ -565,11 +567,11 @@
         "coins": 2,
         "feedback": "Stabilní příjem > virální obsah. +2"
       }
-    ],
-    "id": "influencer-ekonomika-1",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-28",
+    "tags": [],
     "title": "Cena elektřiny šokuje ⚡",
     "desc": "Účet za elektřinu na koleji: 3000 Kč. Za měsíc. Za pokoj.",
     "choices": [
@@ -583,11 +585,11 @@
         "coins": -1,
         "feedback": "Sdílení bytu = sdílení nákladů. Efektivní! -1"
       }
-    ],
-    "id": "cena-elekt-iny--okuje",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-29",
+    "tags": [],
     "title": "AI ti píše seminárku 🤖",
     "desc": "ChatGPT nabízí pomoc se seminářovou prací. Co uděláš?",
     "choices": [
@@ -601,11 +603,11 @@
         "coins": 2,
         "feedback": "Chytrá automatizace! Dostal jsi jedničku. +2"
       }
-    ],
-    "id": "ai-ti-p--e-semin-rku",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-30",
+    "tags": [],
     "title": "Brněnská doprava stávkuje 🚋",
     "desc": "Řidiči tramvají chtějí vyšší platy. Celé Brno stojí.",
     "choices": [
@@ -619,11 +621,11 @@
         "coins": 1,
         "feedback": "Alternativní doprava! Ušetříš a posílíš. +1"
       }
-    ],
-    "id": "brn-nsk--doprava-st-vkuje",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-31",
+    "tags": [],
     "title": "Discord server ekonomů 💬",
     "desc": "Založil jsi Discord pro spolužáky z ekonomie. 500 členů!",
     "choices": [
@@ -642,11 +644,11 @@
         "coins": 2,
         "feedback": "Sociální kapitál > finanční kapitál. +2"
       }
-    ],
-    "id": "discord-server-ekonom",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-32",
+    "tags": [],
     "title": "Stipendium nebo brigáda? 🤔",
     "desc": "Můžeš se učit na stipendium nebo jít na brigádu do Alzy.",
     "choices": [
@@ -660,11 +662,11 @@
         "coins": 2,
         "feedback": "Praktické zkušenosti + peníze. +2"
       }
-    ],
-    "id": "stipendium-nebo-brig-da",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-33",
+    "tags": [],
     "title": "NFT od spolužáka 🖼️",
     "desc": "Spolužák ti nabízí koupit NFT jeho kresby za 500 Kč.",
     "choices": [
@@ -683,11 +685,11 @@
         "coins": 0,
         "feedback": "Opatrnost je matka moudrosti."
       }
-    ],
-    "id": "nft-od-spolu--ka",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-34",
+    "tags": [],
     "title": "Startup weekend v Brně 🚀",
     "desc": "JIC pořádá startup weekend. Vstupné 500 Kč.",
     "choices": [
@@ -706,11 +708,11 @@
         "coins": 1,
         "feedback": "Stabilní volba. +1"
       }
-    ],
-    "id": "startup-weekend-v-brn",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-35",
+    "tags": [],
     "title": "Sdílená ekonomika 🏠",
     "desc": "Pronajmeš svůj pokoj na Airbnb když jedeš domů na víkend?",
     "choices": [
@@ -729,11 +731,11 @@
         "coins": 0,
         "feedback": "Klid na duši je taky hodnota."
       }
-    ],
-    "id": "sd-len--ekonomika-1",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-36",
+    "tags": [],
     "title": "Kryptoměny padají 📉",
     "desc": "Bitcoin spadl o 40% přes noc. Tvůj spolubydlící pláče.",
     "choices": [
@@ -752,11 +754,11 @@
         "coins": 1,
         "feedback": "Tradiční finance mají své výhody. +1"
       }
-    ],
-    "id": "kryptom-ny-padaj",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-37",
+    "tags": [],
     "title": "Greenwashing v akci 🌿",
     "desc": "Firma tvrdí, že je eko, ale recykluje jen obaly. Co uděláš?",
     "choices": [
@@ -770,11 +772,11 @@
         "coins": 0,
         "feedback": "Tržní selhání pokračuje."
       }
-    ],
-    "id": "greenwashing-v-akci",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-38",
+    "tags": [],
     "title": "Fiskální balíček vlády 📋",
     "desc": "Vláda snižuje daně o 5%. Co to znamená?",
     "choices": [
@@ -788,11 +790,11 @@
         "coins": 1,
         "feedback": "Správný postřeh! Ale zatím +1 do kapsy."
       }
-    ],
-    "id": "fisk-ln--bal--ek-vl-dy",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-39",
+    "tags": [],
     "title": "Praxe na ČNB 🏛️",
     "desc": "Nabídli ti praxi na České národní bance. Ale musíš obětovat prázdniny.",
     "choices": [
@@ -806,11 +808,11 @@
         "coins": 0,
         "feedback": "Odpočinek je taky důležitý."
       }
-    ],
-    "id": "praxe-na--nb",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-40",
+    "tags": [],
     "title": "Black swan událost 🦢",
     "desc": "Nepředvídatelná krize zasáhla trhy. Nikdo to nečekal.",
     "choices": [
@@ -824,11 +826,11 @@
         "coins": -3,
         "feedback": "Panika = špatné rozhodnutí. -3"
       }
-    ],
-    "id": "black-swan-ud-lost",
-    "tags": []
+    ]
   },
   {
+    "id": "ev-41",
+    "tags": [],
     "title": "Ekonomická debata 🎤",
     "desc": "Na přednášce se rozhoří debata: Keynes vs. Hayek!",
     "choices": [
@@ -852,8 +854,6 @@
           "lose": 0
         }
       }
-    ],
-    "id": "ekonomick--debata",
-    "tags": []
+    ]
   }
 ]

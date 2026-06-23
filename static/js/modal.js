@@ -55,10 +55,16 @@ export async function handleTile(player, tileIndex) {
       player.rank = gameState.players.filter(p => p.finished).length;
       return;
     case 'event':
-    case 'boost':
-    case 'setback':
-    case 'double':
       await showEventModal(player);
+      break;
+    case 'boost':
+      await showBoostModal(player);
+      break;
+    case 'setback':
+      await showSetbackModal(player);
+      break;
+    case 'double':
+      await showDoubleModal(player);
       break;
     case 'quiz':
       await showQuizModal(player);
@@ -115,6 +121,7 @@ function handleEventChoice(player, choice, feedbackId) {
   if (feedback) {
     feedback.textContent = `${msg} ${coins > 0 ? '+' + coins : coins}🪙`;
     feedback.className = `modal-feedback ${coins >= 0 ? 'positive' : 'negative'}`;
+    feedback.classList.add('show');
   }
   playSound(coins >= 0 ? 'coin' : 'loss');
   renderHUD();
@@ -207,7 +214,7 @@ export async function showChanceModal(player) {
       <span class="modal-badge chance">${badge('chance')}</span>
       <div class="modal-title">${ch.title}</div>
       <div class="modal-desc">${ch.desc}</div>
-      <div class="modal-feedback" id="chance-feedback" style="display:block"></div>
+      <div class="modal-feedback show" id="chance-feedback"></div>
     </div>`;
   await showModal(html);
 
@@ -231,7 +238,7 @@ export async function showRestModal(player) {
       <span class="modal-badge rest">${badge('rest')}</span>
       <div class="modal-title">${rest.title}</div>
       <div class="modal-desc">${rest.desc}</div>
-      <div class="modal-feedback positive" style="display:block">+1🪙</div>
+      <div class="modal-feedback positive show">+1🪙</div>
     </div>`;
   await showModal(html);
   player.coins += 1;
@@ -246,7 +253,7 @@ export async function showBoostModal(player) {
       <span class="modal-badge event">Boost</span>
       <div class="modal-title">Turbo pole ⚡</div>
       <div class="modal-desc">Posuneš se o 3 pole dopředu zdarma!</div>
-      <div class="modal-feedback positive" style="display:block">+3 pole</div>
+      <div class="modal-feedback positive show">+3 pole</div>
     </div>`;
   await showModal(html);
   await moveBy(player, 3);
@@ -259,7 +266,7 @@ export async function showSetbackModal(player) {
       <span class="modal-badge event">Setback</span>
       <div class="modal-title">Nárazník 🛑</div>
       <div class="modal-desc">Vracíš se o 3 pole zpátky. Smůla!</div>
-      <div class="modal-feedback negative" style="display:block">-3 pole</div>
+      <div class="modal-feedback negative show">-3 pole</div>
     </div>`;
   await showModal(html);
   await moveBy(player, -3);
@@ -272,7 +279,7 @@ export async function showDoubleModal(player) {
       <span class="modal-badge event">Double</span>
       <div class="modal-title">Dvojnásobek ✖️2️⃣</div>
       <div class="modal-desc">Příští hod bude znásoben dvěma!</div>
-      <div class="modal-feedback positive" style="display:block">Příští hod ×2</div>
+      <div class="modal-feedback positive show">Příští hod ×2</div>
     </div>`;
   await showModal(html);
   player.doubleNext = true;

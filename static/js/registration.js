@@ -3,7 +3,7 @@
    ============================================================ */
 
 import { AVATARS, PLAYER_COLORS } from './game-data.js';
-import { registerPlayer } from './api-client.js';
+import { registerPlayer, startGameSession } from './api-client.js';
 import { showScreen } from './screen-manager.js';
 import { buildBoard } from './board-renderer.js';
 import { startGame } from './game-engine.js';
@@ -31,9 +31,6 @@ export function initRegistration() {
     e.preventDefault();
     await handleStartGame();
   });
-
-  const playBtn = document.getElementById('play-button');
-  if (playBtn) playBtn.addEventListener('click', handleStartGame);
 
   renderPlayerForms();
 }
@@ -103,12 +100,23 @@ async function handleStartGame() {
       doubleNext: false,
       title: null,
       rank: null,
-      visited: new Set([0])
+      visited: new Set([0]),
+      apiId: null,
+      gameId: null,
+      sessionToken: null
     });
   }
   // API registration (best effort)
   for (const p of players) {
-    await registerPlayer(p.name, p.school, p.avatar, p.color, p.coins, p.tile);
+    const reg = await registerPlayer(p.name, p.school);
+    if (reg && reg.player_id) {
+      p.apiId = reg.player_id;
+      const session = await startGameSession(p.apiId);
+      if (session && session.game_id) {
+        p.gameId = session.game_id;
+        p.sessionToken = session.session_token;
+      }
+    }
   }
   buildBoard();
   startGame(players);

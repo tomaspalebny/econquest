@@ -6,17 +6,21 @@ import { tileTypes, AVATARS } from './game-data.js';
 import { showScreen } from './screen-manager.js';
 import { updateTileStates, renderHUD, scrollToPlayer } from './board-renderer.js';
 import { playSound } from './audio.js';
-import { finishGame } from './api-client.js';
+import { finishGame as finishGameApi } from './api-client.js';
 import { rollDice } from './dice.js';
 
 export const gameState = {
   players: [],
   currentPlayer: 0,
   gameOver: false,
-  tiles: tileTypes,
+  tiles: [],
   lastRoll: null,
   messageQueue: []
 };
+
+export function setGameTiles(types) {
+  gameState.tiles = types;
+}
 
 export function startGame(players) {
   gameState.players = players;
@@ -102,7 +106,12 @@ function endGame() {
   gameState.gameOver = true;
   const ranked = [...gameState.players].sort((a, b) => (a.rank || 999) - (b.rank || 999) || b.coins - a.coins);
   showEndScreen(ranked);
-  finishGame(ranked);
+  // Report each player to the backend using their own session.
+  for (const p of ranked) {
+    if (p.gameId && p.sessionToken && p.apiId) {
+      finishGameApi(p.gameId, p.sessionToken, p.apiId, p.coins + p.tile, p.coins, p.visited.size, 0).catch(() => {});
+    }
+  }
   playSound('victory');
   launchConfetti();
 }
@@ -113,13 +122,9 @@ export function showQuickMessage(text) {
   const div = document.createElement('div');
   div.className = 'quick-message';
   div.textContent = text;
-  Object.assign(div.style, {
-    position:'fixed', top:'80px', left:'50%', transform:'translateX(-50%)', zIndex:'200',
-    background:'rgba(0,0,40,0.85)', color:'#fff', padding:'10px 20px', borderRadius:'30px',
-    fontSize:'0.85rem', fontWeight:'600', pointerEvents:'none'
-  });
   document.body.appendChild(div);
-  setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 300); }, 1800);
+  requestAnimationFrame(() => div.classList.add('show'));
+  setTimeout(() => { div.classList.remove('show'); setTimeout(() => div.remove(), 300); }, 1800);
 }
 
 function showEndScreen(ranked) {

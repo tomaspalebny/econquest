@@ -1,5 +1,7 @@
 [
   {
+    "id": "inv-1",
+    "tags": [],
     "title": "Akciový automat 📊",
     "desc": "Vyber si investici!",
     "image": "./images/investor-student.jpg",
@@ -31,11 +33,11 @@
           "lose": -4
         }
       }
-    ],
-    "id": "akciov--automat",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-2",
+    "tags": [],
     "title": "Nemovitostní bublina 🏠",
     "desc": "Kup byt v Brně za 5 coinů. Ceny mohou růst... nebo spadnout.",
     "image": null,
@@ -54,11 +56,11 @@
         "coins": 0,
         "feedback": "Někdy je lepší počkat."
       }
-    ],
-    "id": "nemovitostn--bublina",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-3",
+    "tags": [],
     "title": "Kryptoměny 🪙",
     "desc": "Bitcoin nebo Ethereum? Obojí je volatilní...",
     "image": null,
@@ -86,11 +88,11 @@
         "coins": 0,
         "feedback": "Krypto je divočina. Rozumná volba."
       }
-    ],
-    "id": "kryptom-ny",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-4",
+    "tags": [],
     "title": "Státní dluhopisy 🏛️",
     "desc": "Bezpečná investice do českých státních dluhopisů.",
     "image": null,
@@ -110,11 +112,11 @@
           "lose": -2
         }
       }
-    ],
-    "id": "st-tn--dluhopisy",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-5",
+    "tags": [],
     "title": "Startup angel 👼",
     "desc": "Kamarád má startup. Investuješ 4 coiny?",
     "image": null,
@@ -133,11 +135,11 @@
         "coins": 0,
         "feedback": "80% startupů zkrachuje. Moudrá volba."
       }
-    ],
-    "id": "startup-angel",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-6",
+    "tags": [],
     "title": "Zlato 🥇",
     "desc": "Safe haven investice. Stabilní, ale přijdeš o kolo.",
     "image": null,
@@ -153,11 +155,11 @@
         "coins": 0,
         "feedback": "Zlato ti neuteklo, ale ani nepřineslo."
       }
-    ],
-    "id": "zlato",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-7",
+    "tags": [],
     "title": "GameStop / Meme Stocks 🦍",
     "desc": "Reddit říká nakupovat GME. Apes together strong?",
     "image": null,
@@ -176,11 +178,11 @@
         "coins": 0,
         "feedback": "Rozumná volba. Meme stocks jsou kasino."
       }
-    ],
-    "id": "gamestop---meme-stocks",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-8",
+    "tags": [],
     "title": "NFT Umění 🖼️",
     "desc": "Koupíš pixelový obrázek opice za 3 coiny?",
     "image": null,
@@ -199,11 +201,11 @@
         "coins": 0,
         "feedback": "Většina NFT ztratila 95% hodnoty. Dobrý instinkt."
       }
-    ],
-    "id": "nft-um-n",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-9",
+    "tags": [],
     "title": "Studentský e-shop 🛒",
     "desc": "Spolužák zakládá e-shop s merch. Chceš investovat?",
     "choices": [
@@ -222,11 +224,11 @@
         "coins": 0,
         "feedback": "Opatrnost."
       }
-    ],
-    "id": "studentsk--e-shop",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-10",
+    "tags": [],
     "title": "Akcie Tesly 🚗",
     "desc": "Tesla padá o 15%. Koupit teď, nebo počkat?",
     "choices": [
@@ -245,11 +247,11 @@
         "coins": 1,
         "feedback": "Diverzifikace! +1"
       }
-    ],
-    "id": "akcie-tesly",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-11",
+    "tags": [],
     "title": "Brněnské nemovitosti 🏠",
     "desc": "Byt 2+kk v Brně za 4 miliony. Investice?",
     "choices": [
@@ -268,11 +270,11 @@
         "coins": 0,
         "feedback": "Flexibilita má svou cenu."
       }
-    ],
-    "id": "brn-nsk--nemovitosti",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-12",
+    "tags": [],
     "title": "Dluhopisy ČR 🇨🇿",
     "desc": "Státní dluhopisy nabízí 4% ročně. Nudné ale jisté?",
     "choices": [
@@ -291,11 +293,11 @@
           "lose": -3
         }
       }
-    ],
-    "id": "dluhopisy--r",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-13",
+    "tags": [],
     "title": "Index S&P 500 🌍",
     "desc": "Historicky roste o 10% ročně. Investuješ globálně?",
     "choices": [
@@ -314,11 +316,11 @@
           "lose": -2
         }
       }
-    ],
-    "id": "index-s-p-500",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-14",
+    "tags": [],
     "title": "Crowdfunding projekt 🎯",
     "desc": "Na Hithitu je projekt brněnského startupu. 3 dny do konce!",
     "choices": [
@@ -337,11 +339,11 @@
         "coins": 0,
         "feedback": "Vyčkávání je taky strategie."
       }
-    ],
-    "id": "crowdfunding-projekt",
-    "tags": []
+    ]
   },
   {
+    "id": "inv-15",
+    "tags": [],
     "title": "Forex — euro/koruna 💱",
     "desc": "Euro je za 24.50 Kč. Analytici čekají posílení koruny.",
     "choices": [
@@ -360,8 +362,6 @@
         "coins": 0,
         "feedback": "Forex je kasino v obleku."
       }
-    ],
-    "id": "forex---euro-koruna",
-    "tags": []
+    ]
   }
 ]

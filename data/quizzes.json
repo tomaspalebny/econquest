@@ -1,5 +1,7 @@
 [
   {
+    "id": "qz-1",
+    "tags": [],
     "q": "Co se stane, když vláda vytiskne dvakrát víc peněz?",
     "opts": [
       "Vzroste inflace",
@@ -10,11 +12,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Více peněz v oběhu → vyšší cenová hladina → inflace. Peníze ztrácí hodnotu.",
-    "id": "co-se-stane--kdy--vl-da-vytiskne-dvakr-t",
-    "tags": []
+    "explain": "Více peněz v oběhu → vyšší cenová hladina → inflace. Peníze ztrácí hodnotu."
   },
   {
+    "id": "qz-2",
+    "tags": [],
     "q": "Co je HDP?",
     "opts": [
       "Hrubý domácí produkt",
@@ -25,11 +27,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "HDP = celková hodnota všeho zboží a služeb vyrobených v zemi za rok.",
-    "id": "co-je-hdp",
-    "tags": []
+    "explain": "HDP = celková hodnota všeho zboží a služeb vyrobených v zemi za rok."
   },
   {
+    "id": "qz-3",
+    "tags": [],
     "q": "Co je inflace?",
     "opts": [
       "Růst cenové hladiny",
@@ -40,11 +42,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Inflace = trvalý růst obecné cenové hladiny. Peníze kupují méně.",
-    "id": "co-je-inflace",
-    "tags": []
+    "explain": "Inflace = trvalý růst obecné cenové hladiny. Peníze kupují méně."
   },
   {
+    "id": "qz-4",
+    "tags": [],
     "q": "Kdo je spotřebitel?",
     "opts": [
       "Ten, kdo kupuje zboží",
@@ -55,11 +57,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Spotřebitel = ekonomický subjekt, který nakupuje zboží a služby pro vlastní spotřebu.",
-    "id": "kdo-je-spot-ebitel",
-    "tags": []
+    "explain": "Spotřebitel = ekonomický subjekt, který nakupuje zboží a služby pro vlastní spotřebu."
   },
   {
+    "id": "qz-5",
+    "tags": [],
     "q": "Proč je diamant dražší než voda?",
     "opts": [
       "Mezní užitek",
@@ -70,11 +72,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Paradox hodnoty! Voda má vysoký celkový užitek, ale nízký mezní. Diamant má vysoký mezní užitek.",
-    "id": "pro--je-diamant-dra----ne--voda",
-    "tags": []
+    "explain": "Paradox hodnoty! Voda má vysoký celkový užitek, ale nízký mezní. Diamant má vysoký mezní užitek."
   },
   {
+    "id": "qz-6",
+    "tags": [],
     "q": "Co je morální hazard?",
     "opts": [
       "Pojištění vede k riskantnějšímu chování",
@@ -85,11 +87,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Morální hazard = člověk riskuje víc, protože ví, že důsledky ponese někdo jiný (pojišťovna).",
-    "id": "co-je-mor-ln--hazard",
-    "tags": []
+    "explain": "Morální hazard = člověk riskuje víc, protože ví, že důsledky ponese někdo jiný (pojišťovna)."
   },
   {
+    "id": "qz-7",
+    "tags": [],
     "q": "Kdo napsal Bohatství národů?",
     "opts": [
       "Adam Smith",
@@ -100,11 +102,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Adam Smith vydal 'Bohatství národů' v roce 1776. Je považován za otce moderní ekonomie.",
-    "id": "kdo-napsal-bohatstv--n-rod",
-    "tags": []
+    "explain": "Adam Smith vydal 'Bohatství národů' v roce 1776. Je považován za otce moderní ekonomie."
   },
   {
+    "id": "qz-8",
+    "tags": [],
     "q": "Co je Nashova rovnováha?",
     "opts": [
       "Nikdo nemůže zlepšit pozici změnou strategie",
@@ -115,11 +117,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "V Nashově rovnováze žádný hráč nemůže jednostranně zlepšit svůj výsledek. Klíčový koncept teorie her!",
-    "id": "co-je-nashova-rovnov-ha",
-    "tags": []
+    "explain": "V Nashově rovnováze žádný hráč nemůže jednostranně zlepšit svůj výsledek. Klíčový koncept teorie her!"
   },
   {
+    "id": "qz-9",
+    "tags": [],
     "q": "Co je fiskální politika?",
     "opts": [
       "Vládní příjmy a výdaje",
@@ -130,11 +132,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Fiskální politika = řízení ekonomiky prostřednictvím státního rozpočtu (daně + výdaje).",
-    "id": "co-je-fisk-ln--politika",
-    "tags": []
+    "explain": "Fiskální politika = řízení ekonomiky prostřednictvím státního rozpočtu (daně + výdaje)."
   },
   {
+    "id": "qz-10",
+    "tags": [],
     "q": "Co je monopol?",
     "opts": [
       "Jediný prodejce na trhu",
@@ -145,11 +147,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)",
-    "id": "co-je-monopol",
-    "tags": []
+    "explain": "Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)"
   },
   {
+    "id": "qz-11",
+    "tags": [],
     "q": "Co je Phillipsova křivka?",
     "opts": [
       "Inverzní vztah inflace a nezaměstnanosti",
@@ -160,11 +162,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak.",
-    "id": "co-je-phillipsova-k-ivka",
-    "tags": []
+    "explain": "Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak."
   },
   {
+    "id": "qz-12",
+    "tags": [],
     "q": "Co je likvidní past?",
     "opts": [
       "Monetární politika ztrácí účinnost",
@@ -175,11 +177,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku.",
-    "id": "co-je-likvidn--past",
-    "tags": []
+    "explain": "V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku."
   },
   {
+    "id": "qz-13",
+    "tags": [],
     "q": "Co je komparativní výhoda?",
     "opts": [
       "I méně efektivní země profituje ze specializace",
@@ -190,11 +192,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje.",
-    "id": "co-je-komparativn--v-hoda",
-    "tags": []
+    "explain": "David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje."
   },
   {
+    "id": "qz-14",
+    "tags": [],
     "q": "Co je kvantitativní uvolňování?",
     "opts": [
       "Centrální banka nakupuje aktiva pro zvýšení nabídky peněz",
@@ -205,11 +207,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky.",
-    "id": "co-je-kvantitativn--uvol-ov-n",
-    "tags": []
+    "explain": "QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky."
   },
   {
+    "id": "qz-15",
+    "tags": [],
     "q": "V seriálu Breaking Bad Walt 'vaří'. Co je v ekonomii 'šedá ekonomika'?",
     "opts": [
       "Ekonomická aktivita mimo oficiální statistiky",
@@ -220,11 +222,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Šedá ekonomika zahrnuje veškerou ekonomickou aktivitu, která se neobjevuje v oficiálních statistikách — od nezdaněné práce po barterový obchod.",
-    "id": "v-seri-lu-breaking-bad-walt--va-----co-j",
-    "tags": []
+    "explain": "Šedá ekonomika zahrnuje veškerou ekonomickou aktivitu, která se neobjevuje v oficiálních statistikách — od nezdaněné práce po barterový obchod."
   },
   {
+    "id": "qz-16",
+    "tags": [],
     "q": "V Hunger Games má Kapitol monopol na zdroje. Co je to monopol?",
     "opts": [
       "Jeden prodejce ovládá celý trh",
@@ -235,11 +237,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Monopol = tržní struktura, kdy jediný prodejce ovládá celý trh a může diktovat cenu. Přesně jako Kapitol!",
-    "id": "v-hunger-games-m--kapitol-monopol-na-zdr",
-    "tags": []
+    "explain": "Monopol = tržní struktura, kdy jediný prodejce ovládá celý trh a může diktovat cenu. Přesně jako Kapitol!"
   },
   {
+    "id": "qz-17",
+    "tags": [],
     "q": "Mr. Beast rozdává peníze. Co se stane s inflací, když se lokálně zvýší množství peněz?",
     "opts": [
       "Lokálně se zvýší ceny",
@@ -250,11 +252,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Když se lokálně zvýší množství peněz (třeba Mr. Beast rozdá miliony), obchodníci mohou zvýšit ceny kvůli vyšší poptávce.",
-    "id": "mr--beast-rozd-v--pen-ze--co-se-stane-s",
-    "tags": []
+    "explain": "Když se lokálně zvýší množství peněz (třeba Mr. Beast rozdá miliony), obchodníci mohou zvýšit ceny kvůli vyšší poptávce."
   },
   {
+    "id": "qz-18",
+    "tags": [],
     "q": "Ve Hře o trůny se říká 'A Lannister always pays his debts.' Co je to v ekonomii?",
     "opts": [
       "Kreditní historie a reputace na trhu",
@@ -265,11 +267,11 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Splácení dluhů buduje kreditní historii a reputaci. Lannisterové měli skvělý rating — dokud jim nedošlo zlato!",
-    "id": "ve-h-e-o-tr-ny-se---k---a-lannister-alwa",
-    "tags": []
+    "explain": "Splácení dluhů buduje kreditní historii a reputaci. Lannisterové měli skvělý rating — dokud jim nedošlo zlato!"
   },
   {
+    "id": "qz-19",
+    "tags": [],
     "q": "Co je to 'neviditelná ruka trhu'?",
     "opts": [
       "Regulace státu",
@@ -280,11 +282,11 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Adam Smith popsal, jak vlastní zájem jednotlivců vede k prospěchu celé společnosti.",
-    "id": "co-je-to--neviditeln--ruka-trhu",
-    "tags": []
+    "explain": "Adam Smith popsal, jak vlastní zájem jednotlivců vede k prospěchu celé společnosti."
   },
   {
+    "id": "qz-20",
+    "tags": [],
     "q": "Kolik obyvatel má Brno?",
     "opts": [
       "180 000",
@@ -295,11 +297,11 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR.",
-    "id": "kolik-obyvatel-m--brno",
-    "tags": []
+    "explain": "Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR."
   },
   {
+    "id": "qz-21",
+    "tags": [],
     "q": "Co je to HDP?",
     "opts": [
       "Hrubý domácí produkt",
@@ -310,11 +312,11 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi.",
-    "id": "co-je-to-hdp",
-    "tags": []
+    "explain": "HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi."
   },
   {
+    "id": "qz-22",
+    "tags": [],
     "q": "Který ekonom dostal Nobelovu cenu za teorii her?",
     "opts": [
       "Paul Krugman",
@@ -325,11 +327,11 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "John Nash dostal Nobelovu cenu v roce 1994. Znáš ho z filmu A Beautiful Mind!",
-    "id": "kter--ekonom-dostal-nobelovu-cenu-za-teo",
-    "tags": []
+    "explain": "John Nash dostal Nobelovu cenu v roce 1994. Znáš ho z filmu A Beautiful Mind!"
   },
   {
+    "id": "qz-23",
+    "tags": [],
     "q": "Co je stagflace?",
     "opts": [
       "Rychlý růst ekonomiky",
@@ -340,11 +342,11 @@
     "correct": 1,
     "diff": 3,
     "reward": 4,
-    "explain": "Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů.",
-    "id": "co-je-stagflace",
-    "tags": []
+    "explain": "Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů."
   },
   {
+    "id": "qz-24",
+    "tags": [],
     "q": "Kolik procent DPH je základní sazba v ČR?",
     "opts": [
       "15%",
@@ -355,11 +357,11 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Základní sazba DPH v České republice je 21%.",
-    "id": "kolik-procent-dph-je-z-kladn--sazba-v--r",
-    "tags": []
+    "explain": "Základní sazba DPH v České republice je 21%."
   },
   {
+    "id": "qz-25",
+    "tags": [],
     "q": "Ve filmu Vlk z Wall Street hraje hlavní roli:",
     "opts": [
       "Brad Pitt",
@@ -370,11 +372,11 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře.",
-    "id": "ve-filmu-vlk-z-wall-street-hraje-hlavn",
-    "tags": []
+    "explain": "Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře."
   },
   {
+    "id": "qz-26",
+    "tags": [],
     "q": "Co je to arbitráž?",
     "opts": [
       "Typ soudního sporu",
@@ -385,11 +387,11 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "Arbitráž je strategie, kdy kupuješ levně na jednom trhu a prodáváš dráž na jiném.",
-    "id": "co-je-to-arbitr",
-    "tags": []
+    "explain": "Arbitráž je strategie, kdy kupuješ levně na jednom trhu a prodáváš dráž na jiném."
   },
   {
+    "id": "qz-27",
+    "tags": [],
     "q": "Která měna se v ČR používá?",
     "opts": [
       "Euro",
@@ -400,11 +402,11 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Česká koruna (CZK) je oficiální měnou ČR. Do eurozóny jsme zatím nevstoupili.",
-    "id": "kter--m-na-se-v--r-pou--v",
-    "tags": []
+    "explain": "Česká koruna (CZK) je oficiální měnou ČR. Do eurozóny jsme zatím nevstoupili."
   },
   {
+    "id": "qz-28",
+    "tags": [],
     "q": "Co je Phillipsova křivka?",
     "opts": [
       "Vztah inflace a nezaměstnanosti",
@@ -415,11 +417,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností.",
-    "id": "co-je-phillipsova-k-ivka-1",
-    "tags": []
+    "explain": "Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností."
   },
   {
+    "id": "qz-29",
+    "tags": [],
     "q": "Kdo se zasloužil o založení Masarykovy univerzity?",
     "opts": [
       "Edvard Beneš",
@@ -430,11 +432,11 @@
     "correct": 3,
     "diff": 2,
     "reward": 3,
-    "explain": "Karel Engliš, významný ekonom a politik, se zasloužil o založení MU v roce 1919.",
-    "id": "kdo-se-zaslou-il-o-zalo-en--masarykovy-u",
-    "tags": []
+    "explain": "Karel Engliš, významný ekonom a politik, se zasloužil o založení MU v roce 1919."
   },
   {
+    "id": "qz-30",
+    "tags": [],
     "q": "Jak se jmenuje ekonomická fakulta Masarykovy univerzity?",
     "opts": [
       "ESF MUNI",
@@ -445,11 +447,11 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Správně! ECON MUNI — Ekonomicko-správní fakulta Masarykovy univerzity v Brně.",
-    "id": "jak-se-jmenuje-ekonomick--fakulta-masary",
-    "tags": []
+    "explain": "Správně! ECON MUNI — Ekonomicko-správní fakulta Masarykovy univerzity v Brně."
   },
   {
+    "id": "qz-31",
+    "tags": [],
     "q": "Ve hře Monopoly, kolik dostaneš za průchod přes START?",
     "opts": [
       "100",
@@ -460,11 +462,11 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "V klasickém Monopoly dostáváš 200 za průchod přes START.",
-    "id": "ve-h-e-monopoly--kolik-dostane--za-pr-ch",
-    "tags": []
+    "explain": "V klasickém Monopoly dostáváš 200 za průchod přes START."
   },
   {
+    "id": "qz-32",
+    "tags": [],
     "q": "Co je to kvantitativní uvolňování (QE)?",
     "opts": [
       "Tisk peněz centrální bankou",
@@ -475,11 +477,11 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky.",
-    "id": "co-je-to-kvantitativn--uvol-ov-n---qe",
-    "tags": []
+    "explain": "QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky."
   },
   {
+    "id": "qz-33",
+    "tags": [],
     "q": "Který pivovar sídlí u Mendlova náměstí?",
     "opts": [
       "Pilsner Urquell",
@@ -490,11 +492,11 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Pivovar Starobrno sídlí přímo u Mendlova náměstí v Brně a vaří pivo od roku 1325!",
-    "id": "kter--pivovar-s-dl--u-mendlova-n-m-st",
-    "tags": []
+    "explain": "Pivovar Starobrno sídlí přímo u Mendlova náměstí v Brně a vaří pivo od roku 1325!"
   },
   {
+    "id": "qz-34",
+    "tags": [],
     "q": "Co je to morální hazard?",
     "opts": [
       "Podvod na pojišťovnu",
@@ -505,11 +507,11 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný.",
-    "id": "co-je-to-mor-ln--hazard",
-    "tags": []
+    "explain": "Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný."
   },
   {
+    "id": "qz-35",
+    "tags": [],
     "q": "Jaký je symbol české koruny?",
     "opts": [
       "Kč",
@@ -520,8 +522,6 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Symbol české koruny je Kč, mezinárodní kód je CZK.",
-    "id": "jak--je-symbol--esk--koruny",
-    "tags": []
+    "explain": "Symbol české koruny je Kč, mezinárodní kód je CZK."
   }
 ]
