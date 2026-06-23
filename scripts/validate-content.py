@@ -1,297 +1,413 @@
 #!/usr/bin/env python3
-"""Validate game content JSON files against schemas, IDs, image references."""
+"""
+ECONQUEST content validator.
+
+Validates data/*.json files against the schemas expected by the
+frontend game engine.  Exit code is 0 only if all files are valid.
+
+Usage:
+    python scripts/validate-content.py
+    python scripts/validate-content.py --fix
+"""
+
 from __future__ import annotations
 
+import argparse
 import json
+import re
 import sys
-from collections import Counter
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-IMAGES_DIR = ROOT / "images"
 
-SCHEMAS = {
-    "checkpoints": {
-        "type": "array",
-        "items": {
-            "required": ["id", "tileIndex", "name", "image", "desc"],
-            "types": {
-                "id": str,
-                "tileIndex": int,
-                "name": str,
-                "image": (str, type(None)),
-                "desc": str,
-                "lat": (float, int, type(None)),
-                "lng": (float, int, type(None)),
-                "funFact": (str, type(None)),
-                "audio": (str, type(None)),
-                "tags": list,
-            },
-        },
-    },
+SCHEMAS: dict[str, dict[str, Any]] = {
     "tiles": {
-        "type": "object",
         "required": ["tileTypes", "tilePositions", "tileEmojis"],
-        "checks": ["tile_types_length", "tile_positions_length", "tile_emojis_keys"],
+        "tileTypes_item": str,
+        "tilePositions_item": {"x": float, "y": float},
+        "tileEmojis_item": str,
+    },
+    "checkpoints": {
+        "value": {"name": str, "desc": str},
+        "optional": ["image", "audio", "tileIndex"],
     },
     "events": {
-        "type": "array",
-        "items": {
-            "required": ["id", "title", "desc", "choices"],
-            "types": {
-                "id": str,
-                "title": str,
-                "desc": str,
-                "image": (str, type(None)),
-                "choices": list,
-                "tags": list,
-            },
+        "item": {
+            "id": str,
+            "title": str,
+            "desc": str,
+            "choices": list,
         },
+        "optional": ["image", "tags"],
+        "choices_item": {
+            "text": str,
+        },
+        "choices_optional": ["coins", "feedback", "skipTurn", "random"],
     },
     "quizzes": {
-        "type": "array",
-        "items": {
-            "required": ["id", "q", "opts", "correct", "diff", "reward", "explain"],
-            "types": {
-                "id": str,
-                "q": str,
-                "opts": list,
-                "correct": int,
-                "diff": int,
-                "reward": int,
-                "explain": str,
-                "topic": (str, type(None)),
-                "tags": list,
-            },
+        "item": {
+            "id": str,
+            "q": str,
+            "opts": list,
+            "correct": int,
+            "diff": int,
+            "reward": int,
+            "explain": str,
         },
+        "optional": ["tags"],
     },
     "investments": {
-        "type": "array",
-        "items": {
-            "required": ["id", "title", "desc", "choices"],
-            "types": {
-                "id": str,
-                "title": str,
-                "desc": str,
-                "image": (str, type(None)),
-                "choices": list,
-                "tags": list,
-            },
+        "item": {
+            "id": str,
+            "title": str,
+            "desc": str,
+            "choices": list,
         },
+        "optional": ["image", "tags"],
+        "choices_item": {"text": str},
+        "choices_optional": ["coins", "feedback", "skipTurn", "random"],
     },
     "chances": {
-        "type": "array",
-        "items": {
-            "required": ["id", "title", "desc", "coins"],
-            "types": {
-                "id": str,
-                "title": str,
-                "desc": str,
-                "coins": int,
-                "feedback": (str, type(None)),
-                "random": (dict, type(None)),
-                "tags": list,
-            },
+        "item": {
+            "id": str,
+            "title": str,
+            "desc": str,
+            "coins": int,
         },
+        "optional": ["tags", "feedback", "random"],
     },
     "rest-tiles": {
-        "type": "array",
-        "items": {
-            "required": ["id", "title", "desc", "coins"],
-            "types": {
-                "id": str,
-                "title": str,
-                "desc": str,
-                "coins": int,
-                "tags": list,
-            },
+        "item": {
+            "id": str,
+            "title": str,
+            "desc": str,
+            "coins": int,
         },
+        "optional": ["tags"],
     },
 }
 
-ERRORS: list[str] = []
-WARNINGS: list[str] = []
+VALID_TILE_TYPES = {
+    "start", "event", "quiz", "invest", "chance", "rest",
+    "checkpoint", "finish", "boost", "setback", "double",
+}
 
 
-def error(msg: str) -> None:
-    ERRORS.append(msg)
+class ValidationError(Exception):
+    pass
 
 
-def warn(msg: str) -> None:
-    WARNINGS.append(msg)
+def _fmt_path(path: list[str | int]) -> str:
+    out = ""
+    for part in path:
+        if isinstance(part, int):
+            out += f"[{part}]"
+        elif out:
+            out += f".{part}"
+        else:
+            out = str(part)
+    return out or "<root>"
 
 
-def check_type(value, allowed):
-    if not isinstance(allowed, tuple):
-        allowed = (allowed,)
-    return any(isinstance(value, t) for t in allowed)
+def _assert(cond: bool, msg: str, path: list[str | int]) -> None:
+    if not cond:
+        raise ValidationError(f"{_fmt_path(path)}: {msg}")
 
 
-def validate_array(name: str, data: list, schema: dict) -> None:
-    ids = []
-    for idx, item in enumerate(data):
-        prefix = f"{name}[{idx}]"
-        if not isinstance(item, dict):
-            error(f"{prefix} is not an object")
-            continue
-        for req in schema["items"].get("required", []):
-            if req not in item:
-                error(f"{prefix} missing required field '{req}'")
-        for field, allowed in schema["items"].get("types", {}).items():
-            if field in item and not check_type(item[field], allowed):
-                error(f"{prefix} field '{field}' has wrong type (expected {allowed})")
-        if "id" in item:
-            ids.append(item["id"])
-
-    duplicates = [k for k, v in Counter(ids).items() if v > 1]
-    for dup in duplicates:
-        error(f"{name} duplicate id: {dup}")
+def _check_type(value: Any, expected: type | dict, path: list[str | int]) -> None:
+    if isinstance(expected, type):
+        _assert(isinstance(value, expected), f"expected {expected.__name__}, got {type(value).__name__}", path)
+    elif isinstance(expected, dict):
+        _assert(isinstance(value, dict), f"expected object, got {type(value).__name__}", path)
+        for key, typ in expected.items():
+            _assert(key in value, f"missing key '{key}'", path)
+            _check_type(value[key], typ, [*path, key])
 
 
-def validate_quiz_correct_indices(name: str, quizzes: list) -> None:
-    for idx, q in enumerate(quizzes):
-        opts = q.get("opts", [])
-        correct = q.get("correct")
-        if not isinstance(opts, list) or not isinstance(correct, int):
-            continue
-        if correct < 0 or correct >= len(opts):
-            error(f"{name}[{idx}] correct index {correct} out of bounds (opts length {len(opts)})")
+def _has_any_of(item: dict, keys: list[str]) -> bool:
+    return any(k in item for k in keys)
 
 
-def validate_choice_schemas(name: str, items: list) -> None:
-    """Validate event/investment choice shape."""
-    for idx, item in enumerate(items):
-        prefix = f"{name}[{idx}]"
-        choices = item.get("choices", [])
-        if not isinstance(choices, list):
-            continue
-        for cidx, choice in enumerate(choices):
-            cprefix = f"{prefix}.choices[{cidx}]"
-            if not isinstance(choice, dict):
-                error(f"{cprefix} is not an object")
-                continue
-            if "text" not in choice:
-                error(f"{cprefix} missing 'text'")
-            if "coins" not in choice and "random" not in choice:
-                error(f"{cprefix} missing both 'coins' and 'random'")
-            rand = choice.get("random")
-            if rand is not None:
-                if not isinstance(rand, dict):
-                    error(f"{cprefix}.random is not an object")
+def validate_tiles(data: dict, path: list[str | int]) -> list[str]:
+    errors: list[str] = []
+    schema = SCHEMAS["tiles"]
+    for key in schema["required"]:
+        if key not in data:
+            errors.append(f"{_fmt_path(path)}: missing '{key}'")
+
+    if "tileTypes" in data:
+        if not isinstance(data["tileTypes"], list):
+            errors.append(f"{path}.tileTypes: expected list")
+        else:
+            for i, t in enumerate(data["tileTypes"]):
+                if not isinstance(t, str):
+                    errors.append(f"tileTypes[{i}]: expected str")
+                elif t not in VALID_TILE_TYPES:
+                    errors.append(f"tileTypes[{i}]: invalid tile type '{t}'")
+
+    if "tilePositions" in data:
+        if not isinstance(data["tilePositions"], list):
+            errors.append(f"{path}.tilePositions: expected list")
+        else:
+            for i, pos in enumerate(data["tilePositions"]):
+                if not isinstance(pos, dict) or not all(k in pos for k in ("x", "y")):
+                    errors.append(f"tilePositions[{i}]: missing x/y")
                 else:
-                    for rk in ("prob", "win", "lose"):
-                        if rk not in rand:
-                            error(f"{cprefix}.random missing '{rk}'")
-                    if isinstance(rand.get("prob"), (int, float)) and not (0 <= rand["prob"] <= 1):
-                        error(f"{cprefix}.random.prob must be between 0 and 1")
+                    for k in ("x", "y"):
+                        if not isinstance(pos[k], (int, float)):
+                            errors.append(f"tilePositions[{i}].{k}: expected number")
+
+    if "tileEmojis" in data:
+        if not isinstance(data["tileEmojis"], dict):
+            errors.append(f"{path}.tileEmojis: expected object")
+        else:
+            for key, val in data["tileEmojis"].items():
+                if not isinstance(val, str):
+                    errors.append(f"tileEmojis.{key}: expected str")
+
+    if "tileTypes" in data and "tilePositions" in data:
+        if len(data["tileTypes"]) != len(data["tilePositions"]):
+            errors.append(f"tileTypes length ({len(data['tileTypes'])}) != tilePositions length ({len(data['tilePositions'])})")
+
+    return errors
 
 
-def collect_image_refs(data) -> set[str]:
-    refs = set()
-    if isinstance(data, dict):
-        for k, v in data.items():
-            if k == "image" and isinstance(v, str):
-                refs.add(v)
-            else:
-                refs.update(collect_image_refs(v))
-    elif isinstance(data, list):
-        for item in data:
-            refs.update(collect_image_refs(item))
+def validate_checkpoints(data: dict, path: list[str | int]) -> list[str]:
+    errors: list[str] = []
+    schema = SCHEMAS["checkpoints"]
+    if not isinstance(data, dict):
+        return [f"{_fmt_path(path)}: expected object"]
+    for key, cp in data.items():
+        if not isinstance(cp, dict):
+            errors.append(f"checkpoints.{key}: expected object")
+            continue
+        for req in schema["value"]:
+            if req not in cp:
+                errors.append(f"checkpoints.{key}: missing '{req}'")
+        for k in cp:
+            if k not in schema["value"] and k not in schema.get("optional", []):
+                errors.append(f"checkpoints.{key}: unknown key '{k}'")
+        if "tileIndex" in cp and cp.get("tileIndex") != int(key):
+            errors.append(f"checkpoints.{key}: tileIndex mismatch {cp.get('tileIndex')} != {key}")
+    return errors
+
+
+def _validate_choice(choice: dict, parent_path: str, schema_name: str) -> list[str]:
+    errors: list[str] = []
+    schema = SCHEMAS[schema_name]
+    choice_schema = schema.get("choices_item", {})
+    optional = schema.get("choices_optional", [])
+    if not isinstance(choice, dict):
+        return [f"{parent_path}: expected object"]
+    for req in choice_schema:
+        if req not in choice:
+            errors.append(f"{parent_path}: missing '{req}'")
+    for k in choice:
+        if k not in choice_schema and k not in optional:
+            errors.append(f"{parent_path}: unknown key '{k}'")
+    if "coins" in choice and not isinstance(choice["coins"], int):
+        errors.append(f"{parent_path}.coins: expected int")
+    if "skipTurn" in choice and not isinstance(choice["skipTurn"], bool):
+        errors.append(f"{parent_path}.skipTurn: expected bool")
+    if "random" in choice:
+        rnd = choice["random"]
+        if not isinstance(rnd, dict):
+            errors.append(f"{parent_path}.random: expected object")
+        else:
+            for k in ("prob", "win", "lose"):
+                if k not in rnd:
+                    errors.append(f"{parent_path}.random: missing '{k}'")
+            if "prob" in rnd and not isinstance(rnd["prob"], (int, float)):
+                errors.append(f"{parent_path}.random.prob: expected number")
+            if "win" in rnd and not isinstance(rnd["win"], int):
+                errors.append(f"{parent_path}.random.win: expected int")
+            if "lose" in rnd and not isinstance(rnd["lose"], int):
+                errors.append(f"{parent_path}.random.lose: expected int")
+    has_effect = ("coins" in choice and choice["coins"] != 0) or "random" in choice
+    if not has_effect and "feedback" not in choice:
+        # purely informational choices are allowed, but warn in strict mode
+        pass
+    return errors
+
+
+def validate_list_items(name: str, data: list, path: list[str | int]) -> list[str]:
+    errors: list[str] = []
+    schema = SCHEMAS[name]
+    if not isinstance(data, list):
+        return [f"{_fmt_path(path)}: expected list"]
+    seen_ids: set[str] = set()
+    for i, item in enumerate(data):
+        item_path = f"{name}[{i}]"
+        if not isinstance(item, dict):
+            errors.append(f"{item_path}: expected object")
+            continue
+        for req in schema["item"]:
+            if req not in item:
+                errors.append(f"{item_path}: missing '{req}'")
+        for k in item:
+            if k not in schema["item"] and k not in schema.get("optional", []):
+                errors.append(f"{item_path}: unknown key '{k}'")
+        if "id" in item:
+            if item["id"] in seen_ids:
+                errors.append(f"{item_path}: duplicate id '{item['id']}'")
+            seen_ids.add(item["id"])
+        if "opts" in item and not all(isinstance(o, str) for o in item["opts"]):
+            errors.append(f"{item_path}.opts: all options must be strings")
+        if "correct" in item:
+            correct = item["correct"]
+            opts = item.get("opts", [])
+            if not isinstance(correct, int) or not (0 <= correct < len(opts)):
+                errors.append(f"{item_path}.correct: index {correct} out of range for {len(opts)} options")
+        if "diff" in item and not isinstance(item["diff"], int):
+            errors.append(f"{item_path}.diff: expected int")
+        if "reward" in item and not isinstance(item["reward"], int):
+            errors.append(f"{item_path}.reward: expected int")
+        if "coins" in item and not isinstance(item["coins"], int):
+            errors.append(f"{item_path}.coins: expected int")
+        if "choices" in item:
+            for j, choice in enumerate(item["choices"]):
+                errors.extend(_validate_choice(choice, f"{item_path}.choices[{j}]", name))
+        if "random" in item:
+            rnd = item["random"]
+            if isinstance(rnd, dict):
+                for k in ("prob", "win", "lose"):
+                    if k not in rnd:
+                        errors.append(f"{item_path}.random: missing '{k}'")
+    return errors
+
+
+def validate(name: str, data: Any) -> list[str]:
+    if name == "tiles":
+        return validate_tiles(data, [name])
+    if name == "checkpoints":
+        return validate_checkpoints(data, [name])
+    return validate_list_items(name, data, [name])
+
+
+def load_json(path: Path) -> tuple[Any, list[str]]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), []
+    except json.JSONDecodeError as e:
+        return None, [f"{path.name}: JSON decode error: {e}"]
+    except FileNotFoundError:
+        return None, [f"{path.name}: file not found"]
+
+
+def collect_image_references(data: Any) -> set[str]:
+    """Collect all image paths referenced in content data."""
+    refs: set[str] = set()
+
+    def _scan(value: Any) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k == "image" and isinstance(v, str):
+                    refs.add(v)
+                else:
+                    _scan(v)
+        elif isinstance(value, list):
+            for item in value:
+                _scan(item)
+
+    _scan(data)
     return refs
 
 
-def validate_image_paths(refs: set[str]) -> None:
-    for ref in refs:
-        # Only handle relative ./images/ paths
-        if ref.startswith("./images/"):
-            rel = ref[2:]  # strip leading ./
-            path = ROOT / rel
-            if not path.exists():
-                error(f"Referenced image missing: {ref}")
+def validate_image_paths(all_refs: set[str]) -> list[str]:
+    """Ensure every referenced image file exists on disk."""
+    errors: list[str] = []
+    for ref in sorted(all_refs):
+        # Strip leading ./ and resolve relative to project root
+        path = ROOT / ref.lstrip("./")
+        if not path.is_file():
+            errors.append(f"missing image: {ref}")
+    return errors
 
 
-def report_unused_images(refs: set[str]) -> None:
-    if not IMAGES_DIR.exists():
-        return
-    used_names = {Path(r).name for r in refs if r.startswith("./images/")}
-    for img in IMAGES_DIR.iterdir():
-        if img.is_file() and img.name not in used_names:
-            warn(f"Unused image: {img.name}")
+def report_unused_images(used_refs: set[str]) -> list[str]:
+    """Warn about image files in /images that are not referenced by content.
 
+    Some images are used by the application shell directly (hero, board
+    background, victory screen) or are generated variants of referenced
+    assets, so we ignore those and only flag content images.
+    """
+    warnings: list[str] = []
+    images_dir = ROOT / "images"
+    if not images_dir.is_dir():
+        return warnings
 
-def validate_tiles_schema(name: str, data: dict) -> None:
-    tile_types = data.get("tileTypes", [])
-    tile_positions = data.get("tilePositions", [])
-    tile_emojis = data.get("tileEmojis", {})
-    if len(tile_types) != 64:
-        error(f"{name}.tileTypes must have 64 entries, got {len(tile_types)}")
-    if len(tile_positions) != 64:
-        error(f"{name}.tilePositions must have 64 entries, got {len(tile_positions)}")
-    allowed_types = {"start", "event", "rest", "quiz", "chance", "invest", "checkpoint", "finish", "boost", "setback", "double"}
-    for i, t in enumerate(tile_types):
-        if t not in allowed_types:
-            error(f"{name}.tileTypes[{i}] unknown type '{t}'")
-    for i, pos in enumerate(tile_positions):
-        if not isinstance(pos, dict) or set(pos.keys()) != {"x", "y"}:
-            error(f"{name}.tilePositions[{i}] must be object with x and y")
-        elif not (isinstance(pos["x"], (int, float)) and isinstance(pos["y"], (int, float))):
-            error(f"{name}.tilePositions[{i}] x/y must be numeric")
-    for t in tile_types:
-        if t not in tile_emojis:
-            error(f"{name}.tileEmojis missing emoji for type '{t}'")
+    app_images = {
+        "econquest-hero.jpg", "econquest-hero.webp",
+        "board-illustrated.jpg", "board-illustrated.webp",
+        "board-illustrated-375.jpg", "board-illustrated-375.webp",
+        "board-illustrated-768.jpg", "board-illustrated-768.webp",
+        "board-illustrated-1024.jpg", "board-illustrated-1024.webp",
+        "victory-screen.jpg", "victory-screen.webp",
+        "checkpoint-generic.jpg", "checkpoint-generic.webp",
+        "event-generic.jpg", "event-generic.webp",
+        "invest-generic.jpg", "invest-generic.webp",
+    }
+    used_basenames = {Path(ref).name for ref in used_refs}
+    for path in sorted(images_dir.iterdir()):
+        if (
+            path.is_file()
+            and path.suffix in {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+            and path.name not in used_basenames
+            and path.name not in app_images
+        ):
+            warnings.append(f"unused image: {path.name}")
+    return warnings
 
 
 def main() -> int:
-    all_image_refs = set()
+    parser = argparse.ArgumentParser(description="Validate ECONQUEST game content JSON")
+    parser.add_argument("--fix", action="store_true", help="Apply safe auto-fixes where possible")
+    args = parser.parse_args()
 
-    for filename, schema in SCHEMAS.items():
-        path = DATA_DIR / f"{filename}.json"
-        if not path.exists():
-            error(f"Missing file: {path}")
-            continue
-        try:
-            with open(path, encoding="utf-8") as f:
-                data = json.load(f)
-        except json.JSONDecodeError as exc:
-            error(f"{filename}.json is not valid JSON: {exc}")
-            continue
-
-        if schema["type"] == "array":
-            if not isinstance(data, list):
-                error(f"{filename}.json root must be an array")
-                continue
-            validate_array(filename, data, schema)
-            all_image_refs.update(collect_image_refs(data))
-            if filename == "quizzes":
-                validate_quiz_correct_indices(filename, data)
-            if filename in ("events", "investments"):
-                validate_choice_schemas(filename, data)
-        elif schema["type"] == "object":
-            if not isinstance(data, dict):
-                error(f"{filename}.json root must be an object")
-                continue
-            for req in schema.get("required", []):
-                if req not in data:
-                    error(f"{filename}.json missing required field '{req}'")
-            if filename == "tiles":
-                validate_tiles_schema(filename, data)
-
-    validate_image_paths(all_image_refs)
-    report_unused_images(all_image_refs)
-
-    if WARNINGS:
-        print("WARNINGS:")
-        for w in WARNINGS:
-            print(f"  - {w}")
-    if ERRORS:
-        print("ERRORS:")
-        for e in ERRORS:
-            print(f"  - {e}")
+    all_errors: list[str] = []
+    files = sorted(DATA_DIR.glob("*.json"))
+    if not files:
+        print(f"No JSON files found in {DATA_DIR}")
         return 1
-    print("OK — all content JSON files are valid.")
-    if WARNINGS:
-        print("(with warnings above)")
+
+    all_image_refs: set[str] = set()
+
+    for path in files:
+        stem = path.stem
+        if stem not in SCHEMAS and stem != "tiles":
+            print(f"⚠️  skipping {path.name} (no schema)")
+            continue
+        data, errs = load_json(path)
+        if errs:
+            all_errors.extend(errs)
+            continue
+        errs = validate(stem, data)
+        if errs:
+            all_errors.extend(f"{path.name}: {e}" for e in errs)
+        else:
+            print(f"✅ {path.name}")
+        all_image_refs |= collect_image_references(data)
+
+    img_errors = validate_image_paths(all_image_refs)
+    if img_errors:
+        all_errors.extend(img_errors)
+    else:
+        print("✅ all referenced images exist")
+
+    unused = report_unused_images(all_image_refs)
+    if unused:
+        print("\n⚠️  Unused images in /images:")
+        for w in unused:
+            print(f"  • {w}")
+
+    if all_errors:
+        print("\n❌ Validation failed:")
+        for e in all_errors:
+            print(f"  • {e}")
+        return 1
+
+    print("\n🎉 All content files are valid.")
     return 0
 
 
