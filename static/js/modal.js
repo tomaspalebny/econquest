@@ -14,7 +14,7 @@ let usedQuizzes = new Set();
 let usedInvestments = new Set();
 let usedChances = new Set();
 let usedRest = new Set();
-let currentResolve = null;
+let modalResolve = null;
 
 function getUnused(array, usedSet) {
   if (usedSet.size >= array.length) usedSet.clear();
@@ -24,23 +24,20 @@ function getUnused(array, usedSet) {
   return array[idx];
 }
 
+/** Display modal content and return a promise that resolves when closeModal() is called. */
 function showModal(contentHtml) {
   const overlay = document.getElementById('modal-overlay');
   const card = document.getElementById('modal-card');
   if (!overlay || !card) return Promise.resolve();
   card.innerHTML = contentHtml;
   overlay.classList.add('show');
-  // Resolve after the current microtask so callers can depend on the DOM
-  return new Promise(resolve => {
-    currentResolve = resolve;
-    setTimeout(() => {}, 0);
-  });
+  return new Promise(resolve => { modalResolve = resolve; });
 }
 
 export function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   if (overlay) overlay.classList.remove('show');
-  if (currentResolve) { currentResolve(); currentResolve = null; }
+  if (modalResolve) { modalResolve(); modalResolve = null; }
 }
 
 export async function handleTile(player, tileIndex) {
@@ -100,12 +97,13 @@ export async function showEventModal(player) {
       <div class="modal-choices" id="event-choices">${ev.choices.map((c, i) => `<button class="btn-choice" data-idx="${i}">${c.text}</button>`).join('')}</div>
       <div class="modal-feedback" id="event-feedback"></div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   const container = document.getElementById('event-choices');
   if (!container) return;
   container.querySelectorAll('.btn-choice').forEach((btn, i) => {
     btn.addEventListener('click', () => handleEventChoice(player, ev.choices[i], 'event-feedback'));
   });
+  await done;
 }
 
 function handleEventChoice(player, choice, feedbackId) {
@@ -141,12 +139,13 @@ export async function showQuizModal(player) {
       <div class="quiz-options" id="quiz-options">${quiz.opts.map((opt, i) => `<button class="btn-choice" data-idx="${i}">${opt}</button>`).join('')}</div>
       <div class="modal-feedback" id="quiz-feedback"></div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   const container = document.getElementById('quiz-options');
   if (!container) return;
   container.querySelectorAll('.btn-choice').forEach((btn, i) => {
     btn.addEventListener('click', () => handleQuizAnswer(player, quiz, i));
   });
+  await done;
 }
 
 function handleQuizAnswer(player, quiz, selected) {
@@ -180,13 +179,14 @@ export async function showInvestModal(player) {
       <div class="modal-choices" id="invest-choices">${inv.choices.map((c, i) => `<button class="btn-choice" data-idx="${i}">${c.text}</button>`).join('')}</div>
       <div class="modal-feedback" id="invest-feedback"></div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
 
   const container = document.getElementById('invest-choices');
   if (!container) return;
   container.querySelectorAll('.btn-choice').forEach((btn, i) => {
     btn.addEventListener('click', () => handleInvestChoice(player, inv.choices[i]));
   });
+  await done;
 }
 
 function handleInvestChoice(player, choice) {
@@ -216,7 +216,7 @@ export async function showChanceModal(player) {
       <div class="modal-desc">${ch.desc}</div>
       <div class="modal-feedback show" id="chance-feedback"></div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
 
   let coins = ch.coins || 0;
   if (ch.random) {
@@ -229,6 +229,7 @@ export async function showChanceModal(player) {
   playSound(coins >= 0 ? 'coin' : 'loss');
   renderHUD();
   setTimeout(closeModal, 1500);
+  await done;
 }
 
 export async function showRestModal(player) {
@@ -240,11 +241,12 @@ export async function showRestModal(player) {
       <div class="modal-desc">${rest.desc}</div>
       <div class="modal-feedback positive show">+1🪙</div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   player.coins += 1;
   playSound('coin');
   renderHUD();
   setTimeout(closeModal, 1500);
+  await done;
 }
 
 export async function showBoostModal(player) {
@@ -255,9 +257,10 @@ export async function showBoostModal(player) {
       <div class="modal-desc">Posuneš se o 3 pole dopředu zdarma!</div>
       <div class="modal-feedback positive show">+3 pole</div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   await moveBy(player, 3);
   setTimeout(closeModal, 800);
+  await done;
 }
 
 export async function showSetbackModal(player) {
@@ -268,9 +271,10 @@ export async function showSetbackModal(player) {
       <div class="modal-desc">Vracíš se o 3 pole zpátky. Smůla!</div>
       <div class="modal-feedback negative show">-3 pole</div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   await moveBy(player, -3);
   setTimeout(closeModal, 800);
+  await done;
 }
 
 export async function showDoubleModal(player) {
@@ -281,9 +285,10 @@ export async function showDoubleModal(player) {
       <div class="modal-desc">Příští hod bude znásoben dvěma!</div>
       <div class="modal-feedback positive show">Příští hod ×2</div>
     </div>`;
-  await showModal(html);
+  const done = showModal(html);
   player.doubleNext = true;
   setTimeout(closeModal, 1200);
+  await done;
 }
 
 async function moveBy(player, steps) {
