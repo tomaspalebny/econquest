@@ -45,3 +45,11 @@
 - service-worker.js pro PWA
 - Reálné mobilní testování
 - Push na GitHub remote
+
+## Session Log (2026-12-19, GitHub deployment)
+- v4.2 uncommitted práci (3 režimy, obchod, buffy, kvízy) zasantrováno jako 17f7b58
+- Force-push na existující repo tomaspalebny/econquest (přepsalo dubnovou verzi; obsah zůstal v historii jako 57cb548)
+- Repo přepnuto na public, zapnut GitHub Pages (legacy, branch main, path /)
+- LIVE: https://tomaspalebny.github.io/econquest/ — ověřeno browserem: landing → registrace → gameboard, 128 tile elementů, story intro modal OK
+- Omezení: leaderboard na Pages nefunguje (static host, bez FastAPI); hra má offline fallback
+- Pozn.: handleStartGame vyžaduje jméno I školu (select) — ne bug, validační hláška

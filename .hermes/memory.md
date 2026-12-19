@@ -35,8 +35,12 @@ REVIEW.md               — code review výsledky (T6)
 - Narativní hlášky pro každý tile typ, pass-phone, streak, low-coins
 - static/js/story.js — engine module (showStoryIntro, checkChapter, showStoryFinale, getTileMessage, getPassPhoneMessage)
 
-## Current Status (2026-06-23)
-Kanban board `econquest-refactor` — 6/6 done.
+## Current Status (2026-12-19)
+- v4.2 zasantrovana (17f7b58): 3 herni rezymy (maturant/student/zamestnanec), vybava (obchod), buffy, rozsirene kvizy, pomocky 50/50 + jina otazka, streak bonus
+- Pushnuto na GitHub: https://github.com/tomaspalebny/econquest (public, force-push pres stare dubnove repo)
+- GitHub Pages LIVE: https://tomaspalebny.github.io/econquest/ — ověřeno v prohlížeči (landing → registrace → gameboard, story intro modal)
+- Leaderboard na Pages NEFUNGUJE (static hosting, žádný FastAPI) — hra používá offline fallback (localStorage); api.py zůstává v repu pro lokální běh (uvicorn, port 8088)
+- Testy: 13 passed, validate-content OK
 - T1 ✓ Refaktoring index.html do modulů
 - T2 ✓ Extrakce obsahu do JSON
 - T3 ✓ Backend zabezpečení (session tokeny, rate limiting, score verification)
@@ -62,7 +66,7 @@ HEAD: b371bd4
 - [ ] Doplnit service-worker.js pro PWA offline
 - [ ] Testování na reálných mobilních zařízeních
 - [ ] Nové mapy (Praha, Ostrava) — backlog
-- [ ] Push na GitHub remote (zatím no remote)
+- [x] Push na GitHub remote (2026-12-19: tomaspalebny/econquest, public + Pages)
 
 ---
 Full session history in `.hermes/session_log.md`.
