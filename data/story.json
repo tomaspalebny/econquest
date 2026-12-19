@@ -1,143 +1,140 @@
 {
-  "_comment": "EDITOVATELNÝ PŘÍBĚH — měň volně texty, kapitoly, hlášky. Struktura je volná, frontend ji jen čte a zobrazuje.",
-
-  "title": "Fantom inflační příšery",
-  "subtitle": "Případ brněnských ekonomických detektivů",
-
-  "synopsis": "Brno čelí záhadné vlně ekonomické nestability. Ceny skáčou, obchody mizí, studenti neví, kam dřív skočit. Ty a tvůj tým jste začínající ekonomičtí vyšetřovatelé, kteří dostali případ: vypátrat Fantoma inflační příšery — neviditelnou sílu, která destabilizuje město. Cesta vás provede od nádraží přes historické centrum až na ECON MUNI, kde na vás čeká finální odhalení.",
-
+  "title": "Fantom brněnské inflace",
+  "subtitle": "Jak přežít cestu z Hlaváku na ECON MUNI a nezbankrotovat",
+  "synopsis": "V Brně se dějí divné věci: káva na Svoboďáku stojí jako oběd, šalina č. 1 je plná už na Hlaváku a někdo záhadný šroubuje ceny smaženého sýra v menze. Tvým úkolem je projít městem až na Lipovou 41a, rozmnožit své EcoCoiny a zjistit, jestli za tím stojí neviditelná ruka trhu — nebo jen klasická ekonomie v praxi.",
   "intro": {
-    "narrator": "Zpráva z ústředny ECON MUNI",
-    "text": "Vítej, detektive. Jméno máš, případ máš. Někdo nebo něco destabilizuje brněnskou ekonomii. Inflace roste, obchody se zavírají, studenti nemůžou dojít na oběd pod 80 korun. Tvoje mise: projdi město od nádraží po fakultu, sbírej stopy, řeš ekonomické hádanky a odhal, kdo — nebo co — za tím stojí. Každý checkpoint je místo, kde se děje něco podezřelého. Hodně štěstí. A počítej s EcoCoiny — tady jde o peníze víc, než si myslíš."
+    "narrator": "Hlášení z ústředny ECON MUNI",
+    "text": "Vítej v Brně! V kapse máš 10 EcoCoinů, v ruce telefon a před sebou 63 políček z Hlaváku až na Ekonomicko-správní fakultu MUNI. Po cestě tě čekají ekonomické hádanky, investice, brněnské nástrahy i checkpointy, kde zjistíš, jak to na ECON MUNI doopravdy chodí. Nezapomeň: v batůžku si můžeš před hodem koupit Šalinu Express nebo Protiinflační štít!"
   },
-
   "chapters": [
     {
       "id": "ch1",
-      "name": "Začátek případu",
-      "checkpoint_range": [0, 2],
-      "tiles_hint": "Řeka Svratka, Hlavní nádraží, Katedrála Petrov",
-      "narrative": "Detektivové vystupují z vlaku na hlavním nádraží. Něco je tu špatně — ceny jízdenek vzrostly o 15 % přes noc. První stopa: drobný lístek ležící u řeky Svratky s nápisem Poptávka říká vše. Kdo to nechal? Cestou na Petrov si všimnete, že pouliční prodavači mají cenu vyšší, než by měli. Někdo jim diktuje marže.",
-      "clue": "Lístek u Svratky: Nabídka je klam. Skutečná moc je v poptávce. — podepsáno ❓"
+      "name": "Kapitola 1: Přestup na Hlaváku",
+      "checkpoint_range": [
+        0,
+        12
+      ],
+      "tiles_hint": "Šalina • Hlavní nádraží • Petrov",
+      "narrative": "Vystupuješ před brněnským Hlavákem. První ekonomická lekce přichází okamžitě: proč stojí káva do kelímku na peróně stejně jako dvě jízdenky na šalinu? Protože časová tíseň dělá poptávku neelastickou.",
+      "clue": "Stopa #1: Kdo zná svou ochotu platit, nenechá se nachytat na první stánek u podchodu."
     },
     {
       "id": "ch2",
-      "name": "Tržní tlak",
-      "checkpoint_range": [3, 5],
-      "tiles_hint": "Náměstí Svobody, Moravské náměstí, Žerotínovo náměstí",
-      "narrative": "Na Svobodáku potkáváte starého knihkupce, který si stěžuje: Najednou všichni chtějí e-booky! Moje fyzické knihy nikdo nechce. Je to klasický případ posunu poptávky. Na Moraváku zase restauratér nadává na dodavatele, který mu zdvojnásobil ceny mouky — a on musí zvednout ceny knedlíků. Na Žerotínovém náměstí čeká informátor s kontaktem na Centrálu.",
-      "clue": "Informátor šeptá: Jestli chceš vědět, kdo hraje s cenami, běž na trh. Zelný trh. Tam se všecko odhalí."
+      "name": "Kapitola 2: Kolem orloje na Moravák",
+      "checkpoint_range": [
+        13,
+        27
+      ],
+      "tiles_hint": "Náměstí Svobody • Moravák • Žerotínovo náměstí",
+      "narrative": "Na Svoboďáku se všichni dívají na černý orloj — nikdo neví, kolik je hodin, ale všichni doufají, že vypadne kulička. Klasická hra s nejistým výnosem! O kousek dál na Moraváku už hlídá jezdec Jošt, kterému za parkování koně nikdo účtenku nevystavil.",
+      "clue": "Stopa #2: Vzácnost vytváří hodnotu. I kdyby šlo jen o jednu skleněnku v jedenáct dopoledne."
     },
     {
       "id": "ch3",
-      "name": "Skrytá ruka",
-      "checkpoint_range": [6, 8],
-      "tiles_hint": "Šilingrovo náměstí, Zelný trh, Mendlovo náměstí",
-      "narrative": "Na Šilingrově náměstí narazíte na studentský protest proti rostoucím cenám kolejí. Na Zelném trhu — tradičním srdci brněnského obchodu — objevíte, že ceny zeleniny kolísají podle nepochopitelného vzorce. Někdo uměle reguluje nabídku. U Mendlovo náměstí, u Starobrna, vám místní sládek prozradí, že ceny chmele někdo manipuluje přes burzovní futures. Stopa vede výš — směrem k velkým hráčům.",
-      "clue": "Sládek ukáže účtenku: Tohle není trh. Tohle je centrální plánování v přestrojení."
+      "name": "Kapitola 3: Neviditelná ruka Zelňáku",
+      "checkpoint_range": [
+        28,
+        43
+      ],
+      "tiles_hint": "Šilingrák • Zelný trh • Mendlovo náměstí",
+      "narrative": "Na Zelném trhu funguje nabídka a poptávka už stovky let — bez tabulek v Excelu, zato s přesným citem pro sezónní šoky. U Starobrna na Mendláku pak zjišťuješ, proč se místním říká, že mají nejlepší komparativní výhodu v republice.",
+      "clue": "Stopa #3: Na trhu nevyhrává ten nejhlasitější, ale ten, kdo umí číst ceny a riziko."
     },
     {
       "id": "ch4",
-      "name": "Cesta k fakultě",
-      "checkpoint_range": [9, 11],
-      "tiles_hint": "Výstaviště BVV, Menza Vinařská, ECON MUNI",
-      "narrative": "Kolem Výstaviště BVV vidíte billboard: Kup teď, plať později! — reklamní kampaň na spotřebitelské úvěry se skrytým úrokem 47 %. Varování před finanční pastí. Na Vinařské, v menze, studenti diskutují, proč jim stipendium nestačí ani na oběd. Ekonomická realita mladých je drsná. A pak — ECON MUNI. Finální checkpoint. Tady se všechno schází.",
-      "clue": "Nápis na dveřích fakulty: Největší econovázy nejsou v učebnicích. Jsou venku. Právě jsi jednu vyřešil."
+      "name": "Kapitola 4: Cílová rovinka v Pisárkách",
+      "checkpoint_range": [
+        44,
+        63
+      ],
+      "tiles_hint": "Výstaviště BVV • Koleje Vinařská • ECON MUNI",
+      "narrative": "Kolem Výstaviště a menzy na Vinařské už cítíš atmosféru kampusu. Studenti řeší věčné dilema: svíčková nebo řízek? Káva v automatu nebo v knihovně? A pak se před tebou otevře budova na Lipové 41a — ECON MUNI.",
+      "clue": "Stopa #4: Neviditelná ruka trhu nebyla příšera. Byla to jen kombinace pobídek, informací a dobrých rozhodnutí."
     }
   ],
-
   "finale": {
-    "narrator": "Rektor ECON MUNI",
-    "reveal_text": "Takže jste to vypátrali. Fantom inflační příšery? Nebyla to příšera. Byla to kombinace — umělá monopolní praxe, asymetrické informace, morální hazard a pár lidí, co zneužili situace. Dobrá práce, detektivové. Teď víte, co vědí ekonomové: trhy nejsou magie, jsou to systémy. A systémy se dají pochopit — nebo zneužít. Vítejte na ECON MUNI.",
-    "ending_good": "Odhalili jste Fantoma a zachránili brněnskou ekonomiku. Rektor vám uděluje čestný titul Magister Detektive Economiae.",
-    "ending_neutral": "Případ byl těžký, ale zvládli jste ho. Některé stopy unikly, ale hlavní viník je odhalen. Ekonomika se stabilizuje.",
-    "ending_bad": "Fantom unikl — ale naučili jste se spoustu o tom, jak ekonomika funguje. Příště to dáte. ECON MUNI na vás bude čekat."
+    "narrator": "Děkanát ECON MUNI",
+    "reveal_text": "Gratulujeme, dorazil jsi na Lipovou 41a! Cestou jsi zjistil, že ekonomie není jen o nudných grafech — je to návod, jak chápat ceny, investice, motivace lidí i brněnskou MHD.",
+    "ending_good": "Skvělý výkon! Tvé ekonomické instinkty by na ECON MUNI udělaly dojem už v prváku.",
+    "ending_neutral": "Solidní cesta! Pár výluk a inflačních šoků tě potrápilo, ale do cíle jsi dorazil se ctí.",
+    "ending_bad": "Byla to divoká jízda — ale přesně od toho je vysoká škola, aby se člověk tyhle věci naučil!"
   },
-
   "tile_messages": {
-    "_comment": "Náhodné narativní hlášky, které se objevují při přistání na různých typech políček. Editovatelné. Frontend si náhodně vybírá jednu.",
     "quiz": [
-      "Detektiv, tvoje ekonomické znalosti jsou testovány. Odpověz správně a získáš stopu.",
-      "Rozhovor se svědkem — potřebuje odpověď na ekonomickou otázku.",
-      "Analýza poptávkové křivky odhalila hádanku. Dokážeš ji rozluštit?",
-      "Starý profesor ti pokládá otázku. Správná odpověď znamená EcoCoiny a novou stopu.",
-      "Ekonomický rébus na zdi. Co znamená?"
+      "Čas prověřit ekonomický instinkt!",
+      "Otázka za všechny EcoCoiny (nebo aspoň pár).",
+      "Pozor, tahle hádanka má vtip i pointu.",
+      "Rychlý test z praxe — žádná suchá teorie."
     ],
     "event": [
-      "Něco se děje! Ekonomický šok zasáhl toto místo.",
-      "Neočekávaná událost — trh reaguje na zprávu.",
-      "Prudká změna na trhu! Jak zareaguješ?",
-      "Mimořádná situace v místní ekonomice. Tvoje rozhodnutí má následky.",
-      "Svědek přináší překvapivou informaci. Co s ní?"
+      "Brno nikdy nespí — další situace ze života!",
+      "Malý ekonomický šok na trase.",
+      "Teď se ukáže, jak reaguješ pod tlakem."
     ],
     "invest": [
-      "Investiční příležitost! Máš EcoCoiny — necháš je pracovat?",
-      "Místní podnikatel nabízí investici. Riziko vs. výnos?",
-      "Burzovní tip od informátora. Věříš mu?",
-      "Šance nakoupit komoditu výhodně. Ale pozor — trendy se mění.",
-      "Stavební pozemek v centru. Investuješ, nebo čekáš?"
+      "Peníze pod polštářem požírá inflace. Investuješ?",
+      "Riziko vs. výnos — klasická volba.",
+      "Příležitost klepe na dveře. Otevřeš?"
     ],
     "chance": [
-      "Náhoda! Našel jsi EcoCoin na zemi.",
-      "Online slevový kód ti přistál v mobilu.",
-      "Dávný dluh ti byl splacen.",
-      "Našel jsi studentský slevový kupón.",
-      "Kamarád ti dluží peníze — a právě je má."
+      "Náhoda rozdala karty!",
+      "Život v Brně přináší překvapení.",
+      "Štěstí nebo revizor? Uvidíme!"
     ],
     "rest": [
-      "Chvíle odpočinku. Rozhlížíš se po městě a přemýšlíš o případu.",
-      "Kávová pauza. I detektivové musí doplnit energii.",
-      "Posadil ses na lavičku. Co tě napadlo?",
-      "Výloha plná ekonomických novin. Čteš z nich.",
-      "Krátký rozhovor s kolemjdoucím. Brno žije svým rytmem."
+      "Chvíle vydechnout a dát si kafe.",
+      "Pauza prospěje tobě i rozpočtu (+1 🪙).",
+      "Brno má svoje tempo — užij si ho."
     ],
     "boost": [
-      "Správná investice se vrátila! EcoCoiny přibývají.",
-      "Našel jsi výhodnou cestu. Bonus!",
-      "Tvoje analýza trhu byla přesná. Odměna čeká.",
-      "Dobré rozhodnutí se vyplatilo. Ekonomický bonus!"
+      "Zelená vlna! Šalina letí kupředu!",
+      "Skvělý přestup, získáváš náskok."
     ],
     "setback": [
-      "Trh zasáhla zpráva o inflaci. Ztráta EcoCoinů.",
-      "Kurzová ztráta. Tvoje portfolio kleslo.",
-      "Spotřebitelský index klesl. Ceny rostou, peněz ubývá.",
-      "Dopravní špička zpomalila tvou cestu — a tvé finance."
+      "Výluka! Brněnské silnice si vzaly daň.",
+      "Menší zdržení na trase."
     ],
     "double": [
-      "Double chance! Hazard nebo strategie?",
-      "Vše nebo nic? Ekonomický risk lover!",
-      "Vysoká sázka, vysoká odměna. Doubling down!"
+      "Pákový efekt! Příští hod bude ×2!",
+      "Dvojnásobná rychlost na cestě k cíli!"
     ],
     "checkpoint": [
-      "Checkpoint dosažen! Nová stopa v případu.",
-      "Důležité místo na mapě. Co tu najdeš?",
-      "Klíčová lokalita — tady se odehrála část příběhu.",
-      "Zastav se a prozkoumej. Tady je něco podezřelého."
+      "Další brněnská zastávka dobyta (+1 🪙)!",
+      "Checkpoint splněn — mrkni na tip z ECON MUNI."
     ]
   },
-
   "pass_phone_messages": [
-    "Předej telefon dalšímu detektivovi.",
-    "Na tahu je další člen týmu. Předej zařízení.",
-    "Detektiv @NAME@ přebírá vyšetřování.",
-    "Tým pokračuje — @NAME@ je na řadě."
+    "Předej telefon — na tahu je @NAME@!",
+    "Další zastávku bere @NAME@.",
+    "Šalina staví, nastupuje @NAME@!",
+    "Tým pokračuje — @NAME@ hází kostkou."
   ],
-
   "streak_messages": {
-    "_comment": "Zobrazuje se při sérii správných odpovědí. Klíč = počet správných v řadě.",
-    "2": "Série! Tvoje ekonomické myšlení nabírá tempa.",
-    "3": "Three in a row! Začínáš vidět souvislosti.",
-    "4": "Nezastavitelný! Ekonomický detektiv v akci.",
-    "5": "Pět správných! Fantom se začíná bát.",
-    "6": "Legendární série! Rektor by byl pyšný."
+    "2": "2× v řadě! Rozjíždíš se!",
+    "3": "🔥 3× správně! Získáváš +2 🪙 Streak bonus!",
+    "4": "4× v řadě! Tebe inflace nedostane.",
+    "5": "5× správně! Takhle se píšou přijímačky!",
+    "6": "🔥 6× v řadě! Další +2 🪙 bonus a respekt fakulty!"
   },
-
   "low_coins_warning": {
     "threshold": 3,
     "messages": [
-      "Pozor! Tvá detektivní rozpočet je téměř vyčerpán.",
-      "Málo EcoCoinů. Potřebuješ pár správných odpovědí.",
-      "Finanční tíseň! Ekonomická krize i pro detektiva."
+      "Pozor, v peněžence už cinkají poslední EcoCoiny!",
+      "Rozpočet na hraně — zkus trefit kvíz nebo pauzu."
     ]
+  },
+  "title_employee": "Den na ECON MUNI",
+  "subtitle_employee": "RIV, INET, porada katedry a káva na Lipové",
+  "synopsis_employee": "Od ranní šaliny přes grantové uzávěrky, tiskárnu bez papíru a Vánoční Dobroden až do kanceláře na Lipové 41a.",
+  "intro_employee": {
+    "narrator": "Hlášení z děkanátu ECON MUNI",
+    "text": "Dobré ráno! V kapse máš 10 EcoCoinů, v kalendáři tři porady a v INETu rozdělaný cestovní příkaz. Dostaň se přes Brno až na Lipovou 41a, zvládni granty, publikace i kvízy z historie naší fakulty a nenech si zkazit den zaseknutou tiskárnou!"
+  },
+  "finale_employee": {
+    "narrator": "Děkanát ECON MUNI",
+    "reveal_text": "Pracovní den na Lipové 41a je úspěšně za tebou! Výkazy odevzdány, studenti nadšení a káva v kuchyňce stále teplá.",
+    "ending_good": "Skvělý výkon! Máš nárok na titul Hrdina katedry (a jednu kávu bez fronty).",
+    "ending_neutral": "Solidní směna! Pár záseků v systému bylo, ale fakulta stojí dál na pevných základech.",
+    "ending_bad": "Náročný den — ale zítra je taky den a naštěstí máme HR Award a skvělé kolegy!"
   }
 }

@@ -3,7 +3,7 @@
    ============================================================ */
 
 import { loadGameData, tileTypes } from './game-data.js';
-import { showScreen } from './screen-manager.js';
+import { showScreen, goBack } from './screen-manager.js';
 import { setupAudioInit } from './audio.js';
 import { initRegistration } from './registration.js';
 import { initLeaderboard } from './leaderboard.js';
@@ -27,7 +27,7 @@ async function init() {
   document.getElementById('btn-start')?.addEventListener('click', () => showScreen('registration'));
   document.getElementById('btn-leaderboard')?.addEventListener('click', () => showScreen('leaderboard'));
   document.getElementById('btn-howtoplay')?.addEventListener('click', () => showScreen('howtoplay'));
-  document.getElementById('btn-htp-back')?.addEventListener('click', () => showScreen('landing'));
+  document.getElementById('btn-htp-back')?.addEventListener('click', () => goBack('landing'));
 
   showScreen('landing');
 }

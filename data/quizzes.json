@@ -12,7 +12,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Více peněz v oběhu → vyšší cenová hladina → inflace. Peníze ztrácí hodnotu."
+    "explain": "Více peněz v oběhu → vyšší cenová hladina → inflace. Peníze ztrácí hodnotu.",
+    "mode": "both"
   },
   {
     "id": "qz-2",
@@ -27,7 +28,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "HDP = celková hodnota všeho zboží a služeb vyrobených v zemi za rok."
+    "explain": "HDP = celková hodnota všeho zboží a služeb vyrobených v zemi za rok.",
+    "mode": "both"
   },
   {
     "id": "qz-3",
@@ -42,7 +44,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Inflace = trvalý růst obecné cenové hladiny. Peníze kupují méně."
+    "explain": "Inflace = trvalý růst obecné cenové hladiny. Peníze kupují méně.",
+    "mode": "both"
   },
   {
     "id": "qz-4",
@@ -57,7 +60,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Spotřebitel = ekonomický subjekt, který nakupuje zboží a služby pro vlastní spotřebu."
+    "explain": "Spotřebitel = ekonomický subjekt, který nakupuje zboží a služby pro vlastní spotřebu.",
+    "mode": "both"
   },
   {
     "id": "qz-5",
@@ -72,7 +76,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Paradox hodnoty! Voda má vysoký celkový užitek, ale nízký mezní. Diamant má vysoký mezní užitek."
+    "explain": "Paradox hodnoty! Voda má vysoký celkový užitek, ale nízký mezní. Diamant má vysoký mezní užitek.",
+    "mode": "maturant"
   },
   {
     "id": "qz-6",
@@ -87,7 +92,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Morální hazard = člověk riskuje víc, protože ví, že důsledky ponese někdo jiný (pojišťovna)."
+    "explain": "Morální hazard = člověk riskuje víc, protože ví, že důsledky ponese někdo jiný (pojišťovna).",
+    "mode": "maturant"
   },
   {
     "id": "qz-7",
@@ -102,7 +108,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Adam Smith vydal 'Bohatství národů' v roce 1776. Je považován za otce moderní ekonomie."
+    "explain": "Adam Smith vydal 'Bohatství národů' v roce 1776. Je považován za otce moderní ekonomie.",
+    "mode": "maturant"
   },
   {
     "id": "qz-8",
@@ -117,7 +124,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "V Nashově rovnováze žádný hráč nemůže jednostranně zlepšit svůj výsledek. Klíčový koncept teorie her!"
+    "explain": "V Nashově rovnováze žádný hráč nemůže jednostranně zlepšit svůj výsledek. Klíčový koncept teorie her!",
+    "mode": "maturant"
   },
   {
     "id": "qz-9",
@@ -132,7 +140,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Fiskální politika = řízení ekonomiky prostřednictvím státního rozpočtu (daně + výdaje)."
+    "explain": "Fiskální politika = řízení ekonomiky prostřednictvím státního rozpočtu (daně + výdaje).",
+    "mode": "maturant"
   },
   {
     "id": "qz-10",
@@ -147,7 +156,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)"
+    "explain": "Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)",
+    "mode": "maturant"
   },
   {
     "id": "qz-11",
@@ -162,7 +172,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak."
+    "explain": "Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak.",
+    "mode": "student"
   },
   {
     "id": "qz-12",
@@ -177,7 +188,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku."
+    "explain": "V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku.",
+    "mode": "student"
   },
   {
     "id": "qz-13",
@@ -192,7 +204,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje."
+    "explain": "David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje.",
+    "mode": "student"
   },
   {
     "id": "qz-14",
@@ -207,7 +220,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky."
+    "explain": "QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky.",
+    "mode": "student"
   },
   {
     "id": "qz-15",
@@ -222,7 +236,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Šedá ekonomika zahrnuje veškerou ekonomickou aktivitu, která se neobjevuje v oficiálních statistikách — od nezdaněné práce po barterový obchod."
+    "explain": "Šedá ekonomika zahrnuje veškerou ekonomickou aktivitu, která se neobjevuje v oficiálních statistikách — od nezdaněné práce po barterový obchod.",
+    "mode": "maturant"
   },
   {
     "id": "qz-16",
@@ -237,7 +252,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Monopol = tržní struktura, kdy jediný prodejce ovládá celý trh a může diktovat cenu. Přesně jako Kapitol!"
+    "explain": "Monopol = tržní struktura, kdy jediný prodejce ovládá celý trh a může diktovat cenu. Přesně jako Kapitol!",
+    "mode": "both"
   },
   {
     "id": "qz-17",
@@ -252,7 +268,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Když se lokálně zvýší množství peněz (třeba Mr. Beast rozdá miliony), obchodníci mohou zvýšit ceny kvůli vyšší poptávce."
+    "explain": "Když se lokálně zvýší množství peněz (třeba Mr. Beast rozdá miliony), obchodníci mohou zvýšit ceny kvůli vyšší poptávce.",
+    "mode": "maturant"
   },
   {
     "id": "qz-18",
@@ -267,7 +284,8 @@
     "correct": 0,
     "diff": 2,
     "reward": 3,
-    "explain": "Splácení dluhů buduje kreditní historii a reputaci. Lannisterové měli skvělý rating — dokud jim nedošlo zlato!"
+    "explain": "Splácení dluhů buduje kreditní historii a reputaci. Lannisterové měli skvělý rating — dokud jim nedošlo zlato!",
+    "mode": "maturant"
   },
   {
     "id": "qz-19",
@@ -282,7 +300,8 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Adam Smith popsal, jak vlastní zájem jednotlivců vede k prospěchu celé společnosti."
+    "explain": "Adam Smith popsal, jak vlastní zájem jednotlivců vede k prospěchu celé společnosti.",
+    "mode": "both"
   },
   {
     "id": "qz-20",
@@ -297,7 +316,8 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR."
+    "explain": "Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR.",
+    "mode": "both"
   },
   {
     "id": "qz-21",
@@ -312,7 +332,8 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi."
+    "explain": "HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi.",
+    "mode": "both"
   },
   {
     "id": "qz-22",
@@ -327,7 +348,8 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "John Nash dostal Nobelovu cenu v roce 1994. Znáš ho z filmu A Beautiful Mind!"
+    "explain": "John Nash dostal Nobelovu cenu v roce 1994. Znáš ho z filmu A Beautiful Mind!",
+    "mode": "maturant"
   },
   {
     "id": "qz-23",
@@ -342,7 +364,8 @@
     "correct": 1,
     "diff": 3,
     "reward": 4,
-    "explain": "Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů."
+    "explain": "Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů.",
+    "mode": "student"
   },
   {
     "id": "qz-24",
@@ -357,7 +380,8 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Základní sazba DPH v České republice je 21%."
+    "explain": "Základní sazba DPH v České republice je 21%.",
+    "mode": "both"
   },
   {
     "id": "qz-25",
@@ -372,7 +396,8 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře."
+    "explain": "Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře.",
+    "mode": "both"
   },
   {
     "id": "qz-26",
@@ -387,7 +412,8 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "Arbitráž je strategie, kdy kupuješ levně na jednom trhu a prodáváš dráž na jiném."
+    "explain": "Arbitráž je strategie, kdy kupuješ levně na jednom trhu a prodáváš dráž na jiném.",
+    "mode": "maturant"
   },
   {
     "id": "qz-27",
@@ -402,7 +428,8 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Česká koruna (CZK) je oficiální měnou ČR. Do eurozóny jsme zatím nevstoupili."
+    "explain": "Česká koruna (CZK) je oficiální měnou ČR. Do eurozóny jsme zatím nevstoupili.",
+    "mode": "both"
   },
   {
     "id": "qz-28",
@@ -417,7 +444,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností."
+    "explain": "Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností.",
+    "mode": "student"
   },
   {
     "id": "qz-29",
@@ -432,7 +460,8 @@
     "correct": 3,
     "diff": 2,
     "reward": 3,
-    "explain": "Karel Engliš, významný ekonom a politik, se zasloužil o založení MU v roce 1919."
+    "explain": "Karel Engliš, významný ekonom a politik, se zasloužil o založení MU v roce 1919.",
+    "mode": "maturant"
   },
   {
     "id": "qz-30",
@@ -447,7 +476,8 @@
     "correct": 1,
     "diff": 1,
     "reward": 2,
-    "explain": "Správně! ECON MUNI — Ekonomicko-správní fakulta Masarykovy univerzity v Brně."
+    "explain": "Správně! ECON MUNI — Ekonomicko-správní fakulta Masarykovy univerzity v Brně.",
+    "mode": "both"
   },
   {
     "id": "qz-31",
@@ -462,7 +492,8 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "V klasickém Monopoly dostáváš 200 za průchod přes START."
+    "explain": "V klasickém Monopoly dostáváš 200 za průchod přes START.",
+    "mode": "both"
   },
   {
     "id": "qz-32",
@@ -477,7 +508,8 @@
     "correct": 0,
     "diff": 3,
     "reward": 4,
-    "explain": "QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky."
+    "explain": "QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky.",
+    "mode": "student"
   },
   {
     "id": "qz-33",
@@ -492,7 +524,8 @@
     "correct": 2,
     "diff": 1,
     "reward": 2,
-    "explain": "Pivovar Starobrno sídlí přímo u Mendlova náměstí v Brně a vaří pivo od roku 1325!"
+    "explain": "Pivovar Starobrno sídlí přímo u Mendlova náměstí v Brně a vaří pivo od roku 1325!",
+    "mode": "both"
   },
   {
     "id": "qz-34",
@@ -507,7 +540,8 @@
     "correct": 1,
     "diff": 2,
     "reward": 3,
-    "explain": "Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný."
+    "explain": "Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný.",
+    "mode": "maturant"
   },
   {
     "id": "qz-35",
@@ -522,6 +556,404 @@
     "correct": 0,
     "diff": 1,
     "reward": 2,
-    "explain": "Symbol české koruny je Kč, mezinárodní kód je CZK."
+    "explain": "Symbol české koruny je Kč, mezinárodní kód je CZK.",
+    "mode": "both"
+  },
+  {
+    "id": "qz-new-1",
+    "mode": "maturant",
+    "tags": [
+      "nabor",
+      "brno"
+    ],
+    "q": "Kde sídlí ECON MUNI, kam právě míříš?",
+    "opts": [
+      "Na Lipové 41a v Pisárkách",
+      "Přímo v brněnském orloji",
+      "Na hlavním nádraží u 3. nástupiště",
+      "V podzemí Zelného trhu"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Ekonomicko-správní fakulta MUNI sídlí v zelených Pisárkách na Lipové 41a — kousek od BVV i kolejí Vinařská!"
+  },
+  {
+    "id": "qz-new-2",
+    "mode": "maturant",
+    "tags": [
+      "nabor"
+    ],
+    "q": "Co potřebuješ k přijímačkám na většinu programů ECON MUNI?",
+    "opts": [
+      "TSP MUNI nebo SCIO OSP",
+      "Uběhnout půlmaraton kolem Špilberku",
+      "Znát nazpaměť celý zákoník práce",
+      "Vlastnit aspoň jednu akcii ČEZu"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Stačí Test studijních předpokladů (TSP) nebo SCIO OSP — testuje se logika a myšlení, ne biflování."
+  },
+  {
+    "id": "qz-new-3",
+    "mode": "maturant",
+    "tags": [
+      "finance"
+    ],
+    "q": "Koupíš si lístek na šalinu v appce za 20 Kč místo papírového za 25 Kč. Co právě využíváš?",
+    "opts": [
+      "Cenovou diferenciaci a chytré náklady",
+      "Hyperinflaci",
+      "Tisknutí peněz",
+      "Monopolní rentu"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Digitální kanál je pro dopravce levnější — část úspory přenáší na tebe. A ušetřená pětikoruna se počítá!"
+  },
+  {
+    "id": "qz-new-4",
+    "mode": "maturant",
+    "tags": [
+      "finance"
+    ],
+    "q": "Kamarád ti slibuje investici se zaručeným výnosem 50 % za měsíc bez jakéhokoli rizika. Co to nejspíš je?",
+    "opts": [
+      "Podvod nebo Ponziho schéma",
+      "Státní dluhopis",
+      "Studentské stipendium",
+      "Dokonalá konkurence"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 3,
+    "explain": "V ekonomii platí: vyšší výnos bez rizika neexistuje. Kdo slibuje zázraky, prodává vzduch."
+  },
+  {
+    "id": "qz-new-5",
+    "mode": "maturant",
+    "tags": [
+      "ekonomie"
+    ],
+    "q": "Místo brigády jdeš na 4 hodiny na festival. Vstupné je 500 Kč, na brigádě bys vydělal 800 Kč. Jaké jsou tvé ekonomické náklady festivalu?",
+    "opts": [
+      "1 300 Kč (vstupné + ušlá mzda)",
+      "500 Kč (jen vstupné)",
+      "300 Kč",
+      "0 Kč, pokud se bavíš"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Ekonomové počítají i náklady obětované příležitosti (opportunity cost) — tedy 500 Kč + 800 Kč ušlého výdělku!"
+  },
+  {
+    "id": "qz-new-6",
+    "mode": "maturant",
+    "tags": [
+      "finance"
+    ],
+    "q": "Co je to \"složené úročení\", kterému Einstein údajně říkal osmý div světa?",
+    "opts": [
+      "Úroky se počítají i z dříve připsaných úroků",
+      "Banka ti dvakrát zaúčtuje poplatek",
+      "Úvěr splácíš ve dvou měnách",
+      "Sleva na dvě kávy najednou"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Když začneš investovat už na VŠ, čas a složené úročení udělají z malých částek velký rozdíl."
+  },
+  {
+    "id": "qz-new-7",
+    "mode": "maturant",
+    "tags": [
+      "nabor"
+    ],
+    "q": "Proč se říká, že dobrý ekonom neřeší jen peníze, ale i psychologii?",
+    "opts": [
+      "Behaviorální ekonomie zkoumá, proč lidé dělají iracionální rozhodnutí",
+      "Protože grafy mají hezké barvy",
+      "Kvůli horoskopům na burze",
+      "Aby věděl, kdy je sleva na rohlíky"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Na ECON MUNI se učí i behaviorální a experimentální ekonomie — třeba proč nakupujeme ve slevách věci, co nechceme."
+  },
+  {
+    "id": "qz-new-8",
+    "mode": "student",
+    "tags": [
+      "muni"
+    ],
+    "q": "V 17:00 se otevírá registrace seminárních skupin v IS MUNI. Co nastává v 17:00:01?",
+    "opts": [
+      "Extrémní převis poptávky nad nabídkou (a F5 rallye)",
+      "Dokonalá rovnováha trhu",
+      "Deflace kreditů",
+      "Kvantitativní uvolňování"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Cena v kreditech je nulová a dobrých časů je málo — učebnicový převis poptávky!"
+  },
+  {
+    "id": "qz-new-9",
+    "mode": "student",
+    "tags": [
+      "ekonomie"
+    ],
+    "q": "Když si student po zkoušce řekne \"už to mám za sebou, tohle utopené úsilí neřeším\", jaký ekonomický princip právě pochopil?",
+    "opts": [
+      "Ignorování utopených nákladů (sunk costs)",
+      "Lafferovu křivku",
+      "Giffenův statek",
+      "Phillipsovu křivku"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Minulé náklady už nezměníš — racionální rozhodování hledí jen dopředu."
+  },
+  {
+    "id": "qz-new-10",
+    "mode": "student",
+    "tags": [
+      "ekonomie"
+    ],
+    "q": "Smažený sýr v menze zdraží, ale studenti ho kupují ještě víc, protože všechno ostatní zdražilo ještě víc. Čemu se ten sýr podobá?",
+    "opts": [
+      "Giffenovu statku",
+      "Veblenovu luxusnímu statku",
+      "Veřejnému statku",
+      "Komplementu"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 4,
+    "explain": "U Giffenova statku je důchodový efekt tak silný, že při růstu ceny roste i poptávané množství!"
+  },
+  {
+    "id": "qz-new-11",
+    "mode": "student",
+    "tags": [
+      "muni"
+    ],
+    "q": "Jaký je největší problém knihovny na Lipové týden před zkouškovým?",
+    "opts": [
+      "Tragédie obecní pastviny — místa u zásuvek jsou rozebraná v 8:05",
+      "Příliš vysoké DPH na knihy",
+      "Asymetrické šifrování tiskárny",
+      "Záporné úrokové sazby"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Veřejně přístupný omezený zdroj bez ceny se rychle vyčerpá — učebnicová tragédie společné pastviny."
+  },
+  {
+    "id": "qz-new-12",
+    "mode": "student",
+    "tags": [
+      "ekonomie"
+    ],
+    "q": "Co v ekonometrii znamená, že máš R² = 0,99 na dvou úplně nesouvisejících časových řadách (třeba počet šalin a cena másla)?",
+    "opts": [
+      "Spurious regression (zdánlivou regresi)",
+      "Dokonalý kauzální důkaz",
+      "Gauss-Markovův zázrak",
+      "Heteroskedasticitu v nulové hladině"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 4,
+    "explain": "Korelace není kauzalita! Dvě rostoucí řady mají vysoké R² i bez jakéhokoli skutečného vztahu."
+  },
+  {
+    "id": "qz-emp-1",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Kdy vznikla Ekonomicko-správní fakulta MUNI a čím byla výjimečná?",
+    "opts": [
+      "V roce 1991 jako první polistopadová fakulta MU",
+      "V roce 1919 spolu se založením MU",
+      "V roce 2004 při vstupu do EU",
+      "V roce 1968 jako pobočka VŠE"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "ECON MUNI byla založena roku 1991 jako první polistopadová fakulta Masarykovy univerzity."
+  },
+  {
+    "id": "qz-emp-2",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Kolik zaměstnanců zhruba působí na ECON MUNI podle oficiálních stránek fakulty?",
+    "opts": [
+      "Přes 250 zaměstnanců",
+      "Okolo 45 zaměstnanců",
+      "Přes 1 200 zaměstnanců",
+      "Přesně 99 zaměstnanců"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Na fakultě působí 250+ zaměstnanců (z toho 6 s profesurou a 32 s docenturou) pro více než 3 200 studujících."
+  },
+  {
+    "id": "qz-emp-3",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Jaké tři klíčové hodnoty zdůrazňuje ECON MUNI v sekci O nás?",
+    "opts": [
+      "Výkonnost, hospodárnost, solidárnost",
+      "Rychlost, síla, zisk",
+      "Byrokracie, tabulky, razítka",
+      "Káva, grafy, deadline"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Výkonnost ve výuce a výzkumu, hospodárnost se zdroji a solidárnost vůči regionu i společnosti."
+  },
+  {
+    "id": "qz-emp-4",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Jaké evropské ocenění za péči o výzkumné a akademické pracovníky ECON MUNI drží?",
+    "opts": [
+      "HRS4R / HR Award",
+      "ISO 9001 pro kávovary",
+      "Zelená stužka Brna",
+      "Oscar za nejlepší sylabus"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Certifikát HR Excellence in Research (HRS4R / HR Award) oceňuje férové a transparentní pracovní prostředí ve vědě."
+  },
+  {
+    "id": "qz-emp-5",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Koho pravidelně podporuje tradiční fakultní benefiční bufet Vánoční Dobroden?",
+    "opts": [
+      "Domov pro osoby se zdravotním postižením Nojmánek",
+      "Pivovar Starobrno",
+      "Dopravní podnik města Brna",
+      "Fond na opravu brněnského orloje"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Už čtvrtý ročník Vánočního Dobrodenu spojil studující a zaměstnance na podporu Domova Nojmánek."
+  },
+  {
+    "id": "qz-emp-6",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Kromě češtiny a angličtiny se na ECON MUNI studuje také v jakém dalším světovém jazyce?",
+    "opts": [
+      "Ve francouzštině",
+      "V latině",
+      "V esperantu",
+      "V japonštině"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "ECON MUNI poskytuje ekonomické vzdělání v českém, anglickém i francouzském jazyce."
+  },
+  {
+    "id": "qz-emp-7",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Která pětice tvoří hlavní odborné katedry ECON MUNI?",
+    "opts": [
+      "Ekonomie, Financí, Podnikové ekonomiky a managementu, Regionální a Veřejné ekonomie",
+      "Makro, Mikro, Excel, Káva a Tiskárna",
+      "Ekonomie, Práva, Psychologie, Informatiky a Sportu",
+      "Účetnictví, Daní, Krypta, Startupů a PR"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Pětice kateder pokrývá ekonomii, finance, podnikovou ekonomiku a management, regionální i veřejnou ekonomii."
+  },
+  {
+    "id": "qz-emp-8",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Kdo je děkanem Ekonomicko-správní fakulty MUNI (uvedeným i u Strategického záměru fakulty)?",
+    "opts": [
+      "Jiří Špalek",
+      "Adam Smith",
+      "Jan Masaryk",
+      "Tomáš Baťa"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Děkanem fakulty je prof. Ing. Jiří Špalek, Ph.D."
+  },
+  {
+    "id": "qz-emp-9",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Kolik absolventů už vyšlo z ECON MUNI od roku 1994?",
+    "opts": [
+      "Přes 18 300 úspěšných absolventů",
+      "Kolem 2 500 absolventů",
+      "Přes 100 000 absolventů",
+      "Přesně 900 absolventů"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Od roku 1994 fakulta vychovala přes 18 300 absolventů, kteří působí ve firmách, bankách i veřejné správě."
+  },
+  {
+    "id": "qz-emp-10",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "q": "Pro jakou věkovou skupinu pořádá MUNI (ve spolupráci s fakultami včetně ECON MUNI) program MjUNI?",
+    "opts": [
+      "Pro žáky a studenty od 9 do 18 let",
+      "Jen pro doktorandy",
+      "Pro seniory nad 65 let",
+      "Výhradně pro absolventy"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Dětská a mládežnická univerzita MjUNI otevírá brány fakulty nadšeným žákům od 9 do 18 let."
   }
 ]

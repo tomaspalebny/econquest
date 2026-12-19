@@ -3,7 +3,7 @@
    Cache-first for static assets, network-first for HTML
    ============================================================ */
 
-const CACHE_NAME = 'econquest-v1';
+const CACHE_NAME = 'econquest-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -21,6 +21,7 @@ const STATIC_ASSETS = [
   '/static/js/board-renderer.js',
   '/static/js/dice.js',
   '/static/js/modal.js',
+  '/static/js/story.js',
   '/static/js/leaderboard.js',
   '/static/js/api-client.js',
   '/images/board-illustrated.jpg',

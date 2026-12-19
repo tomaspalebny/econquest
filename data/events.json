@@ -72,12 +72,12 @@
       {
         "text": "Zvýšit sazby 📈",
         "coins": 2,
-        "feedback": "Inflace klesá, ekonomové tě chválí! +2"
+        "feedback": "Inflace klesá, ekonomové tě chválí!"
       },
       {
         "text": "Snížit sazby 📉",
         "coins": -1,
-        "feedback": "Inflace roste, noviny tě kritizují. -1"
+        "feedback": "Inflace roste, noviny tě kritizují."
       }
     ]
   },
@@ -96,7 +96,7 @@
       {
         "text": "Regulace: zavolám policii 🚔",
         "coins": -1,
-        "feedback": "Policie přijela, spolubydlící je naštvaný. Vztahy trpí. -1"
+        "feedback": "Policie přijela, spolubydlící je naštvaný. Vztahy trpí."
       }
     ]
   },
@@ -110,7 +110,7 @@
       {
         "text": "Mám vše v pořádku ✅",
         "coins": 2,
-        "feedback": "Perfektní přiznání! Úředník je překvapený. +2"
+        "feedback": "Perfektní přiznání! Úředník je překvapený."
       },
       {
         "text": "Zapomněl jsem přiznání 😱",
@@ -153,7 +153,7 @@
       {
         "text": "Taxi 🚕",
         "coins": -3,
-        "feedback": "Taxi stálo skoro víc než oběd. -3"
+        "feedback": "Taxi stálo skoro víc než oběd."
       },
       {
         "text": "Pěšky 🚶",
@@ -173,12 +173,12 @@
       {
         "text": "Prodat vše v panice! 📉",
         "coins": -2,
-        "feedback": "Prodal jsi na dně. Klasická chyba. -2"
+        "feedback": "Prodal jsi na dně. Klasická chyba."
       },
       {
         "text": "HODL! 💎🙌",
         "coins": 3,
-        "feedback": "Trhy se zotavily. Trpělivost se vyplatila! +3"
+        "feedback": "Trhy se zotavily. Trpělivost se vyplatila!"
       }
     ]
   },
@@ -211,7 +211,7 @@
       {
         "text": "Zaplatit 😤",
         "coins": -2,
-        "feedback": "Monopolní cena. Potřebuješ antimonopolní úřad! -2"
+        "feedback": "Monopolní cena. Potřebuješ antimonopolní úřad!"
       },
       {
         "text": "Péct sám 🍞",
@@ -236,7 +236,7 @@
       {
         "text": "Opravím sám 🔧",
         "coins": -1,
-        "feedback": "DIY oprava nevyšla. Škoda se zvětšila. -1"
+        "feedback": "DIY oprava nevyšla. Škoda se zvětšila."
       }
     ]
   },
@@ -250,12 +250,12 @@
       {
         "text": "To je hrozné! 😢",
         "coins": -2,
-        "feedback": "České pivovary trpí. Dopady na ekonomiku. -2"
+        "feedback": "České pivovary trpí. Dopady na ekonomiku."
       },
       {
         "text": "Hledám nové trhy 🌍",
         "coins": 1,
-        "feedback": "Diversifikace exportu! Asie má žízeň. +1"
+        "feedback": "Diversifikace exportu! Asie má žízeň."
       }
     ]
   },
@@ -298,7 +298,7 @@
       {
         "text": "Převedu na cizí měnu 💱",
         "coins": -1,
-        "feedback": "Zachráníš aspoň něco. Diverzifikace měn! -1"
+        "feedback": "Zachráníš aspoň něco. Diverzifikace měn!"
       }
     ]
   },
@@ -317,7 +317,7 @@
       {
         "text": "Radši MHD 🚋",
         "coins": 1,
-        "feedback": "Šalina je spolehlivá. +1"
+        "feedback": "Šalina je spolehlivá."
       }
     ]
   },
@@ -422,12 +422,12 @@
       {
         "text": "Koupím v presale 💸",
         "coins": -3,
-        "feedback": "Máš hru jako první, ale peněženka pláče. -3"
+        "feedback": "Máš hru jako první, ale peněženka pláče."
       },
       {
         "text": "Počkám na slevu 🕐",
         "coins": 1,
-        "feedback": "Za 3 měsíce koupíš za polovinu. Trpělivost se vyplatí! +1"
+        "feedback": "Za 3 měsíce koupíš za polovinu. Trpělivost se vyplatí!"
       }
     ]
   },
@@ -565,7 +565,7 @@
       {
         "text": "Zůstanu u makra 📊",
         "coins": 2,
-        "feedback": "Stabilní příjem > virální obsah. +2"
+        "feedback": "Stabilní příjem > virální obsah."
       }
     ]
   },
@@ -578,12 +578,12 @@
       {
         "text": "Zaplatím 😤",
         "coins": -3,
-        "feedback": "Energetická krize je reálná. -3"
+        "feedback": "Energetická krize bolí. Platíš celý účet."
       },
       {
         "text": "Stěhuju se ke kamarádovi 🏠",
         "coins": -1,
-        "feedback": "Sdílení bytu = sdílení nákladů. Efektivní! -1"
+        "feedback": "Sdílení bytu snižuje náklady! Místo tří mincí platíš jen svůj podíl."
       }
     ]
   },
@@ -596,12 +596,12 @@
       {
         "text": "Nechám AI psát 🤖",
         "coins": -4,
-        "feedback": "Profesor poznal AI text. Musíš přepsat. -4"
+        "feedback": "Profesor poznal AI text. Musíš přepsat."
       },
       {
         "text": "Napíšu sám, AI jen na korekturu ✍️",
         "coins": 2,
-        "feedback": "Chytrá automatizace! Dostal jsi jedničku. +2"
+        "feedback": "Chytrá automatizace! Dostal jsi jedničku."
       }
     ]
   },
@@ -619,7 +619,7 @@
       {
         "text": "Jedu na kole 🚲",
         "coins": 1,
-        "feedback": "Alternativní doprava! Ušetříš a posílíš. +1"
+        "feedback": "Alternativní doprava! Ušetříš a posílíš."
       }
     ]
   },
@@ -642,7 +642,7 @@
       {
         "text": "Nechám to free 🆓",
         "coins": 2,
-        "feedback": "Sociální kapitál > finanční kapitál. +2"
+        "feedback": "Sociální kapitál > finanční kapitál."
       }
     ]
   },
@@ -655,12 +655,12 @@
       {
         "text": "Stipendium 📚",
         "coins": 3,
-        "feedback": "Investice do vzdělání se vyplatila! +3"
+        "feedback": "Investice do vzdělání se vyplatila!"
       },
       {
         "text": "Brigáda 🏪",
         "coins": 2,
-        "feedback": "Praktické zkušenosti + peníze. +2"
+        "feedback": "Praktické zkušenosti + peníze."
       }
     ]
   },
@@ -706,7 +706,7 @@
       {
         "text": "Radši učení 📖",
         "coins": 1,
-        "feedback": "Stabilní volba. +1"
+        "feedback": "Stabilní volba."
       }
     ]
   },
@@ -752,7 +752,7 @@
       {
         "text": "FIAT money gang 💵",
         "coins": 1,
-        "feedback": "Tradiční finance mají své výhody. +1"
+        "feedback": "Tradiční finance mají své výhody."
       }
     ]
   },
@@ -765,7 +765,7 @@
       {
         "text": "Napíšu recenzi ✍️",
         "coins": 2,
-        "feedback": "Transparentnost na trhu! +2"
+        "feedback": "Transparentnost na trhu!"
       },
       {
         "text": "Ignoruji to 🤷",
@@ -801,7 +801,7 @@
       {
         "text": "Beru! 🏛️",
         "coins": 4,
-        "feedback": "Nejlepší investice do kariéry! +4"
+        "feedback": "Nejlepší investice do kariéry!"
       },
       {
         "text": "Chci volno 🏖️",
@@ -819,12 +819,12 @@
       {
         "text": "Hedguju portfolio 🛡️",
         "coins": 1,
-        "feedback": "Připravenost se vyplatí. +1"
+        "feedback": "Připravenost se vyplatí."
       },
       {
         "text": "Panikařím 😱",
         "coins": -3,
-        "feedback": "Panika = špatné rozhodnutí. -3"
+        "feedback": "Panika = špatné rozhodnutí."
       }
     ]
   },
@@ -853,6 +853,240 @@
           "win": 2,
           "lose": 0
         }
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-1",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Vánoční Dobroden na fakultě 🧁",
+    "desc": "Na chodbě voní domácí cukroví z benefičního bufetu pro Domov Nojmánek.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Přispěju a dám si linecké 🍪",
+        "coins": 2,
+        "feedback": "Solidárnost v praxi! Dobrá nálada i karma na pracovišti rostou."
+      },
+      {
+        "text": "Upeču vlastní plech buchet 🥧",
+        "coins": 3,
+        "feedback": "Hvězda katedry! Kolegové tě nosí na rukou."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-2",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Grantová uzávěrka za 2 hodiny 📄",
+    "desc": "Rozpočet projektu nesedí o 42 korun a systém hlásí chybu formátu.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Zkontroluji tabulku s projektovým oddělením 🤝",
+        "coins": 2,
+        "feedback": "Týmová práce na děkanátě zachránila termín i nervy!"
+      },
+      {
+        "text": "Zkusím to poslat v 23:59 naslepo 🤞",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.45,
+          "win": 3,
+          "lose": -2,
+          "winMsg": "Prošlo to vteřinu před půlnocí!",
+          "loseMsg": "Systém spadl v 23:58. Příště raději dřív!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-3",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Výběrkové řízení HR Award ☕",
+    "desc": "Fakulta obhajuje standardy HRS4R pro férové pracovní podmínky.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Sdílím podněty ze své katedry 💡",
+        "coins": 2,
+        "feedback": "Konstruktivní zpětná vazba posouvá fakultu dopředu."
+      },
+      {
+        "text": "Jen mlčky dopiju espresso ☕",
+        "coins": 1,
+        "feedback": "I tichá podpora u kávovaru se počítá."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-4",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Vyúčtování cesťáku v INETu 🧾",
+    "desc": "Vrátil ses z konference, ale účtenka za tramvaj zmizela v kapse kabátu.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Prohledám všechny kapsy a najdu ji 🔍",
+        "coins": 2,
+        "feedback": "Účtenka nalezena! Ekonomické oddělení tleská."
+      },
+      {
+        "text": "Odepíšu ji ze svého a jdu dál 💸",
+        "coins": -1,
+        "feedback": "Časová úspora stojí drobnou ztrátu."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-5",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "E-mail z grantové agentury 🔬",
+    "desc": "Přišlo vyhodnocení projektu GAČR / TAČR! Otevřeš ho hned?",
+    "image": null,
+    "choices": [
+      {
+        "text": "Otevřu ho hned teď! 📩",
+        "coins": 0,
+        "feedback": "",
+        "random": {
+          "prob": 0.6,
+          "win": 4,
+          "lose": -1,
+          "winMsg": "Grant schválen! Katedra slaví.",
+          "loseMsg": "Těsně pod čarou — ale posudky jsou super, příště to vyjde."
+        }
+      },
+      {
+        "text": "Nejdřív si dám kafe na uklidnění ☕",
+        "coins": 1,
+        "feedback": "S kofeinem se každá zpráva čte líp."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-6",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Rozvrh na další semestr 📅",
+    "desc": "Rozvrhář nabízí cvičení v P101 buď v pátek od 8:00, nebo ve čtvrtek od 18:00.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Beru pátek 8:00 🌅",
+        "coins": 2,
+        "feedback": "Ranní ptáče! Aspoň máš volný čtvrtek večer."
+      },
+      {
+        "text": "Beru čtvrtek 18:00 🌙",
+        "coins": 1,
+        "feedback": "Večerní směna na Lipové má své kouzlo."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-7",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Tiskárna hlásí Paper Jam 🖨️",
+    "desc": "Pět minut před zápočtem se v kopírce na chodbě zasekl papír.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Rozmontuju dvířka a opravím to 🔧",
+        "coins": 2,
+        "feedback": "Jsi oficiální hrdina patra! Testy vytištěny včas."
+      },
+      {
+        "text": "Zadám to do IS jako elektronický test 💻",
+        "coins": 3,
+        "feedback": "Digitalizace vítězí! Ekologické a rychlé."
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-8",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Zápis publikace do RIV / OBD 📊",
+    "desc": "Vyšel ti článek v prestižním časopisu. Kdy ho zapíšeš do evidence?",
+    "image": null,
+    "choices": [
+      {
+        "text": "Hned dnes, dokud to mám v hlavě ✅",
+        "coins": 3,
+        "feedback": "Oddělení vědy tě dává za vzor celé fakultě!"
+      },
+      {
+        "text": "Nechám to na prosinec 😅",
+        "coins": -2,
+        "feedback": "Prosincová uzávěrka bolí. Příště raději hned!"
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-9",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Den otevřených dveří na ECON MUNI 🎓",
+    "desc": "Středoškoláci se ptají, jestli je ekonomie jen o nudných vzorcích.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Ukážu jim EconQuest a experimentální hru 🎮",
+        "coins": 3,
+        "feedback": "Uchazeči jsou nadšení! Nejlepší nábor široko daleko."
+      },
+      {
+        "text": "Vysvětlím jim nabídku programů v češtině, AJ i FJ 🌍",
+        "coins": 2,
+        "feedback": "Skvělá prezentace fakulty!"
+      }
+    ]
+  },
+  {
+    "id": "ev-emp-10",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Páteční posezení katedry 🍻",
+    "desc": "Po náročném týdnu zve vedoucí katedry tým na jedno na Mendlák.",
+    "image": null,
+    "choices": [
+      {
+        "text": "Jdu budovat sociální kapitál 🤝",
+        "coins": 2,
+        "feedback": "Neformální porada vyřešila víc než tři oficiální schůzky!"
+      },
+      {
+        "text": "Dám si nealko a domů za rodinou 🏡",
+        "coins": 2,
+        "feedback": "Work-life balance v duchu HR Award!"
       }
     ]
   }

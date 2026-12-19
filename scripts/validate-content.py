@@ -31,7 +31,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
     },
     "checkpoints": {
         "value": {"name": str, "desc": str},
-        "optional": ["image", "audio", "tileIndex"],
+        "optional": ["image", "audio", "tileIndex", "tip", "tip_student", "tip_employee"],
     },
     "events": {
         "item": {
@@ -40,7 +40,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "choices": list,
         },
-        "optional": ["image", "tags"],
+        "optional": ["image", "tags", "mode"],
         "choices_item": {
             "text": str,
         },
@@ -56,7 +56,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "reward": int,
             "explain": str,
         },
-        "optional": ["tags"],
+        "optional": ["tags", "mode"],
     },
     "investments": {
         "item": {
@@ -65,7 +65,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "choices": list,
         },
-        "optional": ["image", "tags"],
+        "optional": ["image", "tags", "mode"],
         "choices_item": {"text": str},
         "choices_optional": ["coins", "feedback", "skipTurn", "random"],
     },
@@ -76,7 +76,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "coins": int,
         },
-        "optional": ["tags", "feedback", "random"],
+        "optional": ["tags", "feedback", "random", "mode"],
     },
     "rest-tiles": {
         "item": {
@@ -85,7 +85,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "coins": int,
         },
-        "optional": ["tags"],
+        "optional": ["tags", "mode"],
     },
 }
 

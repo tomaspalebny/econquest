@@ -2,18 +2,20 @@
    ECONQUEST v4 — Game Engine
    ============================================================ */
 
-import { tileTypes, AVATARS } from './game-data.js';
+import { AVATARS } from './game-data.js';
 import { showScreen } from './screen-manager.js';
-import { updateTileStates, renderHUD, scrollToPlayer } from './board-renderer.js';
+import { updateTileStates, renderHUD, scrollToPlayer, moveToken } from './board-renderer.js';
 import { playSound } from './audio.js';
-import { finishGame as finishGameApi } from './api-client.js';
-import { rollDice } from './dice.js';
-import { showStoryIntro, checkChapter, showStoryFinale, getPassPhoneMessage } from './story.js';
+import { finishGame as finishGameApi, logGameEvent } from './api-client.js';
+import { rollDice, rolling } from './dice.js';
+import { showStoryIntro, showStoryFinale, getPassPhoneMessage, resetStory } from './story.js';
+import { openShopModal, openConfirmModal, resetModalHistory } from './modal.js';
 
 export const gameState = {
   players: [],
   currentPlayer: 0,
   gameOver: false,
+  mode: 'maturant',
   tiles: [],
   lastRoll: null,
   messageQueue: []
@@ -23,40 +25,80 @@ export function setGameTiles(types) {
   gameState.tiles = types;
 }
 
-export async function startGame(players) {
+export async function startGame(players, mode = 'maturant') {
   gameState.players = players;
   gameState.currentPlayer = 0;
   gameState.gameOver = false;
+  gameState.mode = mode;
   gameState.lastRoll = null;
 
-  // Show story intro before the game begins
-  await showStoryIntro();
+  resetStory();
+  resetModalHistory();
 
+  // Place all players visibly on tile 0 right away
+  for (const p of players) {
+    moveToken(p, 0, 0);
+  }
   updateTileStates();
   renderHUD();
   scrollToPlayer(players[0]);
+
+  // Show story intro before the first roll
+  await showStoryIntro(mode);
+}
+
+/**
+ * Apply a coin change, respecting Protiinflační štít, low-coin rescue,
+ * and logging to backend so the leaderboard verifies the score.
+ */
+export function applyCoinDelta(player, delta, eventType, tile, correct = null) {
+  let actualDelta = delta;
+  let shielded = false;
+
+  if (delta < 0 && player.shield) {
+    player.shield = false;
+    actualDelta = 0;
+    shielded = true;
+    showQuickMessage('🛡️ Protiinflační štít tě zachránil před ztrátou!');
+  }
+
+  player.coins += actualDelta;
+
+  if (player.gameId && player.sessionToken) {
+    logGameEvent(player.gameId, player.sessionToken, eventType, tile, correct, actualDelta)
+      .catch(() => {/* non-blocking */});
+  }
+
+  // Emergency scholarship if player hits 0 or below once
+  if (player.coins <= 0 && !player.rescueUsed) {
+    player.rescueUsed = true;
+    const rescue = 4;
+    player.coins += rescue;
+    showQuickMessage('🆘 Stipendium z nouze! MUNI tě nenechá na suchu (+4 🪙)');
+    if (player.gameId && player.sessionToken) {
+      logGameEvent(player.gameId, player.sessionToken, 'rescue', tile, null, rescue)
+        .catch(() => {/* non-blocking */});
+    }
+  }
+
+  renderHUD();
+  return { actualDelta, shielded };
 }
 
 export function nextTurn() {
   if (gameState.gameOver) return;
-  const player = gameState.players[gameState.currentPlayer];
-  if (player && player.skipTurn) {
-    showQuickMessage(`${player.name} přeskakuje kolo`);
-    player.skipTurn = false;
-  }
 
   advancePlayerIndex();
   if (gameState.gameOver) return;
-  const next = gameState.players[gameState.currentPlayer];
 
+  const next = gameState.players[gameState.currentPlayer];
   if (next.skipTurn) {
-    showQuickMessage(`${next.name} přeskakuje kolo`);
+    showQuickMessage(`⏸️ ${next.name} vynechává tohle kolo`);
     next.skipTurn = false;
-    setTimeout(nextTurn, 1200);
+    setTimeout(nextTurn, 1100);
     return;
   }
 
-  // Multiplayer: show "pass the phone" screen between turns
   if (gameState.players.length > 1 && !next.finished) {
     showPassPhone(next);
   } else {
@@ -66,6 +108,7 @@ export function nextTurn() {
 
 function applyNextTurn() {
   const next = gameState.players[gameState.currentPlayer];
+  updateTileStates();
   renderHUD();
   scrollToPlayer(next);
 }
@@ -97,31 +140,29 @@ function showPassPhone(player) {
 }
 
 function advancePlayerIndex() {
+  if (gameState.players.every(p => p.finished)) {
+    endGame();
+    return;
+  }
   const total = gameState.players.length;
   for (let i = 0; i < total; i++) {
     gameState.currentPlayer = (gameState.currentPlayer + 1) % total;
     if (!gameState.players[gameState.currentPlayer].finished) break;
   }
-  if (gameState.players.every(p => p.finished)) {
-    endGame();
-  }
 }
 
 function endGame() {
   gameState.gameOver = true;
-  const ranked = [...gameState.players].sort((a, b) => (a.rank || 999) - (b.rank || 999) || b.coins - a.coins);
+  const ranked = [...gameState.players].sort((a, b) => b.coins - a.coins || (a.rank || 999) - (b.rank || 999));
   showEndScreen(ranked);
 
-  // Show story finale for the winner
   const winner = ranked[0];
-  if (winner) showStoryFinale(1, winner.coins);
+  if (winner) showStoryFinale(1, winner.coins, gameState.mode);
 
-  // Report each player to the backend using their own session.
   for (const p of ranked) {
     if (p.gameId && p.sessionToken && p.apiId) {
-      const finalScore = p.coins;
-      const maxStreak = p.maxStreak || 0;
-      finishGameApi(p.gameId, p.sessionToken, p.apiId, finalScore, p.coins, p.visited.size, maxStreak).catch((e) => console.warn('finishGame failed:', e));
+      finishGameApi(p.gameId, p.sessionToken, p.apiId, p.coins, p.coins, p.turnsPlayed || p.visited.size, p.maxStreak || 0)
+        .catch((e) => console.warn('finishGame failed:', e));
     }
   }
   playSound('victory');
@@ -136,48 +177,64 @@ export function showQuickMessage(text) {
   div.textContent = text;
   document.body.appendChild(div);
   requestAnimationFrame(() => div.classList.add('show'));
-  setTimeout(() => { div.classList.remove('show'); setTimeout(() => div.remove(), 300); }, 1800);
+  setTimeout(() => { div.classList.remove('show'); setTimeout(() => div.remove(), 300); }, 2200);
+}
+
+function getEconomistArchetype(player) {
+  const acc = player.totalQuizzes > 0 ? player.correctAnswers / player.totalQuizzes : 0;
+  if (acc >= 0.75 && player.maxStreak >= 3) return '🧠 Kvízový mág z Lipové';
+  if (player.coins >= 22) return '🦈 Brněnský Warren Buffett';
+  if (player.rank === 1) return '🚋 Pán brněnské šaliny';
+  return '🎓 Odolný ekonomický průzkumník';
 }
 
 function showEndScreen(ranked) {
   const winner = ranked[0];
-  document.getElementById('end-winner') && (document.getElementById('end-winner').textContent = `Vyhrál ${winner.name}!`);
-  document.getElementById('end-subtitle') && (document.getElementById('end-subtitle').textContent = `Gratulujeme, ${winner.name}, zvítězil jsi s ${winner.coins} EcoCoiny!`);
+  const winnerTitle = document.getElementById('end-winner');
+  const winnerSub = document.getElementById('end-subtitle');
+  if (winnerTitle) winnerTitle.textContent = ranked.length > 1 ? `Vyhrál ${winner.name}!` : `Cíl dosažen, ${winner.name}!`;
+  if (winnerSub) winnerSub.textContent = `${getEconomistArchetype(winner)} • ${winner.coins} EcoCoinů`;
 
   const stats = document.getElementById('end-stats');
   if (stats) {
+    const acc = winner.totalQuizzes > 0 ? Math.round((winner.correctAnswers / winner.totalQuizzes) * 100) : 100;
+    const standingsHtml = ranked.length > 1
+      ? `<div class="end-standings">${ranked.map((p, i) =>
+          `<div class="end-standing-row"><span>${i + 1}. ${AVATARS[p.avatar] || ''} ${p.name}</span><strong>${p.coins} 🪙</strong></div>`
+        ).join('')}</div>`
+      : '';
     stats.innerHTML = `
-      <div class="end-stat"><div class="val">${winner.name}</div><div class="label">Vítěz</div></div>
-      <div class="end-stat"><div class="val">${winner.coins}</div><div class="label">EcoCoiny</div></div>
-      <div class="end-stat"><div class="val">${winner.tile}</div><div class="label">Políčka</div></div>
-      <div class="end-stat"><div class="val">${AVATAR_NAMES[winner.avatar] || winner.avatar}</div><div class="label">Avatar</div></div>
+      <div class="end-stat"><div class="val">${winner.coins} 🪙</div><div class="label">Skóre</div></div>
+      <div class="end-stat"><div class="val">${acc}%</div><div class="label">Úspěšnost kvízů</div></div>
+      <div class="end-stat"><div class="val">${winner.maxStreak || 0}×</div><div class="label">Nejdelší série</div></div>
+      <div class="end-stat"><div class="val">${winner.turnsPlayed || 1}</div><div class="label">Počet tahů</div></div>
+      ${standingsHtml}
     `;
   }
 
-  const motivation = document.getElementById('end-motivation');
-  if (motivation) {
-    motivation.innerHTML = getMotivationText(ranked, winner);
+  const ctaEl = document.querySelector('.end-cta-muni');
+  if (ctaEl) {
+    if (gameState.mode === 'maturant') {
+      ctaEl.innerHTML = `Bavila tě ekonomie v praxi? Přijď se podívat na Den otevřených dveří (22. 1. 2027) nebo mrkni na obory na <a href="https://www.econ.muni.cz/pro-uchazece" target="_blank" rel="noopener">econ.muni.cz/pro-uchazece</a> 🎓`;
+    } else if (gameState.mode === 'employee') {
+      ctaEl.innerHTML = `Díky za skvělou reprezentaci ECON MUNI! Teď zpátky ke grantům, výuce nebo k zaslouženému kafi na Lipové 💙 <a href="https://www.econ.muni.cz/o-fakulte" target="_blank" rel="noopener">O fakultě</a>`;
+    } else {
+      ctaEl.innerHTML = `Zvládl jsi to až na Lipovou 41a! Teď už jen přežít další zápis v ISu. <a href="https://www.econ.muni.cz" target="_blank" rel="noopener">ECON MUNI</a> 💙`;
+    }
   }
 
   showScreen('endscreen');
 }
 
-function getMotivationText(ranked, winner) {
-  if (ranked.length > 1) {
-    const second = ranked[1];
-    const diff = winner.coins - second.coins;
-    if (diff <= 2) return `To bylo těsné! ${winner.name} zvítězil jen o <strong>${diff} EcoCoin</strong>. Příště to můžeš být ty!`;
-  }
-  return `${winner.name} prokázal skvělé ekonomické myšlení. Investice, kvízy i štěstí se sešly v jeden dokonalý mix!`;
-}
-
 export function resetGame() {
+  gameState.gameOver = true;
+  gameState.players = [];
   showScreen('landing');
 }
 
 export function launchConfetti() {
   const container = document.getElementById('confetti-container') || document.body;
-  const colors = ['#0000DC','#E50064','#F0AB00','#22c55e','#06B6D4'];
+  const colors = ['#0000DC', '#E50064', '#F0AB00', '#22c55e', '#06B6D4'];
   for (let i = 0; i < 80; i++) {
     const el = document.createElement('div');
     el.className = 'confetti-piece';
@@ -192,16 +249,28 @@ export function launchConfetti() {
 }
 
 export function setupGameControls() {
-  const btnDice = document.getElementById('btn-dice');
-  if (btnDice) btnDice.addEventListener('click', rollDice);
+  document.getElementById('btn-dice')?.addEventListener('click', rollDice);
 
-  document.getElementById('btn-end-replay')?.addEventListener('click', () => window.location.reload());
+  document.getElementById('btn-shop')?.addEventListener('click', () => {
+    if (rolling || gameState.gameOver) return;
+    const player = gameState.players[gameState.currentPlayer];
+    if (player && !player.finished) openShopModal(player);
+  });
+
+  document.getElementById('btn-hud-help')?.addEventListener('click', () => {
+    showScreen('howtoplay');
+  });
+
+  document.getElementById('btn-hud-menu')?.addEventListener('click', async () => {
+    if (rolling) return;
+    const ok = await openConfirmModal(
+      'Vrátit se do hlavního menu?',
+      'Rozehraná partie bude ukončena. Pokud chceš jen mrknout na pravidla, použij otazník vpravo nahoře.'
+    );
+    if (ok) resetGame();
+  });
+
+  document.getElementById('btn-end-replay')?.addEventListener('click', () => showScreen('registration'));
   document.getElementById('btn-end-menu')?.addEventListener('click', resetGame);
   document.getElementById('btn-end-leaderboard')?.addEventListener('click', () => showScreen('leaderboard'));
 }
-
-const AVATAR_NAMES = {
-  '😎':'Cool student','🤓':'Šprťouchlata','🧑‍💼':'Budoucí CEO','👩‍🎓':'Absolventka',
-  '🦊':'Lišák','🐱':'Kočka','🎮':'Hráč','🚀':'Raketa','🌟':'Hvězda','💎':'Diamant',
-  '🎯':'Terč','🧠':'Mozek'
-};

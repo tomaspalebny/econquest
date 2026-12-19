@@ -8,6 +8,10 @@ import { story } from './game-data.js';
 
 let currentChapter = -1;
 
+export function resetStory() {
+  currentChapter = -1;
+}
+
 /** Vrátí náhodnou hlášku pro daný typ políčka. */
 export function getTileMessage(tileType) {
   if (!story?.tile_messages?.[tileType]) return null;
@@ -42,17 +46,23 @@ export function getLowCoinsWarning(currentCoins) {
  * Zobrazí úvodní příběhovou zprávu jako modal před začátkem hry.
  * Vrací Promise který se resolvene po kliknutí na tlačítko.
  */
-export function showStoryIntro() {
-  if (!story?.intro) return Promise.resolve();
+export function showStoryIntro(mode = 'maturant') {
+  const intro = (mode === 'employee' && story?.intro_employee) ? story.intro_employee : story?.intro;
+  if (!intro) return Promise.resolve();
+
+  const title = (mode === 'employee' && story?.title_employee) ? story.title_employee : (story.title || '');
+  const subtitle = (mode === 'employee' && story?.subtitle_employee) ? story.subtitle_employee : (story.subtitle || '');
+  const synopsis = (mode === 'employee' && story?.synopsis_employee) ? story.synopsis_employee : (story.synopsis || '');
+  const ctaLabel = mode === 'employee' ? '☕ Zahájit pracovní den' : '🔍 Přijmout případ';
 
   const html = `
     <div class="modal-body story-intro">
-      <div class="story-narrator">${story.intro.narrator || ''}</div>
-      <div class="story-title">${story.title || ''}</div>
-      <div class="story-subtitle">${story.subtitle || ''}</div>
-      <div class="story-text">${story.intro.text}</div>
-      <div class="story-synopsis">${story.synopsis || ''}</div>
-      <button class="btn-cta" id="story-intro-continue">🔍 Přijmout případ</button>
+      <div class="story-narrator">${intro.narrator || ''}</div>
+      <div class="story-title">${title}</div>
+      <div class="story-subtitle">${subtitle}</div>
+      <div class="story-text">${intro.text}</div>
+      <div class="story-synopsis">${synopsis}</div>
+      <button class="btn-cta" id="story-intro-continue">${ctaLabel}</button>
     </div>`;
 
   return new Promise(resolve => {
@@ -102,7 +112,7 @@ function showChapter(chapter) {
       <div class="story-chapter-tiles">${chapter.tiles_hint || ''}</div>
       <div class="story-chapter-narrative">${chapter.narrative}</div>
       <div class="story-chapter-clue">🔎 ${chapter.clue}</div>
-      <button class="btn-cta" id="story-chapter-continue">Pokračovat v vyšetřování</button>
+      <button class="btn-cta" id="story-chapter-continue">Pokračovat ve vyšetřování</button>
     </div>`;
 
   return new Promise(resolve => {
@@ -129,22 +139,23 @@ function showChapter(chapter) {
  * Zobrazí finální příběh na endscreen.
  * rank = umístění hráče (1 = vítěz).
  */
-export function showStoryFinale(rank, coins) {
-  if (!story?.finale) return;
+export function showStoryFinale(rank, coins, mode = 'maturant') {
+  const fin = (mode === 'employee' && story?.finale_employee) ? story.finale_employee : story?.finale;
+  if (!fin) return;
 
   let endingText;
   if (rank === 1 && coins >= 15) {
-    endingText = story.finale.ending_good;
+    endingText = fin.ending_good;
   } else if (coins >= 8) {
-    endingText = story.finale.ending_neutral;
+    endingText = fin.ending_neutral;
   } else {
-    endingText = story.finale.ending_bad;
+    endingText = fin.ending_bad;
   }
 
   const motivation = document.getElementById('end-motivation');
   if (motivation) {
     motivation.innerHTML = `
-      <div class="story-finale-reveal">${story.finale.reveal_text}</div>
+      <div class="story-finale-reveal">${fin.reveal_text}</div>
       <div class="story-finale-ending">${endingText}</div>
     `;
   }

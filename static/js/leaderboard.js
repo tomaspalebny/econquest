@@ -2,7 +2,7 @@
    ECONQUEST v4 — Leaderboard
    ============================================================ */
 
-import { showScreen } from './screen-manager.js';
+import { goBack } from './screen-manager.js';
 
 let lbTab = 'today';
 let lbPeriod = 'week';
@@ -32,7 +32,7 @@ export function initLeaderboard() {
     });
   }
 
-  document.getElementById('lb-back')?.addEventListener('click', () => showScreen('landing'));
+  document.getElementById('lb-back')?.addEventListener('click', () => goBack('landing'));
 
   const lbScreen = document.getElementById('leaderboard');
   if (lbScreen) {

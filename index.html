@@ -34,8 +34,37 @@
   <!-- ===================== REGISTRATION ===================== -->
   <section id="registration" class="screen">
     <div class="reg-card">
-      <h1 class="reg-title">Připrav se na ECONQUEST</h1>
-      <p class="reg-subtitle">Zadej hráče a vyber avatara</p>
+      <div class="reg-header-row">
+        <button type="button" class="lb-back" id="reg-back" aria-label="Zpět na úvod">←</button>
+        <h1 class="reg-title">Připrav se na ECONQUEST</h1>
+        <span class="reg-spacer"></span>
+      </div>
+      <p class="reg-subtitle">Zvol režim, počet hráčů a vyraz do Brna</p>
+
+      <div class="mode-selector" id="mode-selector" role="group" aria-label="Herní režim">
+        <button type="button" class="mode-btn selected" data-mode="maturant">
+          <span class="mode-icon">🎓</span>
+          <span class="mode-text">
+            <strong>Maturant / Zájemce</strong>
+            <small>Zábavná cesta Brnem &amp; ekonomie bez stresu</small>
+          </span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="student">
+          <span class="mode-icon">📚</span>
+          <span class="mode-text">
+            <strong>Student ECON MUNI</strong>
+            <small>Těžší ekonomie, IS MUNI &amp; menza realita</small>
+          </span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="employee">
+          <span class="mode-icon">👔</span>
+          <span class="mode-text">
+            <strong>Zaměstnanec</strong>
+            <small>Fakta o fakultě, HR Award, granty &amp; káva</small>
+          </span>
+        </button>
+      </div>
+
       <div class="player-count">
         <button type="button" data-count="1">1</button>
         <button type="button" data-count="2">2</button>
@@ -47,7 +76,7 @@
         <div class="player-forms" id="player-forms"></div>
         <button type="submit" class="btn-play" id="play-button">🚀 Začít hru</button>
       </form>
-      <p class="reg-note">Cílem je dojít z nádraží do ECON MUNI a nasbírat co nejvíc EcoCoinů.</p>
+      <p class="reg-note">Cílem je dojít z hlavního nádraží až na ECON MUNI a nenechat se sežrat inflací.</p>
     </div>
   </section>
 
@@ -58,13 +87,15 @@
         <div class="hud-avatar" id="hud-avatar">😎</div>
         <div class="hud-player-info">
           <div class="hud-name" id="hud-name">Hráč</div>
-          <div class="hud-school" id="hud-school">Škola</div>
+          <div class="hud-school" id="hud-school">Režim</div>
         </div>
       </div>
       <div class="hud-players" id="hud-players"></div>
       <div class="hud-right">
-        <div class="hud-stat"><span class="icon">🪙</span><span id="hud-coins">10</span></div>
-        <div class="hud-stat"><span class="icon">📍</span><span id="hud-tile">0</span></div>
+        <div class="hud-stat" title="EcoCoiny"><span class="icon">🪙</span><span id="hud-coins">10</span></div>
+        <div class="hud-stat" title="Políčko"><span class="icon">📍</span><span id="hud-tile">0/63</span></div>
+        <button type="button" class="hud-icon-btn" id="btn-hud-help" title="Pravidla a tipy" aria-label="Pravidla">❓</button>
+        <button type="button" class="hud-icon-btn" id="btn-hud-menu" title="Zpět do menu" aria-label="Menu">🏠</button>
       </div>
     </header>
 
@@ -75,8 +106,14 @@
     </main>
 
     <div class="dice-bar">
-      <div class="dice-turn-info">Na tahu: <span id="dice-turn-name">Hráč</span></div>
-      <button class="btn-dice" id="btn-dice">🎲 Hodit kostkou</button>
+      <div class="dice-bar-top">
+        <div class="dice-turn-info">Na tahu: <span id="dice-turn-name">Hráč</span></div>
+        <div class="dice-buffs" id="dice-buffs"></div>
+      </div>
+      <div class="dice-bar-actions">
+        <button type="button" class="btn-shop" id="btn-shop" title="Koupit herní bonus za EcoCoiny">🎒 Výbava</button>
+        <button type="button" class="btn-dice" id="btn-dice">🎲 Hodit kostkou</button>
+      </div>
     </div>
   </section>
 
@@ -145,27 +182,23 @@
       </div>
       <div class="htp-section">
         <h3>🎯 Cíl hry</h3>
-        <p>Dostaň se z brněnského hlavního nádraží až k ECON MUNI. Na cestě sbírej EcoCoiny, odpovídej na kvízy a vyhýbej se pastem.</p>
+        <p>Dostaň se z brněnského hlavního nádraží až na ECON MUNI (Lipová 41a). Sbírej EcoCoiny, lušti kvízy a nenech se zaskočit brněnskou realitou ani inflací.</p>
       </div>
       <div class="htp-section">
-        <h3>🎲 Tah</h3>
+        <h3>🎲 Jak probíhá tah</h3>
         <ul>
-          <li>Hod kostkou a posuň svou figurku.</li>
-          <li>Podle pole, na které přistaneš, získáš úkol, kvíz nebo náhodnou událost.</li>
-          <li>Po vyřešení přejde tah na dalšího hráče.</li>
+          <li>Před hodem si můžeš v <strong>🎒 Výbavě</strong> koupit <em>Šalinu Express</em> (+2 k hodu) nebo <em>Protiinflační štít</em> (ochrání před ztrátou mincí).</li>
+          <li>Hoď kostkou a sleduj svou figurku přímo po mapě Brna.</li>
+          <li>V kvízech můžeš použít <strong>💡 50/50</strong> (2 🪙) nebo <strong>🔄 Jinou otázku</strong> (3 🪙). Tři správné odpovědi v řadě dávají <strong>+2 🪙 Streak bonus</strong>!</li>
         </ul>
       </div>
       <div class="htp-section">
-        <h3>🪙 EcoCoiny</h3>
-        <p>Za správné odpovědi, dobré investice a štěstí získáváš EcoCoiny. Za špatná rozhodnutí je zase ztrácíš.</p>
-      </div>
-      <div class="htp-section">
-        <h3>📍 Checkpointy</h3>
-        <p>Na vybraných místech v Brně se otevře kartička s faktem o městě a ekonomii. Žádný strach, neztratíš tah.</p>
+        <h3>📍 Checkpointy &amp; Režimy</h3>
+        <p><strong>🎓 Maturant / Zájemce:</strong> Zábavná cesta Brnem, finanční gramotnost a pohled pod pokličku studia na ECON MUNI.<br><strong>📚 Student ECON MUNI:</strong> Přitvrzené otázky a insider humor z IS MUNI, menzy a zkouškového.<br><strong>👔 Zaměstnanec:</strong> Kvízy o historii a dění na fakultě, HR Award, grantové uzávěrky i Dobroden.</p>
       </div>
       <div class="htp-section">
         <h3>🏆 Vítězství</h3>
-        <p>Hra končí, když všichni hráči dojdou do cíle. Vyhrává ten s nejvíce EcoCoiny!</p>
+        <p>První v cíli bere <strong>+5 🪙</strong>, druhý <strong>+3 🪙</strong>, třetí <strong>+1 🪙</strong>. Celkově vyhrává hráč s nejvíce EcoCoiny!</p>
       </div>
     </div>
   </section>

@@ -215,5 +215,55 @@
     "title": "Czech Dream 🎬",
     "desc": "Koukáš na dokumentární film Český sen. Marketing je mocný.",
     "coins": 1
+  },
+  {
+    "id": "rt-emp-1",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Káva v kuchyňce na Lipové ☕",
+    "desc": "Krátká debata s kolegy o výzkumu, počasí i brněnské MHD.",
+    "coins": 1
+  },
+  {
+    "id": "rt-emp-2",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Výhled do zelených Pisárek 🌳",
+    "desc": "Chvíle ticha mezi dvěma přednáškami v P101.",
+    "coins": 1
+  },
+  {
+    "id": "rt-emp-3",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Oběd v bistru na fakultě 🍽️",
+    "desc": "Nemusíš nikam daleko — energie na odpolední seminář doplněna.",
+    "coins": 1
+  },
+  {
+    "id": "rt-emp-4",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Prázdná knihovna po zápočtech 📚",
+    "desc": "Klid na čtení nových studií bez hledání volné zásuvky.",
+    "coins": 1
+  },
+  {
+    "id": "rt-emp-5",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Pokec na děkanátě 💬",
+    "desc": "Všechna razítka vyřízena s úsměvem.",
+    "coins": 1
   }
 ]

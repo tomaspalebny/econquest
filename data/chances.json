@@ -160,5 +160,71 @@
     "desc": "Wifi nejede, nemůžeš nakupovat online. Ušetřil jsi!",
     "coins": 2,
     "feedback": "Nucená úspora je taky úspora! +2"
+  },
+  {
+    "id": "ch-emp-1",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Publikační odměna! 🏆",
+    "desc": "Tvůj článek prošel recenzním řízením v Q1 časopisu.",
+    "coins": 4,
+    "feedback": "Excelentní věda na ECON MUNI!"
+  },
+  {
+    "id": "ch-emp-2",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Schválená konference 🌍",
+    "desc": "Cestovní grant na zahraniční konferenci byl schválen.",
+    "coins": 3,
+    "feedback": "Skvělá příležitost pro mezinárodní spolupráci."
+  },
+  {
+    "id": "ch-emp-3",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Ztracený klíč od učebny 🔑",
+    "desc": "Musíš zpátky na vrátnici pro náhradní svazek.",
+    "coins": -1,
+    "feedback": "Malé zdržení před přednáškou."
+  },
+  {
+    "id": "ch-emp-4",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Káva od kolegy ☕",
+    "desc": "Kolega přinesl výběrovou kávu do kuchyňky.",
+    "coins": 2,
+    "feedback": "Nejlepší benefit na patře!"
+  },
+  {
+    "id": "ch-emp-5",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Pochvala v předmětové anketě ⭐",
+    "desc": "Studenti ocenili tvoji srozumitelnou a vtipnou výuku.",
+    "coins": 3,
+    "feedback": "Tohle zahřeje u srdce víc než tabulka v Excelu."
+  },
+  {
+    "id": "ch-emp-6",
+    "mode": "employee",
+    "tags": [
+      "econ-muni"
+    ],
+    "title": "Nečekaná revize rozpočtu 📉",
+    "desc": "Je potřeba přepočítat tabulku nákladů projektu.",
+    "coins": -2,
+    "feedback": "Excel si vzal daň z tvého odpoledne."
   }
 ]
