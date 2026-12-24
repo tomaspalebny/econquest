@@ -6,6 +6,9 @@ import { gameState } from './game-engine.js';
 import { playSound } from './audio.js';
 import { moveToken, updateTileStates, renderHUD, scrollToPlayer } from './board-renderer.js';
 import { handleTile } from './modal.js';
+import { handleJobTurn } from './specials.js';
+import { nextTurn } from './game-engine.js';
+import { rules } from './game-data.js';
 
 // Rotations that bring each face to the front (matching CSS .face-1..6 transforms):
 // face-1: Y(0) -> (0,0), face-2: Y(180) -> (0,180), face-3: Y(90) -> (0,-90),
@@ -33,6 +36,14 @@ export async function rollDice() {
   const shopBtn = document.getElementById('btn-shop');
   if (btn) btn.disabled = true;
   if (shopBtn) shopBtn.disabled = true;
+  const unlock = () => { rolling = false; if (btn) btn.disabled = false; if (shopBtn) shopBtn.disabled = false; };
+
+  // Brigáda: hráč může místo hodu odpracovat směnu.
+  if (await handleJobTurn(player)) {
+    unlock();
+    nextTurn();
+    return;
+  }
 
   playSound('dice');
   const overlay = document.getElementById('dice-overlay');
@@ -63,6 +74,10 @@ export async function rollDice() {
     label = `${label} + ${player.diceBoost} = ${totalSteps}`;
     player.diceBoost = 0;
   }
+  if (gameState.quick) {
+    totalSteps += rules.quick.diceBonus;
+    label = `${label} + ${rules.quick.diceBonus} = ${totalSteps}`;
+  }
 
   const rotation = FACE_ROTATIONS[baseRoll];
   if (cube) {
@@ -85,11 +100,11 @@ export async function rollDice() {
   if (resultEl) resultEl.classList.remove('show');
 
   await new Promise(r => setTimeout(r, 250));
-  await handleMove(player, totalSteps);
-
-  rolling = false;
-  if (btn) btn.disabled = false;
-  if (shopBtn) shopBtn.disabled = false;
+  try {
+    await handleMove(player, totalSteps);
+  } finally {
+    unlock();
+  }
 }
 
 export async function handleMove(player, steps) {

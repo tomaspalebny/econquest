@@ -2,7 +2,8 @@
    ECONQUEST v4 — Registration
    ============================================================ */
 
-import { AVATARS, PLAYER_COLORS } from './game-data.js';
+import { AVATARS, PLAYER_COLORS, rules } from './game-data.js';
+import { initLearning } from './learning.js';
 import { registerPlayer, startGameSession } from './api-client.js';
 import { showScreen } from './screen-manager.js';
 import { buildBoard } from './board-renderer.js';
@@ -107,6 +108,10 @@ async function handleStartGame() {
       if (!nameEl || !schoolEl) continue;
       const name = nameEl.value.trim();
       const school = schoolEl.value;
+      if (!/^[\p{L}\p{N}_ .,'!?+-]{1,24}$/u.test(name)) {
+        showQuickMessage(`Přezdívka hráče ${i + 1}: jen písmena, čísla a běžná interpunkce`);
+        return;
+      }
       if (!name || !school) {
         showQuickMessage(`Vyplň jméno a školu pro hráče ${i + 1}`);
         return;
@@ -118,7 +123,7 @@ async function handleStartGame() {
         mode: selectedMode,
         avatar: registrations[i].avatar,
         color: PLAYER_COLORS[i % PLAYER_COLORS.length],
-        coins: 10,
+        coins: rules.startCoins ?? 10,
         tile: 0,
         finished: false,
         skipTurn: false,
@@ -137,6 +142,7 @@ async function handleStartGame() {
         gameId: null,
         sessionToken: null
       });
+      initLearning(players[players.length - 1]);
     }
 
     // API registration (best effort, non-blocking fallback if offline)
@@ -144,7 +150,7 @@ async function handleStartGame() {
       const reg = await registerPlayer(p.name, p.school);
       if (reg && reg.player_id) {
         p.apiId = reg.player_id;
-        const session = await startGameSession(p.apiId);
+        const session = await startGameSession(p.apiId, p.mode);
         if (session && session.game_id) {
           p.gameId = session.game_id;
           p.sessionToken = session.session_token;
@@ -154,7 +160,7 @@ async function handleStartGame() {
 
     buildBoard();
     showScreen('gameboard');
-    await startGame(players, selectedMode);
+    await startGame(players, selectedMode, !!document.getElementById('quick-mode')?.checked);
   } finally {
     if (playBtn) {
       playBtn.disabled = false;

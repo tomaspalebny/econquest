@@ -1,7 +1,9 @@
 [
   {
     "id": "qz-1",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Co se stane, když vláda vytiskne dvakrát víc peněz?",
     "opts": [
       "Vzroste inflace",
@@ -17,7 +19,9 @@
   },
   {
     "id": "qz-2",
-    "tags": [],
+    "tags": [
+      "makroekonomie"
+    ],
     "q": "Co je HDP?",
     "opts": [
       "Hrubý domácí produkt",
@@ -33,7 +37,9 @@
   },
   {
     "id": "qz-3",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Co je inflace?",
     "opts": [
       "Růst cenové hladiny",
@@ -49,7 +55,9 @@
   },
   {
     "id": "qz-4",
-    "tags": [],
+    "tags": [
+      "trh"
+    ],
     "q": "Kdo je spotřebitel?",
     "opts": [
       "Ten, kdo kupuje zboží",
@@ -65,7 +73,9 @@
   },
   {
     "id": "qz-5",
-    "tags": [],
+    "tags": [
+      "spotřebitel"
+    ],
     "q": "Proč je diamant dražší než voda?",
     "opts": [
       "Mezní užitek",
@@ -81,7 +91,9 @@
   },
   {
     "id": "qz-6",
-    "tags": [],
+    "tags": [
+      "informace a riziko"
+    ],
     "q": "Co je morální hazard?",
     "opts": [
       "Pojištění vede k riskantnějšímu chování",
@@ -97,7 +109,9 @@
   },
   {
     "id": "qz-7",
-    "tags": [],
+    "tags": [
+      "dějiny ekonomie"
+    ],
     "q": "Kdo napsal Bohatství národů?",
     "opts": [
       "Adam Smith",
@@ -113,7 +127,9 @@
   },
   {
     "id": "qz-8",
-    "tags": [],
+    "tags": [
+      "teorie her"
+    ],
     "q": "Co je Nashova rovnováha?",
     "opts": [
       "Nikdo nemůže zlepšit pozici změnou strategie",
@@ -129,7 +145,9 @@
   },
   {
     "id": "qz-9",
-    "tags": [],
+    "tags": [
+      "hospodářská politika"
+    ],
     "q": "Co je fiskální politika?",
     "opts": [
       "Vládní příjmy a výdaje",
@@ -144,24 +162,10 @@
     "mode": "maturant"
   },
   {
-    "id": "qz-10",
-    "tags": [],
-    "q": "Co je monopol?",
-    "opts": [
-      "Jediný prodejce na trhu",
-      "Desková hra",
-      "Státní podnik",
-      "Velká firma"
-    ],
-    "correct": 0,
-    "diff": 2,
-    "reward": 3,
-    "explain": "Monopol = tržní struktura s jediným prodejcem, který určuje cenu. (A taky desková hra!)",
-    "mode": "maturant"
-  },
-  {
     "id": "qz-11",
-    "tags": [],
+    "tags": [
+      "hospodářská politika"
+    ],
     "q": "Co je Phillipsova křivka?",
     "opts": [
       "Inverzní vztah inflace a nezaměstnanosti",
@@ -173,11 +177,13 @@
     "diff": 3,
     "reward": 4,
     "explain": "Phillipsova křivka ukazuje, že nižší nezaměstnanost často znamená vyšší inflaci a naopak.",
-    "mode": "student"
+    "mode": "maturant"
   },
   {
     "id": "qz-12",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Co je likvidní past?",
     "opts": [
       "Monetární politika ztrácí účinnost",
@@ -189,11 +195,13 @@
     "diff": 3,
     "reward": 4,
     "explain": "V likvidní pasti jsou úrokové sazby tak nízké, že další snižování už nestimuluje ekonomiku.",
-    "mode": "student"
+    "mode": "maturant"
   },
   {
     "id": "qz-13",
-    "tags": [],
+    "tags": [
+      "mezinárodní obchod"
+    ],
     "q": "Co je komparativní výhoda?",
     "opts": [
       "I méně efektivní země profituje ze specializace",
@@ -205,11 +213,13 @@
     "diff": 3,
     "reward": 4,
     "explain": "David Ricardo ukázal, že i méně produktivní země může profitovat z obchodu, pokud se specializuje.",
-    "mode": "student"
+    "mode": "maturant"
   },
   {
     "id": "qz-14",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Co je kvantitativní uvolňování?",
     "opts": [
       "Centrální banka nakupuje aktiva pro zvýšení nabídky peněz",
@@ -221,11 +231,13 @@
     "diff": 3,
     "reward": 4,
     "explain": "QE = centrální banka nakupuje dluhopisy a jiná aktiva, čímž pumpuje peníze do ekonomiky.",
-    "mode": "student"
+    "mode": "maturant"
   },
   {
     "id": "qz-15",
-    "tags": [],
+    "tags": [
+      "trh"
+    ],
     "q": "V seriálu Breaking Bad Walt 'vaří'. Co je v ekonomii 'šedá ekonomika'?",
     "opts": [
       "Ekonomická aktivita mimo oficiální statistiky",
@@ -241,7 +253,9 @@
   },
   {
     "id": "qz-16",
-    "tags": [],
+    "tags": [
+      "tržní struktury"
+    ],
     "q": "V Hunger Games má Kapitol monopol na zdroje. Co je to monopol?",
     "opts": [
       "Jeden prodejce ovládá celý trh",
@@ -257,7 +271,9 @@
   },
   {
     "id": "qz-17",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Mr. Beast rozdává peníze. Co se stane s inflací, když se lokálně zvýší množství peněz?",
     "opts": [
       "Lokálně se zvýší ceny",
@@ -273,7 +289,9 @@
   },
   {
     "id": "qz-18",
-    "tags": [],
+    "tags": [
+      "informace a riziko"
+    ],
     "q": "Ve Hře o trůny se říká 'A Lannister always pays his debts.' Co je to v ekonomii?",
     "opts": [
       "Kreditní historie a reputace na trhu",
@@ -289,7 +307,9 @@
   },
   {
     "id": "qz-19",
-    "tags": [],
+    "tags": [
+      "trh"
+    ],
     "q": "Co je to 'neviditelná ruka trhu'?",
     "opts": [
       "Regulace státu",
@@ -304,40 +324,10 @@
     "mode": "both"
   },
   {
-    "id": "qz-20",
-    "tags": [],
-    "q": "Kolik obyvatel má Brno?",
-    "opts": [
-      "180 000",
-      "250 000",
-      "380 000",
-      "420 000"
-    ],
-    "correct": 2,
-    "diff": 1,
-    "reward": 2,
-    "explain": "Brno má přibližně 380 tisíc obyvatel a je druhé největší město ČR.",
-    "mode": "both"
-  },
-  {
-    "id": "qz-21",
-    "tags": [],
-    "q": "Co je to HDP?",
-    "opts": [
-      "Hrubý domácí produkt",
-      "Hlavní daňový příjem",
-      "Hodnota domácího podnikání",
-      "Hrubý devizový přebytek"
-    ],
-    "correct": 0,
-    "diff": 1,
-    "reward": 2,
-    "explain": "HDP (Hrubý domácí produkt) měří celkovou hodnotu všech výrobků a služeb vyrobených v zemi.",
-    "mode": "both"
-  },
-  {
     "id": "qz-22",
-    "tags": [],
+    "tags": [
+      "teorie her"
+    ],
     "q": "Který ekonom dostal Nobelovu cenu za teorii her?",
     "opts": [
       "Paul Krugman",
@@ -353,7 +343,9 @@
   },
   {
     "id": "qz-23",
-    "tags": [],
+    "tags": [
+      "makroekonomie"
+    ],
     "q": "Co je stagflace?",
     "opts": [
       "Rychlý růst ekonomiky",
@@ -365,11 +357,13 @@
     "diff": 3,
     "reward": 4,
     "explain": "Stagflace je kombinace stagnující ekonomiky a vysoké inflace — noční můra ekonomů.",
-    "mode": "student"
+    "mode": "maturant"
   },
   {
     "id": "qz-24",
-    "tags": [],
+    "tags": [
+      "daně"
+    ],
     "q": "Kolik procent DPH je základní sazba v ČR?",
     "opts": [
       "15%",
@@ -384,24 +378,10 @@
     "mode": "both"
   },
   {
-    "id": "qz-25",
-    "tags": [],
-    "q": "Ve filmu Vlk z Wall Street hraje hlavní roli:",
-    "opts": [
-      "Brad Pitt",
-      "Leonardo DiCaprio",
-      "Matt Damon",
-      "Christian Bale"
-    ],
-    "correct": 1,
-    "diff": 1,
-    "reward": 2,
-    "explain": "Leonardo DiCaprio hraje Jordana Belforta, kontroverzního burzovního makléře.",
-    "mode": "both"
-  },
-  {
     "id": "qz-26",
-    "tags": [],
+    "tags": [
+      "trh"
+    ],
     "q": "Co je to arbitráž?",
     "opts": [
       "Typ soudního sporu",
@@ -417,7 +397,9 @@
   },
   {
     "id": "qz-27",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Která měna se v ČR používá?",
     "opts": [
       "Euro",
@@ -432,24 +414,10 @@
     "mode": "both"
   },
   {
-    "id": "qz-28",
-    "tags": [],
-    "q": "Co je Phillipsova křivka?",
-    "opts": [
-      "Vztah inflace a nezaměstnanosti",
-      "Růst HDP",
-      "Devizový kurz",
-      "Výnosová křivka dluhopisů"
-    ],
-    "correct": 0,
-    "diff": 3,
-    "reward": 4,
-    "explain": "Phillipsova křivka ukazuje inverzní vztah mezi inflací a nezaměstnaností.",
-    "mode": "student"
-  },
-  {
     "id": "qz-29",
-    "tags": [],
+    "tags": [
+      "ECON MUNI"
+    ],
     "q": "Kdo se zasloužil o založení Masarykovy univerzity?",
     "opts": [
       "Edvard Beneš",
@@ -465,7 +433,9 @@
   },
   {
     "id": "qz-30",
-    "tags": [],
+    "tags": [
+      "ECON MUNI"
+    ],
     "q": "Jak se jmenuje ekonomická fakulta Masarykovy univerzity?",
     "opts": [
       "ESF MUNI",
@@ -480,40 +450,10 @@
     "mode": "both"
   },
   {
-    "id": "qz-31",
-    "tags": [],
-    "q": "Ve hře Monopoly, kolik dostaneš za průchod přes START?",
-    "opts": [
-      "100",
-      "150",
-      "200",
-      "250"
-    ],
-    "correct": 2,
-    "diff": 1,
-    "reward": 2,
-    "explain": "V klasickém Monopoly dostáváš 200 za průchod přes START.",
-    "mode": "both"
-  },
-  {
-    "id": "qz-32",
-    "tags": [],
-    "q": "Co je to kvantitativní uvolňování (QE)?",
-    "opts": [
-      "Tisk peněz centrální bankou",
-      "Snížení daní",
-      "Zvýšení úrokových sazeb",
-      "Privatizace bank"
-    ],
-    "correct": 0,
-    "diff": 3,
-    "reward": 4,
-    "explain": "QE je nekonvenční nástroj měnové politiky, kdy centrální banka nakupuje aktiva a 'pumpuje' peníze do ekonomiky.",
-    "mode": "student"
-  },
-  {
     "id": "qz-33",
-    "tags": [],
+    "tags": [
+      "Brno"
+    ],
     "q": "Který pivovar sídlí u Mendlova náměstí?",
     "opts": [
       "Pilsner Urquell",
@@ -528,24 +468,10 @@
     "mode": "both"
   },
   {
-    "id": "qz-34",
-    "tags": [],
-    "q": "Co je to morální hazard?",
-    "opts": [
-      "Podvod na pojišťovnu",
-      "Riskování, protože důsledky nese někdo jiný",
-      "Neetické investování",
-      "Insider trading"
-    ],
-    "correct": 1,
-    "diff": 2,
-    "reward": 3,
-    "explain": "Morální hazard nastává, když někdo riskuje víc, protože ví, že náklady ponese někdo jiný.",
-    "mode": "maturant"
-  },
-  {
     "id": "qz-35",
-    "tags": [],
+    "tags": [
+      "peníze a inflace"
+    ],
     "q": "Jaký je symbol české koruny?",
     "opts": [
       "Kč",
@@ -780,7 +706,7 @@
     "id": "qz-emp-1",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Kdy vznikla Ekonomicko-správní fakulta MUNI a čím byla výjimečná?",
     "opts": [
@@ -798,7 +724,7 @@
     "id": "qz-emp-2",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Kolik zaměstnanců zhruba působí na ECON MUNI podle oficiálních stránek fakulty?",
     "opts": [
@@ -816,7 +742,7 @@
     "id": "qz-emp-3",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Jaké tři klíčové hodnoty zdůrazňuje ECON MUNI v sekci O nás?",
     "opts": [
@@ -834,7 +760,7 @@
     "id": "qz-emp-4",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Jaké evropské ocenění za péči o výzkumné a akademické pracovníky ECON MUNI drží?",
     "opts": [
@@ -852,7 +778,7 @@
     "id": "qz-emp-5",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Koho pravidelně podporuje tradiční fakultní benefiční bufet Vánoční Dobroden?",
     "opts": [
@@ -870,7 +796,7 @@
     "id": "qz-emp-6",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Kromě češtiny a angličtiny se na ECON MUNI studuje také v jakém dalším světovém jazyce?",
     "opts": [
@@ -888,7 +814,7 @@
     "id": "qz-emp-7",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Která pětice tvoří hlavní odborné katedry ECON MUNI?",
     "opts": [
@@ -906,7 +832,7 @@
     "id": "qz-emp-8",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Kdo je děkanem Ekonomicko-správní fakulty MUNI (uvedeným i u Strategického záměru fakulty)?",
     "opts": [
@@ -924,7 +850,7 @@
     "id": "qz-emp-9",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Kolik absolventů už vyšlo z ECON MUNI od roku 1994?",
     "opts": [
@@ -942,7 +868,7 @@
     "id": "qz-emp-10",
     "mode": "employee",
     "tags": [
-      "econ-muni"
+      "ECON MUNI"
     ],
     "q": "Pro jakou věkovou skupinu pořádá MUNI (ve spolupráci s fakultami včetně ECON MUNI) program MjUNI?",
     "opts": [
@@ -955,5 +881,928 @@
     "diff": 2,
     "reward": 3,
     "explain": "Dětská a mládežnická univerzita MjUNI otevírá brány fakulty nadšeným žákům od 9 do 18 let."
+  },
+  {
+    "id": "st-1",
+    "tags": [
+      "principy ekonomie"
+    ],
+    "q": "Podle Mankiwa „racionální lidé uvažují na okraji“. Co to znamená?",
+    "opts": [
+      "Porovnávají dodatečný přínos a dodatečné náklady další jednotky",
+      "Rozhodují se podle průměrných nákladů",
+      "Vybírají vždy extrémní řešení",
+      "Ignorují ceny a řídí se zvykem"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Rozhodnutí o další hodině učení dává smysl, pokud mezní přínos ≥ mezní náklad. Průměr tu nerozhoduje.",
+    "mode": "student"
+  },
+  {
+    "id": "st-2",
+    "tags": [
+      "náklady obětované příležitosti"
+    ],
+    "q": "Jdeš na magistra místo práce za 35 000 Kč měsíčně. Školné je 0, koleje stojí stejně jako nájem v práci. Jaké jsou roční ekonomické náklady studia?",
+    "opts": [
+      "420 000 Kč ušlé mzdy",
+      "0 Kč, školné je zdarma",
+      "Cena kolejí",
+      "420 000 Kč + nájem"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Bydlet musíš v obou variantách, takže se neliší. Rozhoduje ušlá mzda 12 × 35 000.",
+    "mode": "student",
+    "why_wrong": "Bydlení není náklad studia, protože bys ho platil i v práci."
+  },
+  {
+    "id": "st-3",
+    "tags": [
+      "mezinárodní obchod"
+    ],
+    "q": "Česko vyrobí za hodinu 4 auta nebo 8 tun piva, Slovensko 1 auto nebo 4 tuny piva. Kdo má komparativní výhodu v pivu?",
+    "opts": [
+      "Slovensko",
+      "Česko",
+      "Nikdo",
+      "Oba stejně"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Náklad 1 t piva: Česko 0,5 auta, Slovensko 0,25 auta. Slovensko obětuje méně, i když má absolutní nevýhodu ve všem.",
+    "mode": "student"
+  },
+  {
+    "id": "st-4",
+    "tags": [
+      "elasticita"
+    ],
+    "q": "Cena lístku na Kometu vzroste z 200 na 300 Kč a prodej klesne z 6 000 na 4 000. Jaká je cenová elasticita poptávky (středová metoda, v absolutní hodnotě)?",
+    "opts": [
+      "1,0",
+      "0,5",
+      "2,0",
+      "0,67"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "%ΔQ = 2000/5000 = 40 %, %ΔP = 100/250 = 40 %. E = 1, jednotková elasticita, tržby se nezmění (1,2 mil. Kč).",
+    "mode": "student"
+  },
+  {
+    "id": "st-5",
+    "tags": [
+      "elasticita"
+    ],
+    "q": "Kavárna u fakulty zdraží espresso a tržby jí vzrostou. Co z toho plyne?",
+    "opts": [
+      "Poptávka je v tomto rozsahu neelastická",
+      "Poptávka je elastická",
+      "Espresso je méněcenný statek",
+      "Nabídka je dokonale elastická"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Při |E| < 1 klesne množství procentně méně, než vzroste cena, takže tržby rostou.",
+    "mode": "student"
+  },
+  {
+    "id": "st-6",
+    "tags": [
+      "elasticita"
+    ],
+    "q": "Důchodová elasticita poptávky po lyžařských zájezdech je 2,5. Co platí?",
+    "opts": [
+      "Jde o luxusní (normální) statek",
+      "Jde o méněcenný statek",
+      "Jde o nezbytnost",
+      "Poptávka je cenově neelastická"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "E_I > 1: s růstem důchodu se výdaje na statek zvyšují víc než proporcionálně.",
+    "mode": "student"
+  },
+  {
+    "id": "st-7",
+    "tags": [
+      "trh"
+    ],
+    "q": "Mrazy zničí úrodu jahod a zároveň influencer spustí jahodovou dietu. Co určitě víme o rovnováze?",
+    "opts": [
+      "Cena vzroste, změna množství je nejistá",
+      "Cena i množství vzrostou",
+      "Množství klesne, cena nejistá",
+      "Nic, posuny se vyruší"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Nabídka doleva (P↑, Q↓) a poptávka doprava (P↑, Q↑). Cena roste v obou případech, množství závisí na velikosti posunů.",
+    "mode": "student",
+    "figure": "sd-both"
+  },
+  {
+    "id": "st-8",
+    "tags": [
+      "regulace cen"
+    ],
+    "q": "Město zavede strop nájemného pod rovnovážnou úrovní. Co se v krátkém období stane nejspíš?",
+    "opts": [
+      "Převis poptávky, fronty a horší údržba bytů",
+      "Převis nabídky bytů",
+      "Nic, pokud je strop závazný",
+      "Růst nabídky bytů"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Závazný strop drží cenu pod rovnováhou. Qd > Qs, byty se přidělují jinak než cenou (známosti, čekání) a v dlouhém období nabídka ještě klesá.",
+    "mode": "student"
+  },
+  {
+    "id": "st-9",
+    "tags": [
+      "daně"
+    ],
+    "q": "Na trh s energetickými nápoji se uvalí spotřební daň 10 Kč/ks. Poptávka je velmi neelastická, nabídka elastická. Kdo nese většinu daně?",
+    "opts": [
+      "Kupující",
+      "Prodávající",
+      "Stát",
+      "Rozdělí se vždy napůl"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Daňové břemeno nese ta strana trhu, která je méně elastická. Nezáleží na tom, kdo daň formálně odvádí.",
+    "mode": "student"
+  },
+  {
+    "id": "st-10",
+    "tags": [
+      "daně"
+    ],
+    "q": "Proč mrtvá váha (deadweight loss) daně roste se čtvercem sazby?",
+    "opts": [
+      "Trojúhelník ztráty roste s výškou i šířkou zároveň",
+      "Protože stát vybere méně",
+      "Protože roste inflace",
+      "Neroste, je konstantní"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Dvojnásobná daň zvětší výšku i základnu trojúhelníku zhruba dvakrát, takže plocha vzroste asi čtyřikrát.",
+    "mode": "student"
+  },
+  {
+    "id": "st-11",
+    "tags": [
+      "přebytky"
+    ],
+    "q": "Poptávka P = 100 − Q, nabídka P = Q. Jaký je přebytek spotřebitele v rovnováze?",
+    "opts": [
+      "1 250",
+      "2 500",
+      "5 000",
+      "625"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Rovnováha Q = 50, P = 50. Přebytek spotřebitele = ½ · 50 · (100 − 50) = 1 250.",
+    "mode": "student",
+    "type": "number",
+    "answer": 1250,
+    "tolerance": 0
+  },
+  {
+    "id": "st-12",
+    "tags": [
+      "externality a veřejné statky"
+    ],
+    "q": "Továrna u Svratky znečišťuje vodu. Jaké je učebnicové řešení podle Pigoua?",
+    "opts": [
+      "Daň ve výši mezních externích nákladů",
+      "Dotace výroby",
+      "Zákaz všech továren",
+      "Cenový strop na výrobky"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Pigouovská daň zahrne externí náklad do ceny, takže soukromé optimum splyne se společenským.",
+    "mode": "student"
+  },
+  {
+    "id": "st-13",
+    "tags": [
+      "externality a veřejné statky"
+    ],
+    "q": "Coaseho teorém tvrdí, že soukromé vyjednávání vede k efektivnímu výsledku, pokud…",
+    "opts": [
+      "…jsou vlastnická práva jasná a transakční náklady nízké",
+      "…zasáhne stát",
+      "…je trh monopolní",
+      "…jsou všichni altruisté"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Pak je jedno, komu práva přidělíš, efektivní výsledek vznikne. Rozdělení práv ovlivní jen to, kdo komu zaplatí.",
+    "mode": "student"
+  },
+  {
+    "id": "st-14",
+    "tags": [
+      "externality a veřejné statky"
+    ],
+    "q": "Ohňostroj na Petrově je příklad…",
+    "opts": [
+      "Veřejného statku (nevylučitelný, nerivalitní)",
+      "Soukromého statku",
+      "Společného zdroje",
+      "Klubového statku"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Nikomu nezabráníš ve sledování a tvůj pohled nikomu neubere. Hrozí proto free-riding.",
+    "mode": "student"
+  },
+  {
+    "id": "st-15",
+    "tags": [
+      "externality a veřejné statky"
+    ],
+    "q": "Rybník, kde může lovit každý, a ryb ubývá. Co to je?",
+    "opts": [
+      "Tragédie obecní pastviny (společný zdroj)",
+      "Veřejný statek",
+      "Přirozený monopol",
+      "Pozitivní externalita"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Společný zdroj je rivalitní a nevylučitelný. Každý loví víc, než je společensky optimální.",
+    "mode": "student"
+  },
+  {
+    "id": "st-16",
+    "tags": [
+      "náklady"
+    ],
+    "q": "Firma má fixní náklady 1 000 a variabilní VC = 10Q. Jaké jsou průměrné celkové náklady při Q = 100?",
+    "opts": [
+      "20",
+      "10",
+      "110",
+      "1 100"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "ATC = (FC + VC)/Q = (1000 + 1000)/100 = 20.",
+    "mode": "student",
+    "type": "number",
+    "answer": 20,
+    "tolerance": 0
+  },
+  {
+    "id": "st-17",
+    "tags": [
+      "náklady"
+    ],
+    "q": "Křivka mezních nákladů (MC) protíná průměrné celkové náklady (ATC)…",
+    "opts": [
+      "…v jejich minimu",
+      "…v jejich maximu",
+      "…nikdy",
+      "…v bodě nulové produkce"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Když MC < ATC, průměr klesá. Když MC > ATC, průměr roste. Proto se protnou v minimu ATC.",
+    "mode": "student"
+  },
+  {
+    "id": "st-18",
+    "tags": [
+      "dokonalá konkurence"
+    ],
+    "q": "Firma v dokonalé konkurenci v krátkém období dočasně ukončí výrobu, když…",
+    "opts": [
+      "P < minimum AVC",
+      "P < minimum ATC",
+      "P = MC",
+      "Má účetní ztrátu"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Fixní náklady jsou v krátkém období utopené. Vyrábět se vyplatí, dokud cena kryje aspoň variabilní náklady.",
+    "mode": "student",
+    "why_wrong": "P < min ATC znamená ztrátu, ale pokud P > AVC, výroba část fixních nákladů pokryje."
+  },
+  {
+    "id": "st-19",
+    "tags": [
+      "dokonalá konkurence"
+    ],
+    "q": "Jaký je dlouhodobý ekonomický zisk firem v dokonalé konkurenci?",
+    "opts": [
+      "Nulový",
+      "Kladný",
+      "Záporný",
+      "Rovný účetnímu zisku"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Volný vstup do odvětví stlačí cenu na minimum ATC. Účetní zisk může být kladný, ekonomický je nulový.",
+    "mode": "student"
+  },
+  {
+    "id": "st-20",
+    "tags": [
+      "tržní struktury"
+    ],
+    "q": "Monopol čelí poptávce P = 20 − Q a má MC = 4. Jaké množství zvolí?",
+    "opts": [
+      "8",
+      "16",
+      "10",
+      "4"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "MR = 20 − 2Q = 4, z toho Q = 8 a P = 12. V dokonalé konkurenci by bylo Q = 16.",
+    "mode": "student",
+    "type": "number",
+    "answer": 8,
+    "tolerance": 0
+  },
+  {
+    "id": "st-21",
+    "tags": [
+      "tržní struktury"
+    ],
+    "q": "Proč je u monopolu mezní příjem nižší než cena?",
+    "opts": [
+      "Aby prodal další kus, musí snížit cenu všech kusů",
+      "Kvůli daním",
+      "Protože MC roste",
+      "Není, MR = P"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Klesající poptávka znamená, že snížení ceny se týká i dosud prodaných jednotek.",
+    "mode": "student"
+  },
+  {
+    "id": "st-22",
+    "tags": [
+      "tržní struktury"
+    ],
+    "q": "Studentská sleva v kině je příklad…",
+    "opts": [
+      "Cenové diskriminace",
+      "Dumpingu",
+      "Kartelu",
+      "Cenového stropu"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Firma účtuje různým skupinám různé ceny podle jejich ochoty platit, tedy podle elasticity poptávky.",
+    "mode": "student"
+  },
+  {
+    "id": "st-23",
+    "tags": [
+      "teorie her"
+    ],
+    "q": "Dva bufety na Lipové: když oba drží cenu, každý vydělá 10. Když jeden zlevní, vydělá 15 a druhý 2. Když zlevní oba, má každý 5. Nashova rovnováha je…",
+    "opts": [
+      "Oba zlevní",
+      "Oba drží cenu",
+      "Jen jeden zlevní",
+      "Neexistuje"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Zlevnit je dominantní strategie (15 > 10 a 5 > 2). Vězňovo dilema, proto jsou kartely nestabilní.",
+    "mode": "student"
+  },
+  {
+    "id": "st-24",
+    "tags": [
+      "tržní struktury"
+    ],
+    "q": "Co je typické pro monopolistickou konkurenci (kavárny v Brně)?",
+    "opts": [
+      "Diferencovaný produkt a volný vstup",
+      "Jediný prodejce",
+      "Homogenní produkt",
+      "Vysoké bariéry vstupu"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Každá kavárna má trochu tržní síly díky odlišnosti, ale v dlouhém období vstup stlačí zisk k nule.",
+    "mode": "student"
+  },
+  {
+    "id": "st-25",
+    "tags": [
+      "spotřebitel"
+    ],
+    "q": "Spotřebitel je v optimu, když…",
+    "opts": [
+      "MU_x / P_x = MU_y / P_y",
+      "MU_x = MU_y",
+      "Utratí nejméně",
+      "P_x = P_y"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Poslední koruna musí přinést stejný užitek v každém statku. Tečna indiferenční křivky a rozpočtové linie.",
+    "mode": "student"
+  },
+  {
+    "id": "st-26",
+    "tags": [
+      "spotřebitel"
+    ],
+    "q": "Zdraží-li statek, substituční efekt vždy vede k…",
+    "opts": [
+      "Nižší spotřebě tohoto statku",
+      "Vyšší spotřebě",
+      "Žádné změně",
+      "Záleží na důchodu"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Substituční efekt je vždy proti směru ceny. U Giffenova statku ho přebije silný opačný důchodový efekt.",
+    "mode": "student"
+  },
+  {
+    "id": "st-27",
+    "tags": [
+      "trh práce"
+    ],
+    "q": "Firma najímá pracovníky, dokud…",
+    "opts": [
+      "Hodnota mezního produktu práce = mzda",
+      "Průměrný produkt = mzda",
+      "Zisk je nulový",
+      "MP práce je maximální"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "VMPL = P · MPL. Další pracovník se vyplatí, dokud přidá víc hodnoty, než stojí.",
+    "mode": "student"
+  },
+  {
+    "id": "st-28",
+    "tags": [
+      "makroekonomie"
+    ],
+    "q": "Co se NEZAPOČÍTÁ do HDP ČR?",
+    "opts": [
+      "Nákup ojetého auta od souseda",
+      "Nové auto ze Škodovky",
+      "Plat učitele",
+      "Nová dálnice"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "HDP měří hodnotu nově vyrobených finálních statků a služeb za období. Ojeté auto už bylo započítáno dřív.",
+    "mode": "student"
+  },
+  {
+    "id": "st-29",
+    "tags": [
+      "makroekonomie"
+    ],
+    "q": "Nominální HDP vzrostl o 7 %, deflátor HDP o 4 %. O kolik přibližně vzrostl reálný HDP?",
+    "opts": [
+      "3 %",
+      "11 %",
+      "7 %",
+      "1,75 %"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Reálný růst ≈ nominální růst − růst cenové hladiny.",
+    "mode": "student"
+  },
+  {
+    "id": "st-30",
+    "tags": [
+      "peníze a inflace"
+    ],
+    "q": "Hypotéka má nominální úrok 5 % a inflace je 3 %. Jaký je přibližný reálný úrok?",
+    "opts": [
+      "2 %",
+      "8 %",
+      "15 %",
+      "1,67 %"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Fisherova rovnice: r ≈ i − π. Inflace dlužníkovi pomáhá, věřiteli škodí.",
+    "mode": "student"
+  },
+  {
+    "id": "st-31",
+    "tags": [
+      "peníze a inflace"
+    ],
+    "q": "Rovnice směny MV = PY. Pokud je V stálé a Y roste o 2 %, jak rychle musí růst M pro nulovou inflaci?",
+    "opts": [
+      "2 %",
+      "0 %",
+      "4 %",
+      "Nezáleží"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Procentní změny: %M + %V = %P + %Y. Nulová inflace tedy vyžaduje %M = %Y.",
+    "mode": "student"
+  },
+  {
+    "id": "st-32",
+    "tags": [
+      "peníze a inflace"
+    ],
+    "q": "Banky drží povinné rezervy 10 % a nic navíc. Jaký je jednoduchý peněžní multiplikátor?",
+    "opts": [
+      "10",
+      "0,1",
+      "100",
+      "1"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Multiplikátor = 1 / poměr rezerv = 1/0,1. Ve skutečnosti je menší, protože lidé drží hotovost a banky rezervy navíc.",
+    "mode": "student",
+    "type": "number",
+    "answer": 10,
+    "tolerance": 0
+  },
+  {
+    "id": "st-33",
+    "tags": [
+      "trh práce"
+    ],
+    "q": "Absolvent hledající první práci je příklad nezaměstnanosti…",
+    "opts": [
+      "Frikční",
+      "Cyklické",
+      "Strukturální z technologií",
+      "Sezónní"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Frikční nezaměstnanost vzniká párováním pracovníků a míst. Je přirozenou součástí fungujícího trhu.",
+    "mode": "student"
+  },
+  {
+    "id": "st-34",
+    "tags": [
+      "makroekonomie"
+    ],
+    "q": "Mezní sklon ke spotřebě je 0,8. Jak velký je jednoduchý výdajový multiplikátor?",
+    "opts": [
+      "5",
+      "0,8",
+      "1,25",
+      "8"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "1/(1 − MPC) = 1/0,2 = 5. Daně, dovoz a vytěsňování ho v realitě zmenšují.",
+    "mode": "student",
+    "type": "number",
+    "answer": 5,
+    "tolerance": 0
+  },
+  {
+    "id": "st-35",
+    "tags": [
+      "hospodářská politika"
+    ],
+    "q": "Vláda zvýší výdaje financované dluhem a zvýší se úrokové sazby. Investice firem klesnou. Jak se tomu říká?",
+    "opts": [
+      "Vytěsňování (crowding out)",
+      "Likvidní past",
+      "Ricardiánská ekvivalence",
+      "Monetizace dluhu"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Vládní poptávka po úsporách zvedne úrok a omezí soukromé investice.",
+    "mode": "student"
+  },
+  {
+    "id": "st-36",
+    "tags": [
+      "hospodářská politika"
+    ],
+    "q": "Podle rozšířené Phillipsovy křivky (Friedman–Phelps) v dlouhém období…",
+    "opts": [
+      "Neexistuje trvalý trade-off mezi inflací a nezaměstnaností",
+      "Vyšší inflace trvale sníží nezaměstnanost",
+      "Nezaměstnanost je vždy nulová",
+      "Inflace nezávisí na penězích"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Očekávání se přizpůsobí a nezaměstnanost se vrátí k přirozené míře. Dlouhodobá Phillipsova křivka je svislá.",
+    "mode": "student"
+  },
+  {
+    "id": "st-37",
+    "tags": [
+      "makroekonomie"
+    ],
+    "q": "Ropný šok zvýší výrobní náklady v celé ekonomice. Co nastane v modelu AD–AS?",
+    "opts": [
+      "Posun krátkodobé AS doleva: stagflace",
+      "Posun AD doprava",
+      "Posun dlouhodobé AS doprava",
+      "Deflace a boom"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Nákladový šok přináší vyšší ceny i nižší produkt. Centrální banka pak volí mezi inflací a výstupem.",
+    "mode": "student"
+  },
+  {
+    "id": "st-38",
+    "tags": [
+      "mezinárodní obchod"
+    ],
+    "q": "Big Mac stojí v ČR 120 Kč a v USA 5 USD. Jaký kurz CZK/USD implikuje parita kupní síly?",
+    "opts": [
+      "24 Kč/USD",
+      "600 Kč/USD",
+      "0,04 Kč/USD",
+      "120 Kč/USD"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "PPP: e = P_domácí / P_zahraniční = 120 / 5. Pokud je tržní kurz vyšší, koruna je podle PPP podhodnocená.",
+    "mode": "student",
+    "type": "number",
+    "answer": 24,
+    "tolerance": 0
+  },
+  {
+    "id": "st-39",
+    "tags": [
+      "mezinárodní obchod"
+    ],
+    "q": "V otevřené ekonomice platí identita S − I = NX. Co znamená, že ČR má přebytek obchodní bilance?",
+    "opts": [
+      "Národní úspory převyšují domácí investice",
+      "Investice převyšují úspory",
+      "Vláda má přebytek",
+      "Koruna posiluje"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Přebytek NX je zrcadlem čistého odlivu kapitálu (NCO). Země půjčuje zbytek světa.",
+    "mode": "student"
+  },
+  {
+    "id": "st-40",
+    "tags": [
+      "růst"
+    ],
+    "q": "Proč chudší země mohou růst rychleji než bohaté (catch-up efekt)?",
+    "opts": [
+      "Klesající mezní produkt kapitálu",
+      "Mají víc peněz",
+      "Mají nižší daně",
+      "Neplatí to nikdy"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Malá zásoba kapitálu znamená, že každá další jednotka přidá hodně produktu.",
+    "mode": "student"
+  },
+  {
+    "id": "st-41",
+    "tags": [
+      "informace a riziko"
+    ],
+    "q": "Pojišťovna zjistí, že pojištění kupují hlavně ti nejrizikovější. To je…",
+    "opts": [
+      "Nepříznivý výběr",
+      "Morální hazard",
+      "Signalizace",
+      "Cenová diskriminace"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Nepříznivý výběr vzniká z asymetrie informací před uzavřením smlouvy. Morální hazard jde o chování po ní.",
+    "mode": "student"
+  },
+  {
+    "id": "st-42",
+    "tags": [
+      "informace a riziko"
+    ],
+    "q": "Proč může diplom fungovat jako signál, i kdyby škola nic nenaučila?",
+    "opts": [
+      "Získat ho je levnější pro schopnější lidi",
+      "Protože ho zaměstnavatelé milují",
+      "Kvůli zákonu",
+      "Nemůže"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Spenceův model signalizace: diplom odliší typy, pokud jeho náklad klesá se schopností.",
+    "mode": "student"
+  },
+  {
+    "id": "st-43",
+    "tags": [
+      "spotřebitel"
+    ],
+    "q": "Kamarád říká: „Mám permanentku do posilovny, tak tam musím chodit, i když mě to nebaví.“ Kde je chyba?",
+    "opts": [
+      "Permanentka je utopený náklad, rozhoduje jen budoucí přínos a náklad",
+      "Nikde, je to racionální",
+      "Měl by koupit dražší",
+      "Chyba je v ceně"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 4,
+    "explain": "Peníze za permanentku jsou pryč v každém případě. Mají se porovnat jen budoucí přínosy a náklady návštěvy.",
+    "mode": "student"
+  },
+  {
+    "id": "st-44",
+    "tags": [
+      "trh"
+    ],
+    "q": "Kamarád tvrdí: „Když zdraží benzín, poptávka po benzínu klesne, takže cena zase spadne.“ Kde je chyba?",
+    "opts": [
+      "Plete posun poptávky s pohybem po křivce",
+      "Nikde",
+      "Benzín je Giffenův statek",
+      "Cena nikdy neklesá"
+    ],
+    "correct": 0,
+    "diff": 3,
+    "reward": 5,
+    "explain": "Vyšší cena snižuje poptávané množství (pohyb po křivce). Poptávka jako celá křivka se tím neposouvá.",
+    "mode": "student",
+    "figure": "sd-move"
+  },
+  {
+    "id": "mt-1",
+    "tags": [
+      "trh"
+    ],
+    "q": "Před Vánoci roste zájem o kapry, ale počet kaprů je daný. Co se stane s cenou?",
+    "opts": [
+      "Vzroste",
+      "Klesne",
+      "Nezmění se",
+      "Kapři zmizí"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Poptávka se posune doprava, nabídka zůstává, takže rovnovážná cena roste.",
+    "mode": "maturant",
+    "figure": "sd-demand"
+  },
+  {
+    "id": "mt-2",
+    "tags": [
+      "náklady obětované příležitosti"
+    ],
+    "q": "Máš večer na učení na přijímačky nebo na hraní. Co je náklad obětované příležitosti hraní?",
+    "opts": [
+      "Body, které by ti učení přineslo",
+      "Cena hry",
+      "Elektřina",
+      "Nic, hraní je zdarma"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Náklad je hodnota nejlepší alternativy, které se vzdáš. Tady čas na učení.",
+    "mode": "maturant"
+  },
+  {
+    "id": "mt-3",
+    "tags": [
+      "elasticita"
+    ],
+    "q": "Na co lidé při zdražení omezí spotřebu nejméně?",
+    "opts": [
+      "Inzulín",
+      "Kino",
+      "Konkrétní značka jogurtu",
+      "Dovolená v Chorvatsku"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Nezbytnosti bez náhražek mají neelastickou poptávku. Značkový jogurt snadno nahradíš jiným.",
+    "mode": "maturant"
+  },
+  {
+    "id": "mt-4",
+    "tags": [
+      "externality a veřejné statky"
+    ],
+    "q": "Soused si zasadí kvetoucí zahradu a ty se z ní těšíš zadarmo. Co to je?",
+    "opts": [
+      "Pozitivní externalita",
+      "Negativní externalita",
+      "Monopol",
+      "Inflace"
+    ],
+    "correct": 0,
+    "diff": 1,
+    "reward": 2,
+    "explain": "Přínos dopadá na někoho, kdo za něj neplatí. Trh takových věcí vytvoří méně, než je ideální.",
+    "mode": "maturant"
+  },
+  {
+    "id": "mt-5",
+    "tags": [
+      "regulace cen"
+    ],
+    "q": "Vláda nařídí, že pizza smí stát nejvýš 50 Kč. Co se nejspíš stane?",
+    "opts": [
+      "Pizzerie budou pizzu nabízet méně a vzniknou fronty",
+      "Pizzy bude víc",
+      "Nic",
+      "Pizza zdraží"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Cenový strop pod rovnováhou vyrobí nedostatek. Za 50 Kč se mnoha pizzeriím nevyplatí péct.",
+    "mode": "maturant"
+  },
+  {
+    "id": "mt-6",
+    "tags": [
+      "trh"
+    ],
+    "q": "Spolužák: „Když jsou nové iPhony dražší, lidé jich kupují víc, takže vyšší cena zvyšuje poptávku.“ Co přehlíží?",
+    "opts": [
+      "Zároveň vzrostl zájem (posun poptávky), ne vliv ceny",
+      "Nic, má pravdu",
+      "Inflaci",
+      "Daně"
+    ],
+    "correct": 0,
+    "diff": 2,
+    "reward": 3,
+    "explain": "Při stejném zájmu vyšší cena množství sníží. Vidíme spíš posun celé poptávkové křivky.",
+    "mode": "maturant"
   }
 ]

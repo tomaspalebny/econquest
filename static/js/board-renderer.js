@@ -4,6 +4,7 @@
 
 import { tilePositions, tileTypes, tileEmojis, checkpoints, AVATARS } from './game-data.js';
 import { gameState } from './game-engine.js';
+import { escapeHtml } from './util.js';
 
 const TILE_INFO = {
   start: { title: 'Start — U šaliny před Hlavákem', desc: 'Tady začíná tvoje cesta Brnem na ECON MUNI.' },
@@ -190,7 +191,7 @@ export function renderHUD() {
   if (tabs) {
     tabs.innerHTML = gameState.players.map((p, i) => {
       const em = AVATARS[p.avatar] || p.avatar || '😎';
-      return `<div class="hud-player-tab${i === gameState.currentPlayer ? ' active-tab' : ''}" title="${p.name}">
+      return `<div class="hud-player-tab${i === gameState.currentPlayer ? ' active-tab' : ''}" title="${escapeHtml(p.name)}">
         <span>${em}</span><span>${p.coins}🪙</span>
       </div>`;
     }).join('');

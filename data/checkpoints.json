@@ -14,7 +14,7 @@
     "image": "./images/loc-nadrazi.jpg",
     "desc": "Brána do Brna. Káva u podchodu stojí dvakrát víc než o dvě ulice dál — vítej v lekci cenové diskriminace.",
     "tip": "Na ECON MUNI můžeš studovat Ekonomii, Finance, Veřejnou ekonomiku i Podnikovou ekonomiku a management.",
-    "tip_student": "Klasické nedělní přivítání s kufrem plným řízků z domova.",
+    "tip_student": "Mankiw, princip 1: Lidé čelí volbám. Kufr řízků od mámy je dar, ale místo v kufru má náklad obětované příležitosti.",
     "tip_employee": "Na fakultu dojíždí přes 3 200 studujících — a v lednu 2027 je čeká další Den otevřených dveří."
   },
   "11": {
@@ -23,7 +23,7 @@
     "image": "./images/loc-petrov.jpg",
     "desc": "Odtud máš výhled na celé Brno. Mimochodem, zvoní tu poledne už v 11:00 — i čas je v Brně relativní.",
     "tip": "Přijímačky na ECON MUNI jsou přes TSP nebo SCIO OSP — žádná záludná matematika z jiné planety.",
-    "tip_student": "Výhled z Denisových sadů je nejlepší lék po zkoušce z Makroekonomie.",
+    "tip_student": "Princip 2: Cena něčeho je to, čeho se kvůli tomu vzdáš. Výstup na Petrov stojí 10 minut, ne 0 Kč.",
     "tip_employee": "Fakulta vznikla v roce 1991 jako vůbec první polistopadová fakulta Masarykovy univerzity."
   },
   "16": {
@@ -32,7 +32,7 @@
     "image": "./images/loc-svobodak.jpg",
     "desc": "Stojíš u legendárního brněnského orloje. Nikdo neví, kolik je hodin, ale každý chce chytit kuličku v 11:00.",
     "tip": "ECON MUNI má přes 500 partnerských univerzit pro Erasmus+ — semestr v zahraničí je tu běžná věc.",
-    "tip_student": "Pokud chytíš kuličku z orloje, prý uděláš Ekonometrii na první pokus.",
+    "tip_student": "Princip 3: Racionální lidé uvažují na okraji. Další trdelník má nižší mezní užitek než ten první.",
     "tip_employee": "Na ECON MUNI se učí nejen česky a anglicky, ale i francouzsky — mezinárodní spolupráce tu jede naplno."
   },
   "20": {
@@ -41,7 +41,7 @@
     "image": "./images/loc-moravak.jpg",
     "desc": "Socha markraběte Jošta hlídá centrum. I ve středověku řešili, jak zafinancovat obranu města bez hyperinflace.",
     "tip": "Na fakultě funguje řada studentských spolků — od investičního klubu po marketingové projekty.",
-    "tip_student": "Pod Joštem je nejlepší místo na rychlou kávu před cvičením z Účetnictví.",
+    "tip_student": "Princip 4: Lidé reagují na pobídky. Zóna placeného stání změnila parkování víc než sto výzev.",
     "tip_employee": "Fakultu tvoří pět hlavních kateder: ekonomie, financí, podnikové ekonomiky a managementu, regionální a veřejné ekonomie."
   },
   "23": {
@@ -50,7 +50,7 @@
     "image": "./images/loc-zerotinovo.jpg",
     "desc": "Rektorát Masarykovy univerzity. Tady se schvalují pravidla celé MUNI — včetně stipendií!",
     "tip": "Masarykova univerzita nabízí prospěchová i ubytovací stipendia a moderní knihovny po celém městě.",
-    "tip_student": "Tady sídlí rektorát, ale skutečná magie se děje v IS MUNI při registraci předmětů.",
+    "tip_student": "Princip 5: Obchod může zlepšit postavení všech. Krajský úřad i kavárna vedle těží ze specializace.",
     "tip_employee": "V čele fakulty stojí děkan Jiří Špalek. Klíčové hodnoty fakulty? Výkonnost, hospodárnost a solidárnost."
   },
   "28": {
@@ -59,7 +59,7 @@
     "image": "./images/loc-silingrovo.jpg",
     "desc": "Křižovatka linek a rychlých rozhodnutí. Tady zjistíš, že oportunitní náklady platíš i při čekání na tramvaj.",
     "tip": "Už v prváku si můžeš vybrat volitelné předměty z datové analýzy, behaviorální ekonomie nebo financí.",
-    "tip_student": "Přestup mezi pětkou a dvanáctkou v dešti prověří tvoji ochotu podstoupit riziko.",
+    "tip_student": "Princip 6: Trhy jsou obvykle dobrým způsobem organizace ekonomické aktivity.",
     "tip_employee": "Kromě výuky a výzkumu fakulta podporuje i program MjUNI pro zvídavé žáky od 9 do 18 let."
   },
   "32": {
@@ -68,7 +68,7 @@
     "image": "./images/loc-zelnak.jpg",
     "desc": "Nejstarší tržiště v Brně. Jahody v dubnu za 150 Kč, v červnu za 60 Kč — čistá učebnice nabídky a poptávky.",
     "tip": "Na ECON MUNI se ekonomie učí i pomocí experimentů a her — studenti si trhy sami zkoušejí.",
-    "tip_student": "Zelňák = důkaz, že dokonalá konkurence existuje aspoň u stánků s meruňkami.",
+    "tip_student": "Princip 7: Vláda někdy může výsledky trhu zlepšit, třeba při externalitách nebo tržní síle.",
     "tip_employee": "Ocenění HR Award (HRS4R) potvrzuje férové podmínky, rozvoj i podporu vědeckých a akademických pracovníků."
   },
   "38": {
@@ -77,7 +77,7 @@
     "image": "./images/loc-mendlak.jpg",
     "desc": "Mendel tu objevil zákony dědičnosti, pivovar vedle vaří pivo. Obojí vyžaduje dobrou statistiku.",
     "tip": "Fakulta úzce spolupracuje s firmami i ČNB — praxe a stáže můžeš dělat už během studia.",
-    "tip_student": "Zastávka Mendlák: posledních pár minut do začátku přednášky v P101!",
+    "tip_student": "Princip 8: Životní úroveň závisí na produktivitě. Proto se pivovar automatizuje.",
     "tip_employee": "Vánoční Dobroden a benefiční bufet na fakultě pravidelně podporují Domov pro osoby se zdravotním postižením Nojmánek."
   },
   "44": {
@@ -86,7 +86,7 @@
     "image": "./images/loc-vystaviste.jpg",
     "desc": "Místo veletrhů, startupů a velkých nápadů. Tady se potkává byznys s inovacemi.",
     "tip": "Chceš jednou rozjet vlastní firmu? Na ECON MUNI máš předměty zaměřené přímo na podnikání a startupy.",
-    "tip_student": "Veletrh pracovních příležitostí JobChallenge je za rohem — čas oprášit životopis!",
+    "tip_student": "Princip 9: Když vláda tiskne příliš peněz, ceny rostou. Princip 10: Krátkodobě společnost volí mezi inflací a nezaměstnaností.",
     "tip_employee": "Od roku 1994 prošlo ECON MUNI už více než 18 300 úspěšných absolventů — a spousta z nich se na veletrhy vrací jako partneři."
   },
   "49": {
@@ -95,7 +95,7 @@
     "image": "./images/loc-vinarska.jpg",
     "desc": "Studentské království. Koleje, menza a věčná otázka: svíčková, nebo smažený sýr?",
     "tip": "Koleje Vinařská jsou jen pár kroků od ECON MUNI — ráno vstaneš 10 minut před přednáškou a stíháš!",
-    "tip_student": "Fronta v menze ve 12:15 je učebnicový příklad přetíženého veřejného statku.",
+    "tip_student": "Na Vinařské se rozhoduje o spotřebitelském optimu: MU/P smažáku vs. MU/P salátu.",
     "tip_employee": "Akreditace EAPAA potvrzuje špičkovou kvalitu veřejné správy a ekonomie v mezinárodním měřítku."
   },
   "63": {

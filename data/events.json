@@ -17,7 +17,9 @@
         "feedback": "Šetříš, ale ztrácíš energii. Přeskočíš jedno kolo.",
         "skipTurn": true
       }
-    ]
+    ],
+    "concept": "Inflace",
+    "lesson": "Když rostou ceny, za stejné peníze koupíš méně. Reálný důchod klesá."
   },
   {
     "id": "ev-2",
@@ -36,7 +38,9 @@
         "coins": 2,
         "feedback": "Gratuluji! Odolal jsi marketingovému tlaku. +2 EcoCoiny!"
       }
-    ]
+    ],
+    "concept": "Rozhodování na okraji",
+    "lesson": "Sleva je výhodná, jen když bys věc koupil i tak. Ušetřit 80 % z věci, kterou nechceš, znamená utratit 20 %."
   },
   {
     "id": "ev-3",
@@ -60,7 +64,9 @@
         "coins": 1,
         "feedback": "Rozumné rozhodnutí. +1 za opatrnost."
       }
-    ]
+    ],
+    "concept": "Riziko a asymetrie informací",
+    "lesson": "Kdo nabízí zázračný výnos, ví víc než ty. Ptej se, proč ti to nabízí zrovna on."
   },
   {
     "id": "ev-4",
@@ -79,7 +85,9 @@
         "coins": -1,
         "feedback": "Inflace roste, noviny tě kritizují."
       }
-    ]
+    ],
+    "concept": "Měnová politika",
+    "lesson": "Vyšší sazby zdražují úvěry, tlumí poptávku a tím i inflaci. Nižší ekonomiku povzbudí, ale mohou přiživit inflaci."
   },
   {
     "id": "ev-5",
@@ -98,7 +106,9 @@
         "coins": -1,
         "feedback": "Policie přijela, spolubydlící je naštvaný. Vztahy trpí."
       }
-    ]
+    ],
+    "concept": "Externality · Coaseho teorém",
+    "lesson": "Když jsou práva jasná a vyjednávání levné, dohodnete se sami. Stát je až druhá možnost."
   },
   {
     "id": "ev-6",
@@ -117,7 +127,9 @@
         "coins": -3,
         "feedback": "Pokuta za pozdní podání. -3 EcoCoiny."
       }
-    ]
+    ],
+    "concept": "Daně",
+    "lesson": "Daně platíme za veřejné statky. Vyhýbání se jim má očekávané náklady: pokutu × pravděpodobnost odhalení."
   },
   {
     "id": "ev-7",
@@ -141,7 +153,9 @@
         "coins": 0,
         "feedback": "Necháš to být. Žádná ztráta, žádný zisk."
       }
-    ]
+    ],
+    "concept": "Měnový kurz",
+    "lesson": "Kurz je cena měny. Hýbe s ním nabídka a poptávka po korunách i eurech."
   },
   {
     "id": "ev-8",
@@ -161,7 +175,9 @@
         "feedback": "Hodinu jdeš pěšky. Přeskočíš kolo, ale ušetříš.",
         "skipTurn": true
       }
-    ]
+    ],
+    "concept": "Substituty",
+    "lesson": "Když jedna služba vypadne, roste poptávka po náhradách (taxi, kolo, nohy)."
   },
   {
     "id": "ev-9",
@@ -180,7 +196,9 @@
         "coins": 3,
         "feedback": "Trhy se zotavily. Trpělivost se vyplatila!"
       }
-    ]
+    ],
+    "concept": "Finanční panika",
+    "lesson": "Prodávat v panice znamená fixovat ztrátu. Trhy se po krizích v minulosti obvykle zotavily, ale záruka to není."
   },
   {
     "id": "ev-10",
@@ -199,7 +217,9 @@
         "coins": 0,
         "feedback": "Dotace propadla. Byrokracie tě odradila."
       }
-    ]
+    ],
+    "concept": "Dotace",
+    "lesson": "Dotace snižuje cenu pro příjemce, ale někdo ji zaplatí z daní. Ptej se, kdo nese náklady."
   },
   {
     "id": "ev-11",
@@ -219,7 +239,9 @@
         "feedback": "Pečeš vlastní rohlíky! +1, ale přeskočíš kolo.",
         "skipTurn": true
       }
-    ]
+    ],
+    "concept": "Monopol",
+    "lesson": "Jediný prodejce si může dovolit vyšší cenu. Brání se mu substitucí nebo vlastní výrobou."
   },
   {
     "id": "ev-12",
@@ -238,7 +260,9 @@
         "coins": -1,
         "feedback": "DIY oprava nevyšla. Škoda se zvětšila."
       }
-    ]
+    ],
+    "concept": "Pojištění",
+    "lesson": "Platíš jistou malou prémii, abys nemusel nést nejistou velkou ztrátu. To je cena za snížení rizika."
   },
   {
     "id": "ev-13",
@@ -257,7 +281,9 @@
         "coins": 1,
         "feedback": "Diversifikace exportu! Asie má žízeň."
       }
-    ]
+    ],
+    "concept": "Clo",
+    "lesson": "Clo chrání domácí výrobce, ale zdražuje zboží spotřebitelům a vyvolává odvetu."
   },
   {
     "id": "ev-14",
@@ -281,7 +307,9 @@
         "coins": 0,
         "feedback": "Sen zapomenut. Žádný efekt."
       }
-    ]
+    ],
+    "concept": "Neviditelná ruka",
+    "lesson": "Ceny nesou informaci. Když každý reaguje na ceny, trh koordinuje miliony rozhodnutí."
   },
   {
     "id": "ev-15",
@@ -300,7 +328,9 @@
         "coins": -1,
         "feedback": "Zachráníš aspoň něco. Diverzifikace měn!"
       }
-    ]
+    ],
+    "concept": "Hyperinflace",
+    "lesson": "Masivní tisk peněz ničí úspory. Lidé utíkají ke stabilní měně nebo k věcem."
   },
   {
     "id": "ev-16",
@@ -319,7 +349,9 @@
         "coins": 1,
         "feedback": "Šalina je spolehlivá."
       }
-    ]
+    ],
+    "concept": "Sdílená ekonomika",
+    "lesson": "Sdílení využije nevyužitý kapitál. Auto stojí 95 % času."
   },
   {
     "id": "ev-17",
@@ -343,7 +375,9 @@
         "coins": 0,
         "feedback": "Bezpečná volba. Žádná ztráta."
       }
-    ]
+    ],
+    "concept": "Volatilita",
+    "lesson": "Cena, která rychle padá, může stejně rychle padat dál. Nákup ve výprodeji je sázka, ne jistota."
   },
   {
     "id": "ev-18",
@@ -362,7 +396,9 @@
         "coins": 0,
         "feedback": "Odpočinek je taky důležitý. Work-life balance!"
       }
-    ]
+    ],
+    "concept": "Nabídka práce",
+    "lesson": "Volný čas má cenu. Vezmeš práci, když mzda převýší, kolik si ceníš svého víkendu."
   },
   {
     "id": "ev-19",
@@ -386,7 +422,9 @@
         "coins": 1,
         "feedback": "Bezpečná volba. +1 za přežití."
       }
-    ]
+    ],
+    "concept": "Postoj k riziku",
+    "lesson": "All-in maximalizuje rozptyl, ne očekávaný výnos. Rizikově averzní lidé raději odstoupí."
   },
   {
     "id": "ev-20",
@@ -410,7 +448,9 @@
         "coins": 0,
         "feedback": "Moudrá volba. Elon tweety jsou nepředvídatelné."
       }
-    ]
+    ],
+    "concept": "Spekulativní bublina",
+    "lesson": "Cena hnaná náladou místo fundamentů se může prudce otočit."
   },
   {
     "id": "ev-21",
@@ -429,7 +469,9 @@
         "coins": 1,
         "feedback": "Za 3 měsíce koupíš za polovinu. Trpělivost se vyplatí!"
       }
-    ]
+    ],
+    "concept": "Mezičasová cenová diskriminace",
+    "lesson": "Nedočkaví platí víc, trpěliví čekají na slevu. Firma tak odděluje zákazníky podle ochoty platit."
   },
   {
     "id": "ev-22",
@@ -458,7 +500,9 @@
           "lose": -2
         }
       }
-    ]
+    ],
+    "concept": "Multiplikátor regionální poptávky",
+    "lesson": "Koncert přinese utrácení za hotely, jídlo a dopravu, a to se dál šíří ekonomikou."
   },
   {
     "id": "ev-23",
@@ -482,7 +526,9 @@
           "lose": -3
         }
       }
-    ]
+    ],
+    "concept": "Free-riding",
+    "lesson": "Užívat si statek, za který platí jiní, je pohodlné, dokud to producent nezatrhne."
   },
   {
     "id": "ev-24",
@@ -501,7 +547,9 @@
         "coins": 1,
         "feedback": "+1 za respekt a autentičnost."
       }
-    ]
+    ],
+    "concept": "Ekonomika pozornosti",
+    "lesson": "Pozornost je vzácný zdroj, a co je vzácné, má cenu."
   },
   {
     "id": "ev-25",
@@ -520,7 +568,9 @@
         "coins": -1,
         "feedback": "-1 teď, ale budeš chytřejší. Investice do sebe!"
       }
-    ]
+    ],
+    "concept": "Lidský kapitál",
+    "lesson": "Nástroj, který dělá práci za tebe, šetří čas. Dovednosti si ale musíš budovat sám, jinak tvoje hodnota na trhu práce klesá."
   },
   {
     "id": "ev-26",
@@ -544,30 +594,9 @@
         "coins": 1,
         "feedback": "Paper hands, ale +1 jistota."
       }
-    ]
-  },
-  {
-    "id": "ev-27",
-    "tags": [],
-    "title": "Influencer ekonomika 📸",
-    "desc": "Spolužák vydělává víc na Instagramu než ty budeš po škole. Ekonomika pozornosti.",
-    "choices": [
-      {
-        "text": "Začnu taky 📱",
-        "coins": 0,
-        "feedback": "",
-        "random": {
-          "prob": 0.3,
-          "win": 5,
-          "lose": -2
-        }
-      },
-      {
-        "text": "Zůstanu u makra 📊",
-        "coins": 2,
-        "feedback": "Stabilní příjem > virální obsah."
-      }
-    ]
+    ],
+    "concept": "Diverzifikace",
+    "lesson": "Všechno v jedné třídě aktiv znamená vysoké riziko. Rozložení snižuje kolísání."
   },
   {
     "id": "ev-28",
@@ -585,7 +614,9 @@
         "coins": -1,
         "feedback": "Sdílení bytu snižuje náklady! Místo tří mincí platíš jen svůj podíl."
       }
-    ]
+    ],
+    "concept": "Krátkodobá neelasticita",
+    "lesson": "Na skok cen energií se v krátkém období reaguje těžko, v dlouhém se mění chování."
   },
   {
     "id": "ev-29",
@@ -603,25 +634,9 @@
         "coins": 2,
         "feedback": "Chytrá automatizace! Dostal jsi jedničku."
       }
-    ]
-  },
-  {
-    "id": "ev-30",
-    "tags": [],
-    "title": "Brněnská doprava stávkuje 🚋",
-    "desc": "Řidiči tramvají chtějí vyšší platy. Celé Brno stojí.",
-    "choices": [
-      {
-        "text": "Podporuji stávku ✊",
-        "coins": 0,
-        "feedback": "Solidarita s pracovníky. Žádný zisk, žádná ztráta."
-      },
-      {
-        "text": "Jedu na kole 🚲",
-        "coins": 1,
-        "feedback": "Alternativní doprava! Ušetříš a posílíš."
-      }
-    ]
+    ],
+    "concept": "Lidský kapitál",
+    "lesson": "Seminárka napsaná za tebe ti body dá, dovednost ne. A riziko odhalení je náklad navíc."
   },
   {
     "id": "ev-31",
@@ -644,7 +659,9 @@
         "coins": 2,
         "feedback": "Sociální kapitál > finanční kapitál."
       }
-    ]
+    ],
+    "concept": "Síťové efekty",
+    "lesson": "Hodnota platformy roste s počtem uživatelů. Monetizace ale může lidi odehnat."
   },
   {
     "id": "ev-32",
@@ -662,7 +679,9 @@
         "coins": 2,
         "feedback": "Praktické zkušenosti + peníze."
       }
-    ]
+    ],
+    "concept": "Investice do vzdělání",
+    "lesson": "Dnešní ušlá mzda je investice do vyšších budoucích příjmů."
   },
   {
     "id": "ev-33",
@@ -685,7 +704,9 @@
         "coins": 0,
         "feedback": "Opatrnost je matka moudrosti."
       }
-    ]
+    ],
+    "concept": "Bubliny a vzácnost",
+    "lesson": "Uměle vytvořená vzácnost nemusí znamenat hodnotu, pokud o věc nikdo nestojí."
   },
   {
     "id": "ev-34",
@@ -708,7 +729,9 @@
         "coins": 1,
         "feedback": "Stabilní volba."
       }
-    ]
+    ],
+    "concept": "Podnikání a riziko",
+    "lesson": "Startup je loterie s malou šancí na velkou výhru. Zkušenost je výnos navíc."
   },
   {
     "id": "ev-35",
@@ -731,30 +754,9 @@
         "coins": 0,
         "feedback": "Klid na duši je taky hodnota."
       }
-    ]
-  },
-  {
-    "id": "ev-36",
-    "tags": [],
-    "title": "Kryptoměny padají 📉",
-    "desc": "Bitcoin spadl o 40% přes noc. Tvůj spolubydlící pláče.",
-    "choices": [
-      {
-        "text": "Nakoupím dip! 📊",
-        "coins": 0,
-        "feedback": "",
-        "random": {
-          "prob": 0.5,
-          "win": 4,
-          "lose": -3
-        }
-      },
-      {
-        "text": "FIAT money gang 💵",
-        "coins": 1,
-        "feedback": "Tradiční finance mají své výhody."
-      }
-    ]
+    ],
+    "concept": "Využití kapitálu",
+    "lesson": "Prázdný pokoj o víkendu je nevyužitý zdroj. Platforma propojí nabídku s poptávkou."
   },
   {
     "id": "ev-37",
@@ -772,7 +774,9 @@
         "coins": 0,
         "feedback": "Tržní selhání pokračuje."
       }
-    ]
+    ],
+    "concept": "Asymetrie informací",
+    "lesson": "Firma ví o sobě víc než zákazník. Recenze a certifikace tu mezeru zmenšují."
   },
   {
     "id": "ev-38",
@@ -790,7 +794,9 @@
         "coins": 1,
         "feedback": "Správný postřeh! Ale zatím +1 do kapsy."
       }
-    ]
+    ],
+    "concept": "Fiskální politika",
+    "lesson": "Nižší daně zvýší disponibilní důchod dnes, ale bez škrtů zvýší deficit a dluh zítra."
   },
   {
     "id": "ev-39",
@@ -808,7 +814,9 @@
         "coins": 0,
         "feedback": "Odpočinek je taky důležitý."
       }
-    ]
+    ],
+    "concept": "Náklady obětované příležitosti",
+    "lesson": "Prázdniny mají cenu, ale praxe je investice, která se vrací."
   },
   {
     "id": "ev-40",
@@ -826,7 +834,9 @@
         "coins": -3,
         "feedback": "Panika = špatné rozhodnutí."
       }
-    ]
+    ],
+    "concept": "Řízení rizika",
+    "lesson": "Černé labutě nejde předpovědět, ale jde se na ně připravit rezervou a diverzifikací."
   },
   {
     "id": "ev-41",
@@ -854,7 +864,9 @@
           "lose": 0
         }
       }
-    ]
+    ],
+    "concept": "Ekonomické školy",
+    "lesson": "Keynes: v krizi má pomoct stát. Hayek: zásahy narušují cenové signály. Obě strany mají argumenty."
   },
   {
     "id": "ev-emp-1",
@@ -1087,6 +1099,214 @@
         "text": "Dám si nealko a domů za rodinou 🏡",
         "coins": 2,
         "feedback": "Work-life balance v duchu HR Award!"
+      }
+    ]
+  },
+  {
+    "id": "ev-st-1",
+    "mode": "student",
+    "tags": [
+      "regulace cen"
+    ],
+    "title": "Strop na kolejné 🏢",
+    "desc": "Univerzita zastropuje kolejné na polovině tržní ceny. Pokojů je ale pořád stejně.",
+    "concept": "Cenový strop",
+    "lesson": "Závazný strop vytvoří převis poptávky. O přidělení pak rozhoduje pořadník nebo známosti, ne ochota platit.",
+    "choices": [
+      {
+        "text": "Zapíšu se do pořadníku 📝",
+        "coins": 1,
+        "feedback": "Dostal ses na 214. místo. Aspoň jsi pochopil nedostatek."
+      },
+      {
+        "text": "Podnájem od kamaráda za tržní cenu 🤫",
+        "coins": 0,
+        "random": {
+          "prob": 0.5,
+          "win": 3,
+          "lose": -3,
+          "winMsg": "Černý trh funguje. Cena se vrátila k rovnováze.",
+          "loseMsg": "Kolej to zjistila. Pokuta."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev-st-2",
+    "mode": "student",
+    "tags": [
+      "teorie her"
+    ],
+    "title": "Skupinová seminárka 👥",
+    "desc": "Čtyřčlenný tým, společná známka. Každý může makat, nebo se svézt.",
+    "concept": "Vězňovo dilema · free-riding",
+    "lesson": "Individuálně se vyplatí nedělat, kolektivně je to katastrofa. Proto existuje peer-review uvnitř týmu.",
+    "choices": [
+      {
+        "text": "Makám, i když ostatní ne 💪",
+        "coins": 2,
+        "feedback": "Známka A. Lidský kapitál +1."
+      },
+      {
+        "text": "Spolehnu se na ostatní 😴",
+        "coins": 0,
+        "random": {
+          "prob": 0.3,
+          "win": 2,
+          "lose": -3,
+          "winMsg": "Vyšlo to, někdo to za tebe udělal.",
+          "loseMsg": "Všichni čtyři měli stejný nápad. Známka F."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev-st-3",
+    "mode": "student",
+    "tags": [
+      "daně"
+    ],
+    "title": "Cukrová daň 🥤",
+    "desc": "Stát zavede daň na slazené nápoje 5 Kč/l. Kofola v menze zdraží o 4 Kč.",
+    "concept": "Daňová incidence",
+    "lesson": "Cena vzrostla o 4 z 5 Kč, tedy 80 % daně nese kupující. Má méně elastickou poptávku než prodejce nabídku.",
+    "choices": [
+      {
+        "text": "Přejdu na vodu 💧",
+        "coins": 1,
+        "feedback": "Substituce. Přesně o to dani šlo."
+      },
+      {
+        "text": "Kofolu si nevezmu nikým 🥤",
+        "coins": -1,
+        "feedback": "Neelastická poptávka. Platíš daň a stát je spokojený."
+      }
+    ]
+  },
+  {
+    "id": "ev-st-4",
+    "mode": "student",
+    "tags": [
+      "tržní struktury"
+    ],
+    "title": "Kartel kebabů na Česáku 🥙",
+    "desc": "Tři stánky se domluvily na ceně 189 Kč. Jeden majitel ti potají nabízí 150 Kč.",
+    "concept": "Kartel a jeho nestabilita",
+    "lesson": "Každý člen kartelu má motivaci podvádět. Proto kartely bez vymáhání dohody padají.",
+    "choices": [
+      {
+        "text": "Beru za 150 🥙",
+        "coins": 2,
+        "feedback": "Kartel se rozpadá. Spotřebitelský přebytek se vrací."
+      },
+      {
+        "text": "Udám kartel ÚOHS 🕵️",
+        "coins": 1,
+        "feedback": "Leniency program by ti dal imunitu, kdybys byl člen. Ale díky."
+      }
+    ]
+  },
+  {
+    "id": "ev-st-5",
+    "mode": "student",
+    "tags": [
+      "náklady obětované příležitosti"
+    ],
+    "title": "Nudný film v Artu 🎬",
+    "desc": "Zaplatil jsi 180 Kč za lístek a po 20 minutách tě film nebaví.",
+    "concept": "Utopené náklady",
+    "lesson": "180 Kč je pryč v obou případech. Zůstaň, jen když je zbytek filmu lepší než nejlepší alternativa.",
+    "choices": [
+      {
+        "text": "Odcházím na pivo 🍺",
+        "coins": 2,
+        "feedback": "Racionální. Utopené náklady jsi ignoroval."
+      },
+      {
+        "text": "Zaplatil jsem, tak vydržím 😩",
+        "coins": -1,
+        "feedback": "Klam utopených nákladů. Ztratil jsi peníze i večer."
+      }
+    ]
+  },
+  {
+    "id": "ev-st-6",
+    "mode": "student",
+    "tags": [
+      "tržní struktury"
+    ],
+    "title": "Lístky na Kometu 🏒",
+    "desc": "Klub prodává studentům lístek za 150 Kč a ostatním za 350 Kč. Spolužák chce, abys mu jeden přeprodal.",
+    "concept": "Cenová diskriminace a arbitráž",
+    "lesson": "Cenová diskriminace funguje jen tehdy, když jde zabránit přeprodeji. Proto se kontrolují ISICy.",
+    "choices": [
+      {
+        "text": "Přeprodám za 300 💸",
+        "coins": 0,
+        "random": {
+          "prob": 0.6,
+          "win": 3,
+          "lose": -2,
+          "winMsg": "Arbitráž vyšla.",
+          "loseMsg": "Kontrola ISICu u vstupu. Lístek propadl."
+        }
+      },
+      {
+        "text": "Nechám to být 🙂",
+        "coins": 1,
+        "feedback": "Bez rizika, bez arbitráže."
+      }
+    ]
+  },
+  {
+    "id": "ev-st-7",
+    "mode": "student",
+    "tags": [
+      "peníze a inflace"
+    ],
+    "title": "ČNB zvedá sazby 🏦",
+    "desc": "Inflace je 8 %, ČNB zvýší repo sazbu o 1,5 p. b. Máš úspory na spořicím účtu a kamarád shání hypotéku.",
+    "concept": "Transmisní mechanismus",
+    "lesson": "Vyšší sazby zdraží úvěry, zvýhodní úspory, posílí korunu a ochladí poptávku. Proto inflace klesá se zpožděním.",
+    "choices": [
+      {
+        "text": "Nechám peníze na spořáku 🐷",
+        "coins": 2,
+        "feedback": "Vyšší nominální úrok. Reálný je ale pořád záporný, jen méně."
+      },
+      {
+        "text": "Půjčím si na byt hned 🏠",
+        "coins": -2,
+        "feedback": "Drahá fixace. Načasování proti cyklu bolí."
+      }
+    ]
+  },
+  {
+    "id": "ev-st-8",
+    "mode": "student",
+    "tags": [
+      "trh práce"
+    ],
+    "title": "Minimální mzda v Alze 📦",
+    "desc": "Minimální mzda vzrostla o 15 %. Sklad najímá méně brigádníků, ale platí víc.",
+    "concept": "Cenová podlaha na trhu práce",
+    "lesson": "Kdo práci má, vydělá víc. Část lidí ji ale nedostane. Jak velký je ten efekt, závisí na elasticitě poptávky po práci (a na monopsonu).",
+    "choices": [
+      {
+        "text": "Mám štěstí, beru vyšší mzdu 💼",
+        "coins": 0,
+        "random": {
+          "prob": 0.7,
+          "win": 3,
+          "lose": -1,
+          "winMsg": "Byl jsi mezi vybranými.",
+          "loseMsg": "Místo dostal někdo jiný."
+        }
+      },
+      {
+        "text": "Raději doučování na volné noze 📚",
+        "coins": 1,
+        "feedback": "Trh bez podlahy, jistá menší odměna."
       }
     ]
   }

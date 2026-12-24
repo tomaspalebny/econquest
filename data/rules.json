@@ -1,0 +1,24 @@
+{
+  "version": "5.0.0",
+  "startCoins": 10,
+  "rescue": 4,
+  "restCoins": 1,
+  "checkpointCoins": 1,
+  "finishBonus": [5, 3, 1],
+  "streak": { "every": 3, "bonus": 2 },
+  "lifelines": { "fifty": 2, "swap": 3 },
+  "shop": {
+    "boost": { "price": 4, "steps": 2 },
+    "shield": { "price": 5 },
+    "consult": { "price": 3 }
+  },
+  "inflation": { "fromTile": 44, "add": 1 },
+  "retry": { "rewardFactor": 0.5, "chance": 0.5 },
+  "library": { "reward": 5 },
+  "culpritBonus": 3,
+  "fork": { "tile": 20, "fastSteps": 4, "fastPenalty": 2, "scenicCoins": 1 },
+  "auction": { "tile": 32 },
+  "job": { "pay": [3, 2, 1], "offerChance": 0.5 },
+  "endings": { "good": 15, "neutral": 8 },
+  "quick": { "diceBonus": 1 }
+}

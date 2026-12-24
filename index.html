@@ -6,6 +6,7 @@
   <title>ECONQUEST — Ekonomická cesta Brnem</title>
   <meta name="description" content="Ekonomická desková hra po Brně od nádraží po ECON MUNI.">
   <meta name="theme-color" content="#0000DC">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
@@ -52,8 +53,8 @@
         <button type="button" class="mode-btn" data-mode="student">
           <span class="mode-icon">📚</span>
           <span class="mode-text">
-            <strong>Student ECON MUNI</strong>
-            <small>Těžší ekonomie, IS MUNI &amp; menza realita</small>
+            <strong>Student ekonomie</strong>
+            <small>Detektivka „Kdo zdražil smažák?“, otázky podle Mankiwa (mikro i makro)</small>
           </span>
         </button>
         <button type="button" class="mode-btn" data-mode="employee">
@@ -72,6 +73,7 @@
         <button type="button" data-count="4">4</button>
       </div>
       <div class="player-count-label">Počet hráčů</div>
+      <label class="quick-toggle"><input type="checkbox" id="quick-mode"> ⚡ Rychlá hra (na seminář, ~15 min: +1 ke každému hodu, méně oken)</label>
       <form id="registration-form">
         <div class="player-forms" id="player-forms"></div>
         <button type="submit" class="btn-play" id="play-button">🚀 Začít hru</button>
@@ -140,7 +142,7 @@
   <!-- ===================== CHECKPOINT CARD ===================== -->
   <div class="checkpoint-overlay" id="checkpoint-overlay"></div>
   <div class="checkpoint-card" id="checkpoint-card">
-    <img src="./images/checkpoint-generic.jpg" alt="Checkpoint">
+    <img src="./images/loc-econ-muni.jpg" alt="Checkpoint">
     <div class="checkpoint-card-body"></div>
   </div>
 
@@ -160,15 +162,17 @@
         <h2 class="lb-title">Žebříček</h2>
       </div>
       <div class="lb-tabs" id="lbTabs">
-        <button class="lb-tab active" data-tab="today">Dnes</button>
-        <button class="lb-tab" data-tab="week">Týden</button>
-        <button class="lb-tab" data-tab="all">Vše</button>
+        <button class="lb-tab active" data-mode="">Všichni</button>
+        <button class="lb-tab" data-mode="maturant">Uchazeči</button>
+        <button class="lb-tab" data-mode="student">Studenti</button>
       </div>
       <div class="lb-period" id="lbPeriod">
         <button class="active" data-period="week">7 dní</button>
         <button data-period="month">30 dní</button>
         <button data-period="year">Rok</button>
+        <button data-period="all">Vše</button>
       </div>
+      <p class="lb-source" id="lb-source"></p>
       <div class="lb-list" id="lb-list"></div>
     </div>
   </section>
@@ -189,12 +193,23 @@
         <ul>
           <li>Před hodem si můžeš v <strong>🎒 Výbavě</strong> koupit <em>Šalinu Express</em> (+2 k hodu) nebo <em>Protiinflační štít</em> (ochrání před ztrátou mincí).</li>
           <li>Hoď kostkou a sleduj svou figurku přímo po mapě Brna.</li>
-          <li>V kvízech můžeš použít <strong>💡 50/50</strong> (2 🪙) nebo <strong>🔄 Jinou otázku</strong> (3 🪙). Tři správné odpovědi v řadě dávají <strong>+2 🪙 Streak bonus</strong>!</li>
+          <li>V kvízech můžeš použít <strong>💡 50/50</strong> (2 🪙) nebo <strong>🔄 Jinou otázku</strong> (3 🪙). Tři správné odpovědi v řadě dávají <strong>+2 🪙</strong> a jednorázově otevřou <strong>tajnou knihovnu</strong> s těžkou otázkou za 5 🪙.</li>
+          <li><strong>Opravák:</strong> otázka, která ti nevyšla, se později vrátí. Za druhý pokus získáš polovinu odměny.</li>
+          <li>U <strong>investic</strong> vidíš pravděpodobnosti. Po volbě hra spočítá očekávanou hodnotu (EV) a porovná ji s nejlepší možností.</li>
+        </ul>
+      </div>
+      <div class="htp-section">
+        <h3>🧭 Odbočky</h3>
+        <ul>
+          <li><strong>Rozcestí na Moraváku:</strong> zkratka s revizorem, nebo jistá vyhlídka přes Špilberk.</li>
+          <li><strong>Brigáda v Alze</strong> (na polích pauzy): místo hodu pracuješ, mzda ale každou směnu klesá. Kdy odejít?</li>
+          <li><strong>Aukce na Zelňáku</strong> (2+ hráči): tajné nabídky, vítěz platí druhou nejvyšší cenu.</li>
+          <li>Blízko kampusu vládne <strong>inflace</strong>: ceny ve výbavě rostou.</li>
         </ul>
       </div>
       <div class="htp-section">
         <h3>📍 Checkpointy &amp; Režimy</h3>
-        <p><strong>🎓 Maturant / Zájemce:</strong> Zábavná cesta Brnem, finanční gramotnost a pohled pod pokličku studia na ECON MUNI.<br><strong>📚 Student ECON MUNI:</strong> Přitvrzené otázky a insider humor z IS MUNI, menzy a zkouškového.<br><strong>👔 Zaměstnanec:</strong> Kvízy o historii a dění na fakultě, HR Award, grantové uzávěrky i Dobroden.</p>
+        <p><strong>🎓 Maturant / Zájemce:</strong> Zábavná cesta Brnem, finanční gramotnost a pohled pod pokličku studia na ECON MUNI.<br><strong>📚 Student ekonomie:</strong> Detektivka „Kdo zdražil smažák?“, otázky podle Mankiwových Zásad ekonomie (mikro i makro), číselné příklady a grafy. Na konci určíš viníka a dostaneš výpis z indexu podle témat.<br><strong>👔 Zaměstnanec:</strong> Kvízy o historii a dění na fakultě, HR Award, grantové uzávěrky i Dobroden.</p>
       </div>
       <div class="htp-section">
         <h3>🏆 Vítězství</h3>
@@ -260,6 +275,7 @@
     </div>
   </template>
 
+  <script src="static/js/config.local.js"></script>
   <script type="module" src="static/js/main.js"></script>
 </body>
 </html>

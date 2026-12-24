@@ -33,7 +33,8 @@
           "lose": -4
         }
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-2",
@@ -56,7 +57,8 @@
         "coins": 0,
         "feedback": "Někdy je lepší počkat."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-3",
@@ -88,7 +90,8 @@
         "coins": 0,
         "feedback": "Krypto je divočina. Rozumná volba."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-4",
@@ -112,7 +115,8 @@
           "lose": -2
         }
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-5",
@@ -135,7 +139,8 @@
         "coins": 0,
         "feedback": "80% startupů zkrachuje. Moudrá volba."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-6",
@@ -155,7 +160,8 @@
         "coins": 0,
         "feedback": "Zlato ti neuteklo, ale ani nepřineslo."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-7",
@@ -178,7 +184,8 @@
         "coins": 0,
         "feedback": "Rozumná volba. Meme stocks jsou kasino."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-8",
@@ -201,7 +208,8 @@
         "coins": 0,
         "feedback": "Většina NFT ztratila 95% hodnoty. Dobrý instinkt."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-9",
@@ -224,7 +232,8 @@
         "coins": 0,
         "feedback": "Opatrnost."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-10",
@@ -247,7 +256,8 @@
         "coins": 1,
         "feedback": "Diverzifikace! +1"
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-11",
@@ -270,7 +280,8 @@
         "coins": 0,
         "feedback": "Flexibilita má svou cenu."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-12",
@@ -293,7 +304,8 @@
           "lose": -3
         }
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-13",
@@ -316,7 +328,8 @@
           "lose": -2
         }
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-14",
@@ -339,7 +352,8 @@
         "coins": 0,
         "feedback": "Vyčkávání je taky strategie."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   },
   {
     "id": "inv-15",
@@ -362,6 +376,7 @@
         "coins": 0,
         "feedback": "Forex je kasino v obleku."
       }
-    ]
+    ],
+    "lesson": "Porovnej očekávanou hodnotu (EV = p·výhra + (1−p)·ztráta) a riziko. Vyšší EV obvykle znamená i vyšší rozptyl."
   }
 ]

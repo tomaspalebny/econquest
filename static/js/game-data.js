@@ -25,8 +25,11 @@ export let investments = [];
 export let chances = [];
 export let restTiles = [];
 export let story = {};
+export let rules = {};
 
 let loaded = false;
+
+import { CONFIG } from './config.js';
 
 const DATA_BASE = './data';
 
@@ -35,7 +38,7 @@ const DATA_BASE = './data';
  * cache so the game works offline after the first load.
  */
 async function fetchData(name) {
-  const cacheKey = `econquest:data:${name}`;
+  const cacheKey = `econquest:data:${CONFIG.dataVersion}:${name}`;
   const cached = sessionStorage.getItem(cacheKey);
   if (cached) {
     try {
@@ -73,7 +76,8 @@ export async function loadGameData() {
     investmentsRaw,
     chancesRaw,
     restRaw,
-    storyRaw
+    storyRaw,
+    rulesRaw
   ] = await Promise.all([
     fetchData('checkpoints'),
     fetchData('tiles'),
@@ -82,7 +86,8 @@ export async function loadGameData() {
     fetchData('investments'),
     fetchData('chances'),
     fetchData('rest-tiles'),
-    fetchData('story')
+    fetchData('story'),
+    fetchData('rules')
   ]);
 
   checkpoints = checkpointsRaw || {};
@@ -97,6 +102,7 @@ export async function loadGameData() {
   chances = chancesRaw || [];
   restTiles = restRaw || [];
   story = storyRaw || {};
+  rules = rulesRaw || {};
 
   loaded = true;
 }

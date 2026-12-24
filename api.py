@@ -3,6 +3,9 @@ import hmac
 import logging
 import os
 import secrets
+import json
+import math
+import re
 import sqlite3
 import uuid
 from contextlib import asynccontextmanager
@@ -26,10 +29,17 @@ DB_PATH = os.environ.get("DATABASE_PATH") or os.environ.get("DATABASE_URL", os.p
 if DB_PATH.startswith("sqlite:///"):
     DB_PATH = DB_PATH[len("sqlite:///"):]
 STATIC_DIR = BASE_DIR
-CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "*").split(",")
+# Výchozí: žádné cross-origin požadavky (frontend běží na stejné doméně).
+CORS_ORIGINS = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO").upper()
 SESSION_MAX_AGE_HOURS = int(os.environ.get("SESSION_MAX_AGE_HOURS", "4"))
-SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+SECRET_KEY = os.environ.get("SECRET_KEY") or ""
+_SECRET_FROM_ENV = bool(SECRET_KEY)
+if not SECRET_KEY:
+    SECRET_KEY = secrets.token_hex(32)
+MAX_EVENTS_PER_GAME = int(os.environ.get("MAX_EVENTS_PER_GAME", "400"))
+NICKNAME_RE = re.compile(r"^[\w À-ž .,'!?+\-]{1,24}$")
+VALID_MODES = {"maturant", "student", "employee"}
 
 logging.basicConfig(
     level=getattr(logging, LOG_LEVEL, logging.INFO),
@@ -48,6 +58,77 @@ class RequestIdFilter(logging.Filter):
 
 
 logger.addFilter(RequestIdFilter())
+if not _SECRET_FROM_ENV:
+    logger.warning("SECRET_KEY není nastaven: po restartu serveru přestanou platit rozehrané hry.")
+
+
+# --------------------------------------------------------------------------- #
+# Povolené změny skóre (odvozené z obsahu hry v data/*.json)
+# --------------------------------------------------------------------------- #
+
+def _load_json(name: str):
+    with open(os.path.join(BASE_DIR, "data", f"{name}.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _choice_deltas(item: dict) -> set[int]:
+    out = {int(item.get("coins", 0) or 0)}
+    rnd = item.get("random")
+    if isinstance(rnd, dict):
+        out |= {int(rnd.get("win", 0)), int(rnd.get("lose", 0))}
+    return out
+
+
+def build_allowed_deltas() -> dict[str, set[int]]:
+    """Pro každý typ události vrátí množinu povolených coins_delta.
+
+    Klient pořád hlásí delty sám, ale server přijme jen hodnoty, které
+    mohou ve hře skutečně nastat. Nula je povolená vždy (štít).
+    """
+    rules = _load_json("rules")
+    quizzes = _load_json("quizzes")
+    rewards = {int(q["reward"]) for q in quizzes}
+    retry = {max(1, math.ceil(r * rules["retry"]["rewardFactor"])) for r in rewards}
+    infl = rules["inflation"]["add"]
+    shop = set()
+    for item in rules["shop"].values():
+        shop |= {-item["price"], -(item["price"] + infl)}
+
+    def from_cards(name: str, nested: bool) -> set[int]:
+        vals: set[int] = set()
+        for card in _load_json(name):
+            if nested:
+                for ch in card.get("choices", []):
+                    vals |= _choice_deltas(ch)
+            else:
+                vals |= _choice_deltas(card)
+        return vals
+
+    allowed = {
+        "quiz_answer": rewards | retry,
+        "library": {rules["library"]["reward"]},
+        "streak_bonus": {rules["streak"]["bonus"]},
+        "lifeline_5050": {-rules["lifelines"]["fifty"]},
+        "lifeline_swap": {-rules["lifelines"]["swap"]},
+        "shop_buy": shop,
+        "checkpoint": {rules["checkpointCoins"]},
+        "rest": {rules["restCoins"]},
+        "finish_bonus": set(rules["finishBonus"]),
+        "rescue": {rules["rescue"]},
+        "culprit": {rules["culpritBonus"]},
+        "job": set(rules["job"]["pay"]),
+        "fork": {-rules["fork"]["fastPenalty"], rules["fork"]["scenicCoins"]},
+        "auction": set(range(-100, 1)),
+        "event": from_cards("events", True),
+        "invest": from_cards("investments", True),
+        "chance": from_cards("chances", False),
+    }
+    for vals in allowed.values():
+        vals.add(0)
+    return allowed
+
+
+ALLOWED_DELTAS = build_allowed_deltas()
 
 
 # --------------------------------------------------------------------------- #
@@ -141,6 +222,9 @@ def init_db():
             )
         """
         )
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(games)").fetchall()}
+        if "mode" not in cols:
+            conn.execute("ALTER TABLE games ADD COLUMN mode TEXT DEFAULT 'maturant'")
         conn.commit()
 
 
@@ -203,6 +287,7 @@ class RegisterBody(BaseModel):
 
 class GameStartBody(BaseModel):
     player_id: int
+    mode: str = "maturant"
 
 
 class GameLogBody(BaseModel):
@@ -232,6 +317,9 @@ def period_clause(period: str, ts_column: str = "g.finished_at") -> str:
     if period == "week":
         cutoff = (datetime.utcnow() - timedelta(days=7)).isoformat()
         return f" AND {ts_column} >= '{cutoff}'"
+    if period == "year":
+        cutoff = (datetime.utcnow() - timedelta(days=365)).isoformat()
+        return f" AND {ts_column} >= '{cutoff}'"
     if period == "month":
         cutoff = (datetime.utcnow() - timedelta(days=30)).isoformat()
         return f" AND {ts_column} >= '{cutoff}'"
@@ -250,7 +338,7 @@ def _compute_expected_stats(events) -> tuple[int, int]:
     max_streak = 0
     for ev in events:
         score += int(ev["coins_delta"] or 0)
-        if ev["event"] == "quiz_answer" and ev["correct"]:
+        if ev["event"] in ("quiz_answer", "library") and ev["correct"]:
             streak += 1
             max_streak = max(max_streak, streak)
         elif ev["event"] == "quiz_answer" and ev["correct"] is False:
@@ -277,6 +365,11 @@ def register_player(request: Request, body: RegisterBody):
     if not body.nickname.strip():
         logger.warning("register rejected: empty nickname")
         raise HTTPException(status_code=400, detail="Nickname cannot be empty")
+    if not NICKNAME_RE.match(body.nickname.strip()):
+        logger.warning("register rejected: invalid nickname characters")
+        raise HTTPException(status_code=400, detail="Nickname contains forbidden characters")
+    if len(body.school) > 32 or len(body.class_name) > 32:
+        raise HTTPException(status_code=400, detail="Field too long")
     with get_db() as conn:
         cur = conn.execute(
             "INSERT INTO players (nickname, school, class_name) VALUES (?, ?, ?)",
@@ -303,10 +396,10 @@ def start_game(request: Request, body: GameStartBody):
         token_hash = _hash_token(session_token)
         conn.execute(
             """
-            INSERT INTO games (id, player_id, session_token_hash)
-            VALUES (?, ?, ?)
+            INSERT INTO games (id, player_id, session_token_hash, mode)
+            VALUES (?, ?, ?, ?)
             """,
-            (game_id, body.player_id, token_hash),
+            (game_id, body.player_id, token_hash, body.mode if body.mode in VALID_MODES else "maturant"),
         )
         conn.commit()
     logger.info("game started game_id=%s player_id=%s", game_id, body.player_id)
@@ -333,6 +426,16 @@ def log_game_event(request: Request, body: GameLogBody):
         if _hash_token(body.session_token) != game["session_token_hash"]:
             logger.warning("log rejected: token mismatch game_id=%s", body.game_id)
             raise HTTPException(status_code=403, detail="Token does not match game")
+        allowed = ALLOWED_DELTAS.get(body.event)
+        if allowed is None:
+            logger.warning("log rejected: unknown event %s game_id=%s", body.event, body.game_id)
+            raise HTTPException(status_code=422, detail="Unknown event type")
+        if body.coins_delta not in allowed:
+            logger.warning("log rejected: impossible delta %s for %s game_id=%s", body.coins_delta, body.event, body.game_id)
+            raise HTTPException(status_code=422, detail="Impossible coins_delta for this event")
+        count = conn.execute("SELECT COUNT(*) AS c FROM game_events WHERE game_id = ?", (body.game_id,)).fetchone()["c"]
+        if count >= MAX_EVENTS_PER_GAME:
+            raise HTTPException(status_code=429, detail="Too many events for one game")
         conn.execute(
             """
             INSERT INTO game_events (game_id, event, tile, correct, coins_delta)
@@ -449,11 +552,14 @@ def finish_game(request: Request, body: GameFinishBody):
 def leaderboard(
     request: Request,
     limit: int = Query(50, ge=1, le=500),
-    period: str = Query("all", pattern="^(all|week|month)$"),
+    period: str = Query("all", pattern="^(all|week|month|year)$"),
+    mode: str = Query("", pattern="^(|maturant|student|employee)$"),
 ):
     pc = period_clause(period)
+    mc = " AND g.mode = ?" if mode else ""
     sql = f"""
         SELECT
+            g.mode,
             p.nickname,
             p.school,
             p.class_name,
@@ -464,12 +570,12 @@ def leaderboard(
         FROM games g
         JOIN players p ON p.id = g.player_id
         WHERE g.status = 'finished' AND g.verified = 1
-        {pc}
+        {pc}{mc}
         ORDER BY g.final_score DESC, g.turns_played ASC
         LIMIT ?
     """
     with get_db() as conn:
-        rows = conn.execute(sql, (limit,)).fetchall()
+        rows = conn.execute(sql, ((mode, limit) if mode else (limit,))).fetchall()
 
     result = []
     for i, row in enumerate(rows, start=1):
@@ -477,6 +583,7 @@ def leaderboard(
             {
                 "rank": i,
                 "nickname": row["nickname"],
+                "mode": row["mode"],
                 "school": row["school"],
                 "class_name": row["class_name"],
                 "final_score": row["final_score"],
@@ -493,7 +600,7 @@ def leaderboard(
 def leaderboard_classes(
     request: Request,
     limit: int = Query(50, ge=1, le=500),
-    period: str = Query("all", pattern="^(all|week|month)$"),
+    period: str = Query("all", pattern="^(all|week|month|year)$"),
 ):
     pc = period_clause(period)
     sql = f"""
@@ -535,7 +642,7 @@ def leaderboard_classes(
 def leaderboard_schools(
     request: Request,
     limit: int = Query(50, ge=1, le=500),
-    period: str = Query("all", pattern="^(all|week|month)$"),
+    period: str = Query("all", pattern="^(all|week|month|year)$"),
 ):
     pc = period_clause(period)
     sql = f"""
@@ -610,7 +717,7 @@ app.mount("/images", StaticFiles(directory=f"{STATIC_DIR}/images"), name="images
 @app.get("/{filename:path}", include_in_schema=False)
 def serve_root_files(filename: str):
     """Serve only specific root-level files (index.html, manifest.json, etc.)."""
-    allowed = {"index.html", "manifest.json", "service-worker.js"}
+    allowed = {"index.html", "manifest.json", "sw.js"}
     if filename in allowed and os.path.isfile(f"{STATIC_DIR}/{filename}"):
         return FileResponse(f"{STATIC_DIR}/{filename}")
     raise HTTPException(status_code=404)

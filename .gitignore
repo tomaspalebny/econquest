@@ -13,3 +13,5 @@ venv/
 
 # Hermes / local
 .hermes_state.json
+.pytest_cache/
+.roomodes

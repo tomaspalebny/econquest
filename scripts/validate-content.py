@@ -40,7 +40,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "choices": list,
         },
-        "optional": ["image", "tags", "mode"],
+        "optional": ["image", "tags", "mode", "concept", "lesson"],
         "choices_item": {
             "text": str,
         },
@@ -56,7 +56,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "reward": int,
             "explain": str,
         },
-        "optional": ["tags", "mode"],
+        "optional": ["tags", "mode", "why_wrong", "type", "answer", "tolerance", "figure"],
     },
     "investments": {
         "item": {
@@ -65,7 +65,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "desc": str,
             "choices": list,
         },
-        "optional": ["image", "tags", "mode"],
+        "optional": ["image", "tags", "mode", "lesson"],
         "choices_item": {"text": str},
         "choices_optional": ["coins", "feedback", "skipTurn", "random"],
     },
@@ -278,11 +278,49 @@ def validate_list_items(name: str, data: list, path: list[str | int]) -> list[st
     return errors
 
 
+VALID_MODES = {None, "both", "maturant", "student", "employee"}
+VALID_FIGURES = {None, "sd-demand", "sd-both", "sd-move"}
+
+
+def validate_pedagogy(name: str, data: Any) -> list[str]:
+    """Didaktické kontroly: duplicitní otázky, tagy, režimy, číselné otázky."""
+    errors: list[str] = []
+    if name != "quizzes" or not isinstance(data, list):
+        if isinstance(data, list):
+            for i, item in enumerate(data):
+                if isinstance(item, dict) and item.get("mode") not in VALID_MODES:
+                    errors.append(f"{name}[{i}]: invalid mode {item.get('mode')!r}")
+        return errors
+    seen_q: dict[str, str] = {}
+    for i, item in enumerate(data):
+        norm = re.sub(r"[^a-zá-ž0-9]", "", item.get("q", "").lower())
+        if norm in seen_q:
+            errors.append(f"quizzes[{i}]: duplicate question (same as {seen_q[norm]})")
+        seen_q[norm] = item.get("id", str(i))
+        if not item.get("tags"):
+            errors.append(f"quizzes[{i}]: missing topic tag")
+        if item.get("mode") not in VALID_MODES:
+            errors.append(f"quizzes[{i}]: invalid mode {item.get('mode')!r}")
+        if item.get("figure") not in VALID_FIGURES:
+            errors.append(f"quizzes[{i}]: unknown figure {item.get('figure')!r}")
+        if item.get("type") == "number" and not isinstance(item.get("answer"), (int, float)):
+            errors.append(f"quizzes[{i}]: numeric question needs 'answer'")
+        if len(item.get("opts", [])) < 2:
+            errors.append(f"quizzes[{i}]: needs at least 2 options")
+    for mode in ("maturant", "student"):
+        pool = [x for x in data if x.get("mode") in ({"maturant", "both"} if mode == "maturant" else {"student"})]
+        if len(pool) < 25:
+            errors.append(f"quizzes: only {len(pool)} questions for mode '{mode}' (min 25)")
+    return errors
+
+
 def validate(name: str, data: Any) -> list[str]:
     if name == "tiles":
         return validate_tiles(data, [name])
     if name == "checkpoints":
         return validate_checkpoints(data, [name])
+    if name not in SCHEMAS:
+        return []
     return validate_list_items(name, data, [name])
 
 
@@ -375,14 +413,14 @@ def main() -> int:
 
     for path in files:
         stem = path.stem
-        if stem not in SCHEMAS and stem != "tiles":
+        if stem not in SCHEMAS and stem not in ("tiles", "story", "rules"):
             print(f"⚠️  skipping {path.name} (no schema)")
             continue
         data, errs = load_json(path)
         if errs:
             all_errors.extend(errs)
             continue
-        errs = validate(stem, data)
+        errs = validate(stem, data) + validate_pedagogy(stem, data)
         if errs:
             all_errors.extend(f"{path.name}: {e}" for e in errs)
         else:

@@ -2,11 +2,13 @@
    ECONQUEST v4 — Game Engine
    ============================================================ */
 
-import { AVATARS } from './game-data.js';
+import { AVATARS, rules } from './game-data.js';
+import { escapeHtml } from './util.js';
+import { renderTranscript, downloadCheatSheet } from './learning.js';
 import { showScreen } from './screen-manager.js';
 import { updateTileStates, renderHUD, scrollToPlayer, moveToken } from './board-renderer.js';
 import { playSound } from './audio.js';
-import { finishGame as finishGameApi, logGameEvent } from './api-client.js';
+import { finishGame as finishGameApi, logGameEvent, saveLocalResult } from './api-client.js';
 import { rollDice, rolling } from './dice.js';
 import { showStoryIntro, showStoryFinale, getPassPhoneMessage, resetStory } from './story.js';
 import { openShopModal, openConfirmModal, resetModalHistory } from './modal.js';
@@ -18,15 +20,18 @@ export const gameState = {
   mode: 'maturant',
   tiles: [],
   lastRoll: null,
-  messageQueue: []
+  quick: false,
+  auctionDone: false
 };
 
 export function setGameTiles(types) {
   gameState.tiles = types;
 }
 
-export async function startGame(players, mode = 'maturant') {
+export async function startGame(players, mode = 'maturant', quick = false) {
   gameState.players = players;
+  gameState.quick = quick;
+  gameState.auctionDone = false;
   gameState.currentPlayer = 0;
   gameState.gameOver = false;
   gameState.mode = mode;
@@ -72,7 +77,7 @@ export function applyCoinDelta(player, delta, eventType, tile, correct = null) {
   // Emergency scholarship if player hits 0 or below once
   if (player.coins <= 0 && !player.rescueUsed) {
     player.rescueUsed = true;
-    const rescue = 4;
+    const rescue = rules.rescue;
     player.coins += rescue;
     showQuickMessage('🆘 Stipendium z nouze! MUNI tě nenechá na suchu (+4 🪙)');
     if (player.gameId && player.sessionToken) {
@@ -163,6 +168,9 @@ function endGame() {
     if (p.gameId && p.sessionToken && p.apiId) {
       finishGameApi(p.gameId, p.sessionToken, p.apiId, p.coins, p.coins, p.turnsPlayed || p.visited.size, p.maxStreak || 0)
         .catch((e) => console.warn('finishGame failed:', e));
+    } else {
+      saveLocalResult({ nickname: p.name, school: p.school, mode: p.mode, final_score: p.coins,
+        turns_played: p.turnsPlayed, max_streak: p.maxStreak });
     }
   }
   playSound('victory');
@@ -182,8 +190,10 @@ export function showQuickMessage(text) {
 
 function getEconomistArchetype(player) {
   const acc = player.totalQuizzes > 0 ? player.correctAnswers / player.totalQuizzes : 0;
-  if (acc >= 0.75 && player.maxStreak >= 3) return '🧠 Kvízový mág z Lipové';
-  if (player.coins >= 22) return '🦈 Brněnský Warren Buffett';
+  const risky = (player.riskChoices || []).some(r => r.bestEv - r.ev > 1);
+  if (acc >= 0.75 && player.maxStreak >= 3) return player.mode === 'student' ? '🧠 Mezní hodnotitel z Lipové' : '🧠 Kvízový mág z Lipové';
+  if (player.coins >= 22) return risky ? '🎰 Brněnský hazardér s kliky' : '🦈 Brněnský Warren Buffett';
+  if (player.job || player.jobDone) return '📦 Homo laborans ze skladu';
   if (player.rank === 1) return '🚋 Pán brněnské šaliny';
   return '🎓 Odolný ekonomický průzkumník';
 }
@@ -192,7 +202,7 @@ function showEndScreen(ranked) {
   const winner = ranked[0];
   const winnerTitle = document.getElementById('end-winner');
   const winnerSub = document.getElementById('end-subtitle');
-  if (winnerTitle) winnerTitle.textContent = ranked.length > 1 ? `Vyhrál ${winner.name}!` : `Cíl dosažen, ${winner.name}!`;
+  if (winnerTitle) winnerTitle.textContent = ranked.length > 1 ? `Vítězí ${winner.name}!` : `Cíl dosažen, ${winner.name}!`;
   if (winnerSub) winnerSub.textContent = `${getEconomistArchetype(winner)} • ${winner.coins} EcoCoinů`;
 
   const stats = document.getElementById('end-stats');
@@ -200,7 +210,7 @@ function showEndScreen(ranked) {
     const acc = winner.totalQuizzes > 0 ? Math.round((winner.correctAnswers / winner.totalQuizzes) * 100) : 100;
     const standingsHtml = ranked.length > 1
       ? `<div class="end-standings">${ranked.map((p, i) =>
-          `<div class="end-standing-row"><span>${i + 1}. ${AVATARS[p.avatar] || ''} ${p.name}</span><strong>${p.coins} 🪙</strong></div>`
+          `<div class="end-standing-row"><span>${i + 1}. ${AVATARS[p.avatar] || ''} ${escapeHtml(p.name)}</span><strong>${p.coins} 🪙</strong></div>`
         ).join('')}</div>`
       : '';
     stats.innerHTML = `
@@ -209,7 +219,12 @@ function showEndScreen(ranked) {
       <div class="end-stat"><div class="val">${winner.maxStreak || 0}×</div><div class="label">Nejdelší série</div></div>
       <div class="end-stat"><div class="val">${winner.turnsPlayed || 1}</div><div class="label">Počet tahů</div></div>
       ${standingsHtml}
+      <div class="end-transcripts">${ranked.map((p, i) => `${renderTranscript(p)}
+        <button type="button" class="btn-secondary btn-cheatsheet" data-idx="${i}">📄 Stáhnout tahák pojmů</button>`).join('')}</div>
     `;
+    stats.querySelectorAll('.btn-cheatsheet').forEach(btn => {
+      btn.addEventListener('click', () => downloadCheatSheet(ranked[Number(btn.dataset.idx)]));
+    });
   }
 
   const ctaEl = document.querySelector('.end-cta-muni');
@@ -219,7 +234,7 @@ function showEndScreen(ranked) {
     } else if (gameState.mode === 'employee') {
       ctaEl.innerHTML = `Díky za skvělou reprezentaci ECON MUNI! Teď zpátky ke grantům, výuce nebo k zaslouženému kafi na Lipové 💙 <a href="https://www.econ.muni.cz/o-fakulte" target="_blank" rel="noopener">O fakultě</a>`;
     } else {
-      ctaEl.innerHTML = `Zvládl jsi to až na Lipovou 41a! Teď už jen přežít další zápis v ISu. <a href="https://www.econ.muni.cz" target="_blank" rel="noopener">ECON MUNI</a> 💙`;
+      ctaEl.innerHTML = `Případ uzavřen. Teď už jen přežít další zápis v ISu. Výpis výše ti řekne, co zopakovat před zkouškou. <a href="https://www.econ.muni.cz" target="_blank" rel="noopener">ECON MUNI</a> 💙`;
     }
   }
 

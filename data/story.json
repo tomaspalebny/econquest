@@ -136,5 +136,99 @@
     "ending_good": "Skvělý výkon! Máš nárok na titul Hrdina katedry (a jednu kávu bez fronty).",
     "ending_neutral": "Solidní směna! Pár záseků v systému bylo, ale fakulta stojí dál na pevných základech.",
     "ending_bad": "Náročný den — ale zítra je taky den a naštěstí máme HR Award a skvělé kolegy!"
+  },
+  "title_student": "Kdo zdražil smažák?",
+  "subtitle_student": "Ekonomická detektivka mezi Hlavákem a Lipovou",
+  "synopsis_student": "Smažený sýr v menze na Vinařské přes noc podražil na dvojnásobek. Projdi Brno, sbírej stopy z mikro i makra a na konci urči viníka. Za správnou analýzu dostaneš bonus, za špatnou posudek oponenta.",
+  "intro_student": {
+    "narrator": "Dr. Marginal, katedra ekonomie",
+    "text": "Kolego, máme problém. Smažák stojí 178 Kč. Studenti stávkují a děkanát chce do zítřka analýzu. Podezřelých je pět. Sbírej stopy, odpovídej přesně a pamatuj: ekonom nikdy neřekne „prostě zdražili“. Ekonom řekne „posunula se křivka“. Kterou, to zjistíš."
+  },
+  "chapters_student": [
+    {
+      "id": "sch1",
+      "name": "Kapitola 1: Hlavák a náklady",
+      "checkpoint_range": [
+        0,
+        12
+      ],
+      "tiles_hint": "Principy • náklady obětované příležitosti",
+      "narrative": "Na nádraží potkáš dodavatele z Vysočiny. Stěžuje si, že cena eidamu na burze vyskočila o 60 %. Mlékárna zdražila, protože krávy prý taky čtou zprávy o inflaci.",
+      "clue": "Stopa #1: Vstupní náklady (sýr, olej, energie) výrazně vzrostly."
+    },
+    {
+      "id": "sch2",
+      "name": "Kapitola 2: Svoboďák a nabídka s poptávkou",
+      "checkpoint_range": [
+        13,
+        27
+      ],
+      "tiles_hint": "Trh • posuny křivek",
+      "narrative": "Na Moraváku zjistíš, že počet studentů se letos nezměnil a menza nevaří víc ani méně porcí. Paní u výdeje šeptá, že lidé si smažák berou dál, i když nadávají.",
+      "clue": "Stopa #2: Poptávka se neposunula a poptávané množství na zdražení skoro nereaguje."
+    },
+    {
+      "id": "sch3",
+      "name": "Kapitola 3: Zelňák a elasticita",
+      "checkpoint_range": [
+        28,
+        43
+      ],
+      "tiles_hint": "Elasticita • daně • regulace",
+      "narrative": "Na Zelňáku ti trhovkyně vysvětlí, že nová daň se týká jen alkoholu, smažák ne. A kartel? Bufety kolem Lipové zdražily každý jinak a jeden dokonce zlevnil.",
+      "clue": "Stopa #3: Žádná nová daň, cenová koordinace neexistuje. Kartel vypadá nepravděpodobně."
+    },
+    {
+      "id": "sch4",
+      "name": "Kapitola 4: Lipová a verdikt",
+      "checkpoint_range": [
+        44,
+        63
+      ],
+      "tiles_hint": "Tržní struktury • makro",
+      "narrative": "Na Vinařské najdeš ceník. Menza nemá v kampusu blízkou konkurenci a celková inflace je 3 %, smažák ale podražil o 100 %. Dr. Marginal čeká tvůj verdikt.",
+      "clue": "Stopa #4: Obecná inflace nevysvětlí stoprocentní skok. Jde o konkrétní trh."
+    }
+  ],
+  "suspects_student": {
+    "question": "Kdo (nebo co) zdražil smažák?",
+    "options": [
+      {
+        "text": "Nákladový šok (posun nabídky doleva) + neelastická poptávka a místní tržní síla menzy",
+        "correct": true
+      },
+      {
+        "text": "Poptávkový šok: víc studentů chce smažák",
+        "correct": false
+      },
+      {
+        "text": "Nová spotřební daň",
+        "correct": false
+      },
+      {
+        "text": "Kartel bufetů na Lipové",
+        "correct": false
+      },
+      {
+        "text": "Celková inflace v ekonomice",
+        "correct": false
+      }
+    ],
+    "right": "Přesně tak. Dražší vstupy posunuly nabídku doleva. Poptávka je neelastická a menza nemá konkurenci, takže skoro celé zdražení přenesla na studenty. Dr. Marginal ti uděluje čestný titul „Mezní hodnotitel“ (+3 🪙).",
+    "wrong": "Posudek oponenta: „Autor přehlédl stopy. Poptávka se neposunula, daň neexistuje, kartel se rozpadl a inflace má 3 %, ne 100 %. Doporučuji přepracovat.“ Správně: nákladový šok + neelastická poptávka + tržní síla menzy."
+  },
+  "finale_student": {
+    "narrator": "Dr. Marginal",
+    "reveal_text": "Případ smažák je uzavřen. Ekonomie ti nedá jednu správnou odpověď na všechno. Dá ti ale postup: najít, která křivka se posunula, jak je elastická a kdo má tržní sílu.",
+    "ending_good": "Výborně. Tvůj rozbor by obstál i na státnicích. Dr. Marginal tě doporučuje jako demonstrátora (mezní užitek té pozice zatím neznámý).",
+    "ending_neutral": "Solidní. Pár posunů křivek ti ještě utíká, ale zkouškové se dá zvládnout. Mrkni do výpisu níže, co zopakovat.",
+    "ending_bad": "Inflace tvých chyb předběhla růst tvých znalostí. Nevadí, Mankiw má 36 kapitol a ty máš celý semestr."
+  },
+  "streak_messages_student": {
+    "2": "2× správně. Mezní užitek z bodů zatím neklesá.",
+    "3": "🔥 3× v řadě! +2 🪙 a otevřela se tajná knihovna.",
+    "4": "4×. Tvůj lidský kapitál roste rychleji než HDP.",
+    "5": "5× správně! Dr. Marginal pokyvuje.",
+    "6": "🔥 6×! Tohle je dlouhodobá rovnováha."
   }
 }

@@ -4,7 +4,12 @@
    Editovatelné bez změny kódu — jen uprav story.json.
    ============================================================ */
 
-import { story } from './game-data.js';
+import { story, rules } from './game-data.js';
+
+/** Vrátí variantu klíče pro režim (např. title_student), jinak výchozí. */
+function v(key, mode) {
+  return story?.[`${key}_${mode}`] ?? story?.[key];
+}
 
 let currentChapter = -1;
 
@@ -28,9 +33,9 @@ export function getPassPhoneMessage(playerName) {
 }
 
 /** Vrátí hlášku pro streak (série správných odpovědí). */
-export function getStreakMessage(streakCount) {
-  if (!story?.streak_messages) return null;
-  return story.streak_messages[String(streakCount)] || null;
+export function getStreakMessage(streakCount, mode = 'maturant') {
+  const msgs = v('streak_messages', mode);
+  return msgs?.[String(streakCount)] || null;
 }
 
 /** Vrátí varování při nízkém počtu mincí. */
@@ -47,13 +52,13 @@ export function getLowCoinsWarning(currentCoins) {
  * Vrací Promise který se resolvene po kliknutí na tlačítko.
  */
 export function showStoryIntro(mode = 'maturant') {
-  const intro = (mode === 'employee' && story?.intro_employee) ? story.intro_employee : story?.intro;
+  const intro = v('intro', mode);
   if (!intro) return Promise.resolve();
 
-  const title = (mode === 'employee' && story?.title_employee) ? story.title_employee : (story.title || '');
-  const subtitle = (mode === 'employee' && story?.subtitle_employee) ? story.subtitle_employee : (story.subtitle || '');
-  const synopsis = (mode === 'employee' && story?.synopsis_employee) ? story.synopsis_employee : (story.synopsis || '');
-  const ctaLabel = mode === 'employee' ? '☕ Zahájit pracovní den' : '🔍 Přijmout případ';
+  const title = v('title', mode) || '';
+  const subtitle = v('subtitle', mode) || '';
+  const synopsis = v('synopsis', mode) || '';
+  const ctaLabel = { employee: '☕ Zahájit pracovní den', student: '🕵️ Převzít vyšetřování' }[mode] || '🚋 Vyrazit do Brna';
 
   const html = `
     <div class="modal-body story-intro">
@@ -91,11 +96,12 @@ export function showStoryIntro(mode = 'maturant') {
  * tileIndex = aktuální pozice hráče.
  * Vrací Promise který se resolvene po kliknutí na tlačítko (nebo okamžitě pokud žádná kapitola).
  */
-export async function checkChapter(tileIndex) {
-  if (!story?.chapters) return;
+export async function checkChapter(tileIndex, mode = 'maturant') {
+  const chapters = v('chapters', mode);
+  if (!chapters) return;
 
-  for (let i = 0; i < story.chapters.length; i++) {
-    const ch = story.chapters[i];
+  for (let i = 0; i < chapters.length; i++) {
+    const ch = chapters[i];
     const [min, max] = ch.checkpoint_range;
     if (tileIndex >= min && tileIndex <= max && i > currentChapter) {
       currentChapter = i;
@@ -112,7 +118,7 @@ function showChapter(chapter) {
       <div class="story-chapter-tiles">${chapter.tiles_hint || ''}</div>
       <div class="story-chapter-narrative">${chapter.narrative}</div>
       <div class="story-chapter-clue">🔎 ${chapter.clue}</div>
-      <button class="btn-cta" id="story-chapter-continue">Pokračovat ve vyšetřování</button>
+      <button class="btn-cta" id="story-chapter-continue">Pokračovat →</button>
     </div>`;
 
   return new Promise(resolve => {
@@ -140,13 +146,14 @@ function showChapter(chapter) {
  * rank = umístění hráče (1 = vítěz).
  */
 export function showStoryFinale(rank, coins, mode = 'maturant') {
-  const fin = (mode === 'employee' && story?.finale_employee) ? story.finale_employee : story?.finale;
+  const fin = v('finale', mode);
   if (!fin) return;
+  const th = rules.endings || { good: 15, neutral: 8 };
 
   let endingText;
-  if (rank === 1 && coins >= 15) {
+  if (rank === 1 && coins >= th.good) {
     endingText = fin.ending_good;
-  } else if (coins >= 8) {
+  } else if (coins >= th.neutral) {
     endingText = fin.ending_neutral;
   } else {
     endingText = fin.ending_bad;

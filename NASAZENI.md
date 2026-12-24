@@ -351,3 +351,25 @@ pip install -r requirements.txt
 python -m uvicorn api:app --host 0.0.0.0 --port 8000
 # → http://localhost:8000
 ```
+
+---
+
+## Varianta bez serveru (v5)
+
+Hra funguje i čistě staticky: GitHub Pages, školní web, USB disk s lokálním serverem.
+
+1. Nahraj celou složku (bez `api.py` je to v pořádku).
+2. V `static/js/config.local.js` nastav `window.ECONQUEST_CONFIG = { backend: 'offline' };`.
+   Případně stačí otevřít hru s parametrem `?offline=1`.
+3. Výchozí nastavení `auto` se jednou zeptá na `/api/stats`. Když server neodpoví do 1,5 s, hra jede offline.
+
+V offline režimu se žebříček ukládá do `localStorage` daného prohlížeče, takže je vidět jen na tom zařízení (hodí se pro jeden počítač ve třídě).
+
+Pozor: hru nejde otevřít přímo jako `file://`, protože ES moduly potřebují HTTP. Lokálně stačí `python3 -m http.server`.
+
+## Serverová varianta: bezpečnost (v5)
+
+- `SECRET_KEY` nastav v `.env`, jinak po restartu přestanou platit rozehrané hry (server to zapíše do logu).
+- `CORS_ORIGINS` je ve výchozím stavu prázdné, protože frontend běží na stejné doméně. Další domény přidej čárkou.
+- Server přijme jen takové změny skóre, které mohou podle `data/*.json` a `data/rules.json` ve hře opravdu nastat. Po změně obsahu stačí restart.
+- Přezdívky smí obsahovat jen písmena, čísla a běžnou interpunkci.

@@ -187,3 +187,45 @@ class TestRateLimiting:
         for i in range(11):
             res = start_game(client, player)
         assert res.status_code == 429
+
+
+class TestV5Hardening:
+    def test_xss_nickname_rejected(self, client):
+        res = register(client, nickname="<img src=x onerror=alert(1)>")
+        assert res.status_code == 400
+
+    def test_czech_nickname_allowed(self, client):
+        assert register(client, nickname="Žofie Řeřichová").status_code == 200
+
+    def _game(self, client):
+        player = register(client).json()["player_id"]
+        start = client.post("/api/game/start", json={"player_id": player, "mode": "student"}).json()
+        return start["game_id"], start["session_token"]
+
+    def test_impossible_delta_rejected(self, client):
+        gid, token = self._game(client)
+        assert log_event(client, gid, token, "quiz_answer", correct=True, coins_delta=999).status_code == 422
+
+    def test_unknown_event_rejected(self, client):
+        gid, token = self._game(client)
+        assert log_event(client, gid, token, "cheat", coins_delta=1).status_code == 422
+
+    def test_library_counts_into_streak(self, client):
+        gid, token = self._game(client)
+        log_event(client, gid, token, "quiz_answer", correct=True, coins_delta=4)
+        log_event(client, gid, token, "library", correct=True, coins_delta=5)
+        res = finish_game(client, gid, token, final_score=19, max_streak=2).json()
+        assert res["verified"] is True
+
+    def test_mode_filter_leaderboard(self, client):
+        gid, token = self._game(client)
+        finish_game(client, gid, token, final_score=10)
+        assert len(client.get("/api/leaderboard?mode=student").json()["leaderboard"]) == 1
+        assert len(client.get("/api/leaderboard?mode=maturant").json()["leaderboard"]) == 0
+        assert client.get("/api/leaderboard?period=year").status_code == 200
+
+    def test_all_content_deltas_allowed(self):
+        """Každá hodnota z obsahu musí projít whitelistem (jinak by poctiví hráči byli odmítnuti)."""
+        allowed = api.ALLOWED_DELTAS
+        assert 0 in allowed["event"] and -3 in allowed["event"]
+        assert all(q["reward"] in allowed["quiz_answer"] for q in api._load_json("quizzes"))

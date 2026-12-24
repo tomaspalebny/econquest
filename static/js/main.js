@@ -20,7 +20,7 @@ async function init() {
 
   // Register service worker for PWA offline support
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {/* non-blocking */});
+    navigator.serviceWorker.register('./sw.js').catch(() => {/* non-blocking */});
   }
 
   // Wire landing buttons

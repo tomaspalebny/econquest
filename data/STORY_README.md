@@ -47,3 +47,25 @@ Klíč = počet správných odpovědí v řadě. Zobrazí se příslušná hlá�
 - Emoji jsou v pořádku v JSON (např. ❓ 🪙 🎓)
 - Klíče (názvy polí) neměň, pokud neupravuješ i frontend
 - Pole hlášek mohou být prázdná `[]` — frontend to ošetří
+
+## Varianty podle režimu (v5)
+
+Ke každému klíči můžeš přidat variantu s příponou režimu: `_student`, `_employee`. Hra ji použije, pokud existuje, jinak vezme výchozí klíč. Platí pro `title`, `subtitle`, `synopsis`, `intro`, `chapters`, `finale` a `streak_messages`.
+
+Studentský režim má navíc `suspects_student`, tedy závěrečný verdikt detektivky „Kdo zdražil smažák?“:
+- `question`: otázka
+- `options[]`: `{ text, correct }`, zobrazí se zamíchané
+- `right` / `wrong`: text po správné / špatné odpovědi
+
+## Herní pravidla
+
+Ceny, bonusy a prahy konců jsou v `data/rules.json` a dají se ladit bez zásahu do kódu.
+
+## Kvízy: nová pole
+
+- `tags`: téma (povinné, z něj vzniká výpis z indexu)
+- `why_wrong`: proč jsou chybné odpovědi chybné
+- `type: "number"` + `answer` + `tolerance`: číselná odpověď
+- `figure`: `sd-demand` | `sd-both` | `sd-move`, mini graf nabídky a poptávky
+
+Studentský režim bere jen otázky s `mode: "student"`. Maturantský bere `maturant` a `both`.
